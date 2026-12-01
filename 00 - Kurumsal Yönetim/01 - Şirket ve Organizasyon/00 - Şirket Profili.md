@@ -1,16 +1,20 @@
-# SyscureCorp - Şirket Profili
+# SyscureCorp — Şirket Profili
 
-## Faaliyet ve çalışma modeli
+## Faaliyet ve gelir modeli
 
-- SyscureCorp, 
-    - kendi konut, ofis ve ticari yapı projelerini geliştirmek üzere yapılandırılan bir şirkettir. 
-    - Temel gelir modeli, bu projelerdeki gayrimenkullerin satışıdır.
+- SyscureCorp, kendi konut, ofis ve ticari yapı projelerini geliştirmek üzere yapılandırılmış bir gayrimenkul şirketidir.
+- Temel gelir modeli, geliştirdiği projelerdeki gayrimenkullerin satışıdır.
 
 ## Başlangıç durumu
 
-- Kuruluş senaryosunda şirket yeni kurulmuş, [başlangıç kadrosu](<01 - Organizasyon Şeması.md#organizasyon-ve-kadro>) göreve başlamış ve BT altyapısı henüz kurulmamış kabul edilir.
-
+- Şirket yeni kurulmuştur; 44 kişilik başlangıç kadrosu göreve başlamıştır.
+- Henüz aktif proje, arsa, şantiye, satışa açılmış bağımsız bölüm, fiyat listesi veya müşteri fırsatı yoktur.
+- BT altyapısı (ağ, hesap, sunucu, uygulama, yedekleme) kurulmamıştır.
+- Dış dünyada satın alma, ödeme, fatura, sipariş, mesaj gönderme, gerçek hesap/erişim veya üretim sistemi değişikliği yapılmaz; internet yalnızca araştırma için okunur.
+- BT destek talebi ve ticket akışı bu aşamada kapsam dışıdır.
 
 ## İlgili belgeler
 
-- [Kurumsal Birim Kataloğu](<01 - Organizasyon Şeması.md#kurumsal-birim-kataloğu>) · [Genel Müdürlük](<ORG-001 - Genel Müdürlük.md>) · [Çalışma Planı](<../00 - Çalışma Planı.md>)
+- [Organizasyon Şeması](<01 - Organizasyon Şeması.md>)
+- [Birim Kataloğu](<02 - Birim Kataloğu.md>)
+- [Çalışma Planı](<../00 - Çalışma Planı.md>)

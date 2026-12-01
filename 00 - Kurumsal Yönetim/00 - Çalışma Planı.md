@@ -1,91 +1,74 @@
-# SYSCURE - Çalışma Planı
+# SyscureCorp — Çalışma Planı
 
-[Belge dizini](<../README.md>)
+**Son güncelleme:** 01.12.2026
 
-- Tek aktif görev ve ilerleme kaynağıdır.
-- Güncelleme Tarihi:
-- Güncelleme Saati:
+## Projenin amacı
 
-## Projenin Amacı
-- Yeni kurulmuş şirketin BT altyapısını sıfırdan tasarlamak, kontrollü ortamda kurmak, bu deneyimi etkileşimli 3B izometrik ofis ve mesleki portföye dönüştürmek.
+Yeni kurulmuş şirketin BT altyapısını sıfırdan tasarlamak, kontrollü ortamda kurmak ve bu deneyimi 3B izometrik ofis ile mesleki portföye dönüştürmek.
 
-## Şimdi neredeyiz?
-- **Hazır:** 
-- **Aktif faz:** 
-- **Sıradaki küçük iş:** 
-- **Belge düzeni:** 
-- **Çalışan otomasyon:** 
+## Şimdiki hedef
 
-## Sabit başlangıç kararları
+Kurumsal temel: şirket profili, organizasyon şeması, birimler ve 44 personel tanım dosyası.
 
-- BT direktör ve uzman rollerini kullanıcı yürütür. BT kararları ve çözümleri kullanıcı tarafından tamamlanır. Rol belgeleri [C fazından](#c---bt-meslekleri-ihtiyaçları-ve-kuruluş-tasarımı) erişilebilir.
-- BT dışındaki şirket işlerini ilgili kurumsal roller yürütür; 
-    - kullanıcı onların projelerini, arsa işlemlerini, faturalarını veya satışlarını tasarlayıp işletmek zorunda değildir. 
-    - Bu rollerin iş kapsamı, sorumlulukları, iş ilişkileri, ürettiği bilgiler, çalışma yeri ve BT ihtiyaçları gerektiği kadar ayrıntılı belirlenir.
-- Dış dünyada satın alma, ödeme, fatura, sipariş, mesaj gönderme, gerçek hesap/erişim veya üretim sistemi değişikliği yapılmaz. İnternet yalnız araştırma için okunur. Gerçek bağlantılar işlem aracı olarak kullanılmaz.
-- Kurumsal belgelerde mesleki dil kullanılır. 
+## Durum
+
+- **Hazır:** Şirket profili, organizasyon şeması, birim kataloğu, 24 birim belgesi ve 44 personel dosyası.
+- **Aktif:** Personel tanımlarının, birim amaçlarının ve organizasyon yapısının kullanıcı incelemesi.
+- **Sıradaki:** Ofis ve fiziksel yerleşim, ardından 3B yerleşim taslağı.
+
+## Sabit kararlar
+
+- BT direktör ve uzman rollerini kullanıcı yürütür; BT kararları kullanıcı tarafından tamamlanır.
+- BT dışındaki şirket işlerini ilgili kurumsal roller yürütür.
+- Dış dünyada satın alma, ödeme, fatura, sipariş, mesaj gönderme, gerçek hesap/erişim veya üretim sistemi değişikliği yapılmaz; internet yalnızca araştırma için okunur.
+- Kurumsal belgelerde mesleki dil kullanılır.
 - BT destek talebi ve ticket akışı kapsam dışıdır.
+- Her personelin kendi tanım dosyası vardır; görev tanımının tek kaynağı bu dosyadır.
+- Kod kullanılıyorsa yanında adı da yazılır; yalnız kod kullanılmaz.
+- 3B aşaması ofis yerleşiminden sonra gelir; tek aşamada iki çıktı üretir.
 
-## Kuruluş başlangıcı ve hedef deneyim
+## Çalışma yöntemi
 
-- Kuruluş senaryosunun başlangıç koşulları [Şirket Profili](<01 - Şirket ve Organizasyon/00 - Şirket Profili.md#başlangıç-durumu>) belgesinde tutulur.
-- İlk ihtiyaçlar iş yükü, ortak çalışma, hesap, cihaz, uygulama ve bağlantı gereksinimleridir. 
+1. Bir oturumda tek alt görev ele alınır.
+2. Önce yetkili belge düzenlenir; ardından durum ve açık konu kaydedilir.
+3. Ertelenen konu sohbette bırakılmaz; aşağıdaki açık konulara yazılır.
+4. Personel görev tanımı değişecekse önce profil dosyası güncellenir; birim kartı yalnız indeksi taşır.
 
-- Ofis yerleşimi, odalar, masalar, cihaz konumları ve elektrik/veri bağlantıları BT tasarımına girdi verir. 
-- Teknik işlemler seçilecek kontrollü ortamda yürütülür; model kaydı ve laboratuvarda uygulanan işlem ayrılır. 
-- Kurulum, yapılandırma, test ve kabul için kanıt üretilir. 
-- Nihai 3B ofiste çalışan, mekân, cihaz ve yapılan iş aynı kayıtlara bağlanır. 
-- Blender dahil hiçbir araç henüz seçilmedi.
+## Aşamalar
 
-## Küçük işler nasıl yürütülecek?
+| # | Aşama | Hedef | Durum |
+| --- | --- | --- | --- |
+| 1 | Kurumsal temel | Şirket, birimler, kadro ve personel tanımları | Aktif |
+| 2 | Ofis ve fiziksel yerleşim | Oda, masa ve teknik hacim taslağı | Sıradaki |
+| 3 | 3B ofis ve portföy | Yerleşimin görsel doğrulaması; kurulum sonrası portföy | Ofis sonrası |
+| 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Bekliyor |
+| 5 | Tek hizmetle deneme | Seçilen hizmetin uçtan uca denenmesi | Bekliyor |
+| 6 | Aşamalı kurulum | Hizmetlerin sırayla kurulması, testi ve açılışı | Bekliyor |
+| 7 | Bakım ve iyileştirme | İzleme ve bakım | Bekliyor |
 
-1. Bir oturumda varsayılan olarak **tek alt görev** seçilir. Bir belge bölümü veya bir süreç ele alınır; birden çok birimin tüm belgeleri tek seferde hazırlanmaz.
-2. İş genişse başlamadan aynı görev kodu altında küçük parçalara ayrılır; her parça burada izlenir. Unvanlarda bir defada en fazla 1–3 rol işlenir.
-3. İş başlangıcında hedef, gerekli kaynak ve somut çıktı açıklanır. Kullanıcıya zaten kararlaştırılmış konu tekrar sorulmaz.
-4. Araştırma gereken yerde önce kaynaklar okunur; kaynak bulgusu, şirket kararı ve açık varsayım ayrılır. Belirsizliği kesin gerçek gibi yazma.
-5. Önce yetkili belge düzenlenir; ardından görev satırına tarih, çıktı bağlantısı, doğrulama ve varsa açık konu yazılır.
-6. Kapanışta yalnız ne değiştiği, büyük plandaki yeri ve sıradaki küçük iş sunulur. Sıradaki büyük faz aynı oturumda kendiliğinden başlatılmaz.
-7. Ertelenen hiçbir konu sohbet içinde bırakılmaz; aşağıdaki açık konular tablosuna kaydedilir. İlgili işe dönüldüğünde kapatılır.
+### 3B aşamasının çıktıları
 
-Durumlar: **Bekliyor / Çalışılıyor / İncelemeye hazır / Tamamlandı / Karar gerekiyor / Ertelendi.** Belgenin yazılması, kullanıcı tarafından incelenmesi ve gerçek uygulama birbirinden ayrıdır. Kaynak ve tutarlılık kontrolü tamamlanan çıktı “İncelemeye hazır” olabilir; ilgili kullanıcı kararı geldikten sonra kapatılır. Kullanıcı daha geniş çalışma isterse kapsam onun talebine göre genişletilir.
+1. **Yerleşim 3B taslağı:** Ofis yerleşimi görsel olarak onaylanır; BT tasarımına geçmeden karar kapısı olur.
+2. **Portföy güncellemesi:** Kurulum sonrası cihaz ve altyapı bilgileri aynı modele işlenir.
 
-## Büyük resim ve çalışma sırası
+Araç seçimi bu aşamada yapılmaz.
 
-| Faz | Hedef | Geçiş ölçütü |
-| --- | --- | --- |
-| [A](#a---kurumsal-temel-bilgiler) | Şirket çerçevesi, birimler, görevler ve kadro bağlılıkları | Her kişi için birim ve yönetici açık |
-| [B](#b---ofis-ve-fiziksel-yerleşim) | Ofis ve fiziksel yerleşim | Ekip/masa/oda ve teknik hacim taslağı hazır |
-| [C](#c---bt-meslekleri-ihtiyaçları-ve-kuruluş-tasarımı) | BT kuruluş ihtiyaçları, roller ve teknik tasarım | İlk hizmetin kurulum sırası ve kabul ölçütü hazır |
-| [E](#e---tek-hizmetle-kuruluş-denemesi) | Tek hizmetle kuruluş denemesi | Seçilen hizmet uçtan uca denenir; kanıt kaydedilir |
-| [F](#f---aşamalı-kurulum-ve-kullanıma-açılış) | Aşamalı kurulum ve kullanıma açılış | Hizmetler sırayla kurulur, test edilir ve açılır |
-| G | Bakım ve iyileştirme | Kurulu hizmetlerin izlenmesi ve bakımı |
-| H | 3B ofis ve mesleki portföy | Görsel ortam teknik kayıtlarla ilişkilidir |
+Proje geliştirme ve diğer iş birimlerinin derin operasyonları ilk proje veya ilgili ihtiyaç doğduğunda ayrı iş olarak açılır. Ofis yerleşimi ve BT kuruluşunu bekletmez.
 
-Proje geliştirme ve diğer iş birimlerinin derin operasyonları ilk proje veya ilgili ihtiyaç doğduğunda ayrı iş olarak açılır. Ofis ve BT kuruluşunu bekletmez.
+## Açık konular
 
-## A - Kurumsal temel bilgiler
+Bu oturumda kapatılanlar: personel dosyası adlandırma, görev tanımının yeri, yönetici dosyalarının konumu ve 3B aşamasının sırası.
 
-- Şirketin faaliyet alanı ve kuruluş koşulları [Şirket Profili](<01 - Şirket ve Organizasyon/00 - Şirket Profili.md>) belgesindedir.
-- A02 kadro kaydı, birim yapısı ve kimlik sayaçları [Organizasyon Şeması ve Birim Kataloğu](<01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>) belgesindedir.
-- Yönetim sorumlulukları ve çalışma ihtiyaçları [Genel Müdürlük](<01 - Şirket ve Organizasyon/ORG-001 - Genel Müdürlük.md>) belgesindedir.
-
-## B - Ofis ve fiziksel yerleşim
-
-- B01 için [kadro dağılımı](<01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md#ofis-planlaması-için-kadro-görünümü>).
-- B02 için [Fiziksel BT Altyapı Gereksinimleri](<../60 - İnsan Kaynakları ve İdari İşler Direktörlüğü/02 - İdari İşler/01 - Ofis ve Fiziksel Varlıklar/02 - Fiziksel BT Altyapı Gereksinimleri.md>).
-
-## C - BT meslekleri, ihtiyaçları ve kuruluş tasarımı
-
-- BT iş alanları ve birim belgeleri için [Bilgi Teknolojileri Direktörlüğü](<../70 - Bilgi Teknolojileri Direktörlüğü/DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>).
-
-## E - Tek hizmetle kuruluş denemesi
-
-## F - Aşamalı kurulum ve kullanıma açılış
-
-## Açık konular ve unutulmaması gereken işler
-
-- B01 Ofis Yerleşim Taslağı dosyası çalışma alanında eksik. Dosya eklendiğinde B02'deki iki B01 bağlantısı kontrol edilecek.
-
-## Tamamlama kaydı ve sonraki oturum
-
-
+| # | Konu | Açık nokta | Sonraki adım |
+| --- | --- | --- | --- |
+| 1 | Personel tanımları | 44 profilin görev ve sınır metni kullanıcı incelemesinden geçmedi. | Profiller tek tek okunacak; düzeltmeler dosyaya işlenecek. |
+| 2 | Birim amaçları | 24 birim kartındaki amaç ve sınırlar onaylanmadı. | Kart bazında inceleme; profil ve şema ile çelişki kontrolü. |
+| 3 | Organizasyon doğrulaması | 44 kişi, 7 direktörlük, 16 departman; yönetici ilişkileri ve kadro sayıları doğrulanmadı. | Şema, katalog ve profiller karşılaştırılacak. |
+| 4 | Ofis ve yerleşim | Bina, oda sayısı, masa kapasitesi ve mahremiyet ihtiyaçları belirsiz. | Ofis aşamasında yerleşim taslağı hazırlanacak. |
+| 5 | 3B kapsamı | Yerleşim mi, cihaz ve altyapı da mı modellenecek? | Önce 3B yerleşim taslağı; kurulum sonrası portföy güncellemesi. |
+| 6 | 3B aracı | Araç ve çıktı biçimi seçilmedi. | 3B aşamasında değerlendirilecek; şimdi seçilmeyecek. |
+| 7 | BT hizmet kapsamı | Hangi hizmetler kurulacak, öncelik sırası ne? | BT kuruluş tasarımında hizmet listesi ve öncelik. |
+| 8 | BT teknik ilkeler | Ağ, kimlik, sunucu ve yedekleme için ürün/mimari seçilmedi. | Tasarım aşamasında seçenekler ve kararlar. |
+| 9 | Gizlilik sınıfları | Personel, mali, müşteri ve teknik verinin görünürlüğü tanımlı değil. | İlgili birimlerle veri sınıflandırması. |
+| 10 | Dış hizmet ve uyum | Satın alma, sözleşme, vergi, SGK, KVKK ve İSG sınırları bu çalışmada yok. | İhtiyaç doğarsa ayrı iş; uzman/hukuk kontrolü. |
+| 11 | Belge bakımı | Kod + ad kuralı ve profil şablonu yeni; sonraki değişikliklerde tutarlılık korunmalı. | Her değişiklikte link ve kod kontrolü. |
