@@ -10,13 +10,13 @@ Bu plan, tanımlı şirket modeli üzerinde BT altyapısı kurma ve 3B portföy 
 
 ## Şimdiki hedef
 
-Kurumsal temel: şirket profili, organizasyon şeması, birimler ve personel tanım dosyaları.
+Ofis ve fiziksel yerleşim: bina/kat, oda, masa kapasitesi, mahremiyet ve teknik hacim taslağının hazırlanması.
 
 ## Durum
 
-- **Hazır:** Şirket profili, organizasyon şeması, birim kataloğu, birim belgeleri ve personel dosyaları.
-- **Aktif:** Personel tanımlarının, birim amaçlarının ve organizasyon yapısının kullanıcı incelemesi.
-- **Sıradaki:** Ofis ve fiziksel yerleşim, ardından 3B yerleşim taslağı.
+- **Hazır:** Şirket profili, organizasyon şeması, birim kataloğu, birim belgeleri ve personel dosyaları (kullanıcı incelemesiyle onaylandı).
+- **Aktif:** Ofis ve fiziksel yerleşim taslağı (Aşama 2).
+- **Sıradaki:** 3B sanal ofis yerleşim taslağı (Aşama 3).
 
 ## Sabit kararlar
 
@@ -39,8 +39,8 @@ Kurumsal temel: şirket profili, organizasyon şeması, birimler ve personel tan
 
 | # | Aşama | Hedef | Durum |
 | --- | --- | --- | --- |
-| 1 | Kurumsal temel | Şirket, birimler, kadro ve personel tanımları | Aktif |
-| 2 | Ofis ve fiziksel yerleşim | Oda, masa ve teknik hacim taslağı | Sıradaki |
+| 1 | Kurumsal temel | Şirket, birimler, kadro ve personel tanımları | Tamamlandı |
+| 2 | Ofis ve fiziksel yerleşim | Oda, masa ve teknik hacim taslağı | Aktif |
 | 3 | 3B sanal ofis ve portföy | Yerleşimin görsel doğrulaması; kurulum sonrası portföy | Ofis sonrası |
 | 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Bekliyor |
 | 5 | Tek hizmetle deneme | Seçilen hizmetin uçtan uca denenmesi | Bekliyor |
@@ -58,13 +58,10 @@ Proje geliştirme ve diğer iş birimlerinin derin operasyonları ilk proje veya
 
 ## Açık konular
 
-Bu oturumda kapatılanlar: personel dosyası adlandırma, görev tanımının yeri, yönetici dosyalarının konumu, kod + ad kuralı, 3B aşamasının sırası, 3B görünüm tanımı ve kapsam metninin tek kaynağa taşınması.
+Bu oturumda kapatılanlar: personel dosyası adlandırma, görev tanımının yeri, yönetici dosyalarının konumu, kod + ad kuralı, 3B aşamasının sırası, 3B görünüm tanımı, kapsam metninin tek kaynağa taşınması, tüm dosya içi çapraz referansların bağlantıya dönüştürülmesi ve Aşama 1 (personel tanımları, birim amaçları, organizasyon doğrulaması) kullanıcı onayı.
 
 | # | Konu | Açık nokta | Sonraki adım |
 | --- | --- | --- | --- |
-| 1 | Personel tanımları | Personel profillerinin görev ve sınır metni kullanıcı incelemesinden geçmedi. | Profiller tek tek okunacak; düzeltmeler dosyaya işlenecek. |
-| 2 | Birim amaçları | Birim kartlarındaki amaç ve sınırlar onaylanmadı. | Kart bazında inceleme; profil ve şema ile çelişki kontrolü. |
-| 3 | Organizasyon doğrulaması | Kadro, direktörlük ve departman sayıları; yönetici ilişkileri doğrulanmadı. | Şema, katalog ve profiller karşılaştırılacak. |
 | 4 | Ofis ve yerleşim | Bina, oda sayısı, masa kapasitesi ve mahremiyet ihtiyaçları belirsiz. | Ofis aşamasında yerleşim taslağı hazırlanacak. |
 | 5 | 3B ayrıntı düzeyi | Ortam ve perspektifli görünüm tanımlı; mobilya, cihaz, ağ ve altyapı ayrıntısı belirsiz. | Yerleşim taslağında oda, masa ve kişi; portföyde cihaz ve altyapı katmanı. |
 | 6 | 3B aracı | Araç, çıktı biçimi ve paylaşım yöntemi seçilmedi. | 3B aşamasında değerlendirilecek; şimdi seçilmeyecek. |
