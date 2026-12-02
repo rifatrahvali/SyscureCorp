@@ -6,7 +6,7 @@
 
 ## Görev tanımı
 
-Proje kapsamını iş paketlerine, mantıksal sıraya ve izlenebilir program taslağına dönüştürür; gerçek ilerlemeyi onaylı programla karşılaştırır, gecikme nedenlerini ve seçenekleri P017 Hakan Şimşek'e sunar.
+Proje kapsamını iş paketlerine, mantıksal sıraya ve izlenebilir program taslağına dönüştürür; gerçek ilerlemeyi onaylı programla karşılaştırır, gecikme nedenlerini ve seçenekleri [P017 Hakan Şimşek](<P017 - Hakan Şimşek.md>)'e sunar.
 
 ## Sınırlar
 

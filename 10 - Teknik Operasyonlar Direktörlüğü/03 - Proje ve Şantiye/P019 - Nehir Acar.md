@@ -6,7 +6,7 @@
 
 ## Görev tanımı
 
-Geçerli plan, detay ve açıklamaları saha koşullarıyla karşılaştırır; ölçüm, imalat gözlemi, kalite sorusu ve uyuşmazlıkları P018 Umut Polat ve P017 Hakan Şimşek'e iletir.
+Geçerli plan, detay ve açıklamaları saha koşullarıyla karşılaştırır; ölçüm, imalat gözlemi, kalite sorusu ve uyuşmazlıkları [P018 Umut Polat](<P018 - Umut Polat.md>) ve [P017 Hakan Şimşek](<P017 - Hakan Şimşek.md>)'e iletir.
 
 ## Sınırlar
 

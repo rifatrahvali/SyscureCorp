@@ -1,6 +1,6 @@
 # DEP-013 — Ağ ve İletişim Altyapısı
 
-**Üst birim:** DIR-007 — Bilgi Teknolojileri Direktörlüğü
+**Üst birim:** [DIR-007 — Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 ## Amaç
 
@@ -10,7 +10,7 @@
 
 | Kişi | Unvan | Profil |
 | --- | --- | --- |
-| P041 Merve Kılıç | Ağ ve İletişim Uzmanı | [Aç](<P041 - Merve Kılıç.md>) |
+| [P041 Merve Kılıç](<P041 - Merve Kılıç.md>) | Ağ ve İletişim Uzmanı | [Aç](<P041 - Merve Kılıç.md>) |
 
 ## Sınırlar
 

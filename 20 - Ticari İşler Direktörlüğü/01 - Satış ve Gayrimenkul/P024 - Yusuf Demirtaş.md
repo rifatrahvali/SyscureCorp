@@ -6,9 +6,9 @@
 
 ## Görev tanımı
 
-Yönlendirilen müşteri talebinin iletişim ve görüşme adımlarını izler; onaylı ürün ve koşulları açıklar; teklif bilgisini düzenleyip P022 Seda Yavuz'un kontrolüne sunar.
+Yönlendirilen müşteri talebinin iletişim ve görüşme adımlarını izler; onaylı ürün ve koşulları açıklar; teklif bilgisini düzenleyip [P022 Seda Yavuz](<P022 - Seda Yavuz.md>)'un kontrolüne sunar.
 
 ## Sınırlar
 
-- P023 Aslı Tunç'un ihtiyaç değerlendirmesini tekrar üstlenmez.
+- [P023 Aslı Tunç](<P023 - Aslı Tunç.md>)'un ihtiyaç değerlendirmesini tekrar üstlenmez.
 - Tek başına fiyat değiştirme, sözleşme imzalama veya tahsilat yapma yetkisi yoktur.

@@ -11,4 +11,4 @@ Kurumsal mesaj taslağı ve kaynak listesi hazırlar; doğrulanmış proje ve ü
 ## Sınırlar
 
 - Tek başına ürün özelliği, fiyat, teslim vaadi, basın açıklaması veya dış yayın kararı vermez.
-- Satış görüşmesini P022 Seda Yavuz ekibinin yerine yürütmez.
+- Satış görüşmesini [P022 Seda Yavuz](<../../20 - Ticari İşler Direktörlüğü/01 - Satış ve Gayrimenkul/P022 - Seda Yavuz.md>) ekibinin yerine yürütmez.

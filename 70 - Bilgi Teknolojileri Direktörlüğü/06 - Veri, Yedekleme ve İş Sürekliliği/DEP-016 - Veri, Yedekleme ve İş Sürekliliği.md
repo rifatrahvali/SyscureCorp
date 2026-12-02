@@ -1,6 +1,6 @@
 # DEP-016 — Veri, Yedekleme ve İş Sürekliliği
 
-**Üst birim:** DIR-007 — Bilgi Teknolojileri Direktörlüğü
+**Üst birim:** [DIR-007 — Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 ## Amaç
 
@@ -10,7 +10,7 @@
 
 | Kişi | Unvan | Profil |
 | --- | --- | --- |
-| P044 Canan Erdem | Veri ve Yedekleme Uzmanı | [Aç](<P044 - Canan Erdem.md>) |
+| [P044 Canan Erdem](<P044 - Canan Erdem.md>) | Veri ve Yedekleme Uzmanı | [Aç](<P044 - Canan Erdem.md>) |
 
 ## Sınırlar
 

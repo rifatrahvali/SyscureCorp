@@ -1,6 +1,6 @@
 # DEP-009 — İnsan Kaynakları
 
-**Üst birim:** DIR-006 — İnsan Kaynakları ve İdari İşler Direktörlüğü
+**Üst birim:** [DIR-006 — İnsan Kaynakları ve İdari İşler Direktörlüğü](<../DIR-006 - İnsan Kaynakları ve İdari İşler.md>)
 
 ## Amaç
 
@@ -10,7 +10,7 @@ Personel ve pozisyon değişikliklerinin kayıt ihtiyaçlarını, işe başlama,
 
 | Kişi | Unvan | Profil |
 | --- | --- | --- |
-| P031 Erdem Bozkurt | İnsan Kaynakları Uzmanı | [Aç](<P031 - Erdem Bozkurt.md>) |
+| [P031 Erdem Bozkurt](<P031 - Erdem Bozkurt.md>) | İnsan Kaynakları Uzmanı | [Aç](<P031 - Erdem Bozkurt.md>) |
 
 ## Sınırlar
 

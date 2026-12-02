@@ -6,7 +6,7 @@
 
 ## Görev tanımı
 
-P027 Mert Uslu ve P028 Ceren Ateş'in işlerini sıralar; muhasebe kayıtları ile nakit/bütçe görünümünü karşılaştırır; eksik belge ve istisnayı P035 Barış Yalçın'a çıkarır.
+[P027 Mert Uslu](<P027 - Mert Uslu.md>) ve [P028 Ceren Ateş](<P028 - Ceren Ateş.md>)'in işlerini sıralar; muhasebe kayıtları ile nakit/bütçe görünümünü karşılaştırır; eksik belge ve istisnayı [P035 Barış Yalçın](<../P035 - Barış Yalçın.md>)'a çıkarır.
 
 ## Sınırlar
 

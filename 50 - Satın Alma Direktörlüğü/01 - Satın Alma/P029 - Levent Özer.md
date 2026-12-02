@@ -6,7 +6,7 @@
 
 ## Görev tanımı
 
-Gelen talebin iş gerekçesini, miktarını, teslim/kalite ölçütünü ve yetkili onayını kontrol eder; P030 Gizem Kurt'un karşılaştırmasını inceler; eksik karar ve istisnayı P036 Selin Arı'ya taşır.
+Gelen talebin iş gerekçesini, miktarını, teslim/kalite ölçütünü ve yetkili onayını kontrol eder; [P030 Gizem Kurt](<P030 - Gizem Kurt.md>)'un karşılaştırmasını inceler; eksik karar ve istisnayı [P036 Selin Arı](<../P036 - Selin Arı.md>)'ya taşır.
 
 ## Sınırlar
 

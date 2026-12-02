@@ -1,6 +1,6 @@
 # DEP-008 — Satın Alma
 
-**Üst birim:** DIR-005 — Satın Alma Direktörlüğü
+**Üst birim:** [DIR-005 — Satın Alma Direktörlüğü](<../DIR-005 - Satın Alma Direktörlüğü.md>)
 
 ## Amaç
 
@@ -10,8 +10,8 @@
 
 | Kişi | Unvan | Profil |
 | --- | --- | --- |
-| P029 Levent Özer | Satın Alma Sorumlusu | [Aç](<P029 - Levent Özer.md>) |
-| P030 Gizem Kurt | Satın Alma Uzmanı | [Aç](<P030 - Gizem Kurt.md>) |
+| [P029 Levent Özer](<P029 - Levent Özer.md>) | Satın Alma Sorumlusu | [Aç](<P029 - Levent Özer.md>) |
+| [P030 Gizem Kurt](<P030 - Gizem Kurt.md>) | Satın Alma Uzmanı | [Aç](<P030 - Gizem Kurt.md>) |
 
 ## Sınırlar
 

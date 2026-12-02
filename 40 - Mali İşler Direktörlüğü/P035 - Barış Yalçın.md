@@ -6,7 +6,7 @@
 
 ## Görev tanımı
 
-Muhasebe kayıtları ile nakit ve bütçe görünümü arasındaki tutarlılığı izler; P026 Özge Tekin'in hazırladığı sapma ve istisnaları değerlendirir; karar gerektiren mali konuları ve finansman ihtiyacını Genel Müdürlüğe taşır.
+Muhasebe kayıtları ile nakit ve bütçe görünümü arasındaki tutarlılığı izler; [P026 Özge Tekin](<01 - Finans ve Muhasebe/P026 - Özge Tekin.md>)'in hazırladığı sapma ve istisnaları değerlendirir; karar gerektiren mali konuları ve finansman ihtiyacını Genel Müdürlüğe taşır.
 
 ## Sınırlar
 

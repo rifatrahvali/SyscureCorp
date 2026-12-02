@@ -59,9 +59,9 @@ Başlangıç kadrosu 44 kişidir: 1 Genel Müdür, 7 direktör ve 36 departman �
 
 | Tür | Son tahsis | Sıradaki kod | Kapsam |
 | --- | --- | --- | --- |
-| ORG | ORG-001 — Genel Müdürlük | ORG-002 | Üst yönetim alanı |
-| DIR | DIR-007 — Bilgi Teknolojileri Direktörlüğü | DIR-008 | Genel Müdürlüğe bağlı direktörlük |
-| DEP | DEP-016 — Veri, Yedekleme ve İş Sürekliliği | DEP-017 | Bir direktörlüğe bağlı departman |
-| P | P044 Canan Erdem | P045 | Kişi sicili |
+| ORG | [ORG-001 — Genel Müdürlük](<ORG-001 - Genel Müdürlük.md>) | ORG-002 | Üst yönetim alanı |
+| DIR | [DIR-007 — Bilgi Teknolojileri Direktörlüğü](<../../70 - Bilgi Teknolojileri Direktörlüğü/DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>) | DIR-008 | Genel Müdürlüğe bağlı direktörlük |
+| DEP | [DEP-016 — Veri](<../../70 - Bilgi Teknolojileri Direktörlüğü/06 - Veri, Yedekleme ve İş Sürekliliği/DEP-016 - Veri, Yedekleme ve İş Sürekliliği.md>), Yedekleme ve İş Sürekliliği | DEP-017 | Bir direktörlüğe bağlı departman |
+| P | [P044 Canan Erdem](<../../70 - Bilgi Teknolojileri Direktörlüğü/06 - Veri, Yedekleme ve İş Sürekliliği/P044 - Canan Erdem.md>) | P045 | Kişi sicili |
 
 Kodlar kalıcıdır; kullanımdan kalkan kod başka bir kayda verilmez. Kişi sicili pozisyondan bağımsızdır.

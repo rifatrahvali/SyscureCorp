@@ -1,6 +1,6 @@
 # DEP-011 — Help Desk ve Son Kullanıcı Hizmetleri
 
-**Üst birim:** DIR-007 — Bilgi Teknolojileri Direktörlüğü
+**Üst birim:** [DIR-007 — Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 ## Amaç
 
@@ -10,7 +10,7 @@
 
 | Kişi | Unvan | Profil |
 | --- | --- | --- |
-| P033 Onur Ekinci | Help Desk Uzmanı | [Aç](<P033 - Onur Ekinci.md>) |
+| [P033 Onur Ekinci](<P033 - Onur Ekinci.md>) | Help Desk Uzmanı | [Aç](<P033 - Onur Ekinci.md>) |
 
 ## Sınırlar
 

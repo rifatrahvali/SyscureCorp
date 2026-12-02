@@ -1,6 +1,6 @@
 # DIR-004 — Mali İşler Direktörlüğü
 
-**Üst birim:** ORG-001 — Genel Müdürlük
+**Üst birim:** [ORG-001 — Genel Müdürlük](<../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/ORG-001 - Genel Müdürlük.md>)
 
 ## Amaç
 

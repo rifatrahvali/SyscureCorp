@@ -6,7 +6,7 @@
 
 ## Görev tanımı
 
-Uygun görevlendirme olduğunda sahadaki günlük yapım koordinasyonunu, geçerli proje belgelerinin kullanımını ve uygulama engellerini takip eder; P017 Hakan Şimşek'e durum ve riskleri bildirir.
+Uygun görevlendirme olduğunda sahadaki günlük yapım koordinasyonunu, geçerli proje belgelerinin kullanımını ve uygulama engellerini takip eder; [P017 Hakan Şimşek](<P017 - Hakan Şimşek.md>)'e durum ve riskleri bildirir.
 
 ## Sınırlar
 

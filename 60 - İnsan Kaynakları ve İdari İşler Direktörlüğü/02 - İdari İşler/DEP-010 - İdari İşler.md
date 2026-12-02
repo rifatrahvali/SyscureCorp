@@ -1,6 +1,6 @@
 # DEP-010 — İdari İşler
 
-**Üst birim:** DIR-006 — İnsan Kaynakları ve İdari İşler Direktörlüğü
+**Üst birim:** [DIR-006 — İnsan Kaynakları ve İdari İşler Direktörlüğü](<../DIR-006 - İnsan Kaynakları ve İdari İşler.md>)
 
 ## Amaç
 
@@ -10,7 +10,7 @@ Ofisin çalışma alanlarını, oturma düzeni taleplerini, ortak alanları ve f
 
 | Kişi | Unvan | Profil |
 | --- | --- | --- |
-| P039 Dilan Şen | İdari İşler Uzmanı | [Aç](<P039 - Dilan Şen.md>) |
+| [P039 Dilan Şen](<P039 - Dilan Şen.md>) | İdari İşler Uzmanı | [Aç](<P039 - Dilan Şen.md>) |
 
 ## Sınırlar
 

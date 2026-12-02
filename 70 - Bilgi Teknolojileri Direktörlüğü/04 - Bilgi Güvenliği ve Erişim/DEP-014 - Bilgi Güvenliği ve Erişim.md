@@ -1,6 +1,6 @@
 # DEP-014 — Bilgi Güvenliği ve Erişim
 
-**Üst birim:** DIR-007 — Bilgi Teknolojileri Direktörlüğü
+**Üst birim:** [DIR-007 — Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 ## Amaç
 
@@ -10,7 +10,7 @@
 
 | Kişi | Unvan | Profil |
 | --- | --- | --- |
-| P042 Tolga Akın | Bilgi Güvenliği ve Erişim Uzmanı | [Aç](<P042 - Tolga Akın.md>) |
+| [P042 Tolga Akın](<P042 - Tolga Akın.md>) | Bilgi Güvenliği ve Erişim Uzmanı | [Aç](<P042 - Tolga Akın.md>) |
 
 ## Sınırlar
 

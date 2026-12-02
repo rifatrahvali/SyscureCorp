@@ -6,7 +6,7 @@
 
 ## Görev tanımı
 
-Departmanın iş sırasını, ürün bilgisinin doğruluğunu ve müşteri/teklif takibini yönetir; onaylı koşul dışı talepleri P003 Murat Özdemir'e bildirir.
+Departmanın iş sırasını, ürün bilgisinin doğruluğunu ve müşteri/teklif takibini yönetir; onaylı koşul dışı talepleri [P003 Murat Özdemir](<../P003 - Murat Özdemir.md>)'e bildirir.
 
 ## Sınırlar
 

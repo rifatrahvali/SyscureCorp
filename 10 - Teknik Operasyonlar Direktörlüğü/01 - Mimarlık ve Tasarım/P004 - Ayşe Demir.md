@@ -11,4 +11,4 @@ Departmanın iş sırasını ve kapasitesini düzenler; ihtiyaçları ekibe akta
 ## Sınırlar
 
 - Mesleki imza ve yasal yetki vermez.
-- Disiplin hesaplarını ve saha uygulamasını yürütmez; bu işler DEP-002 — Mühendislik ve DEP-003 — Proje ve Şantiye departmanlarındadır.
+- Disiplin hesaplarını ve saha uygulamasını yürütmez; bu işler [DEP-002 — Mühendislik](<../02 - Mühendislik/DEP-002 - Mühendislik.md>) ve [DEP-003 — Proje ve Şantiye](<../03 - Proje ve Şantiye/DEP-003 - Proje ve Şantiye.md>) departmanlarındadır.

@@ -1,6 +1,6 @@
 # DEP-015 — Kurumsal Uygulamalar ve Yazılım
 
-**Üst birim:** DIR-007 — Bilgi Teknolojileri Direktörlüğü
+**Üst birim:** [DIR-007 — Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 ## Amaç
 
@@ -10,7 +10,7 @@ Birimlerin işlev, veri, birlikte çalışma ve rapor gereksinimlerini uygulama 
 
 | Kişi | Unvan | Profil |
 | --- | --- | --- |
-| P043 Buse Uçar | Kurumsal Uygulamalar ve Yazılım Uzmanı | [Aç](<P043 - Buse Uçar.md>) |
+| [P043 Buse Uçar](<P043 - Buse Uçar.md>) | Kurumsal Uygulamalar ve Yazılım Uzmanı | [Aç](<P043 - Buse Uçar.md>) |
 
 ## Sınırlar
 

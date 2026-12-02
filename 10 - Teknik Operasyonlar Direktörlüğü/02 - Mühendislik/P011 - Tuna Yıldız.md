@@ -10,4 +10,4 @@ Yapı ve yapım açısından mimari/saha girdilerini inceler; zemin, malzeme, ya
 
 ## Sınırlar
 
-- P012 Eylül Kılıç'ın statik proje sahipliğini tekrar etmez; sahayı P017 Hakan Şimşek ekibinin yerine yönetmez.
+- [P012 Eylül Kılıç](<P012 - Eylül Kılıç.md>)'ın statik proje sahipliğini tekrar etmez; sahayı [P017 Hakan Şimşek](<../03 - Proje ve Şantiye/P017 - Hakan Şimşek.md>) ekibinin yerine yönetmez.
