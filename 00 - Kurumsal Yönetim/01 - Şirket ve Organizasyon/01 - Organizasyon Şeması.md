@@ -1,6 +1,6 @@
 # Organizasyon Şeması
 
-Bu belge kişi, unvan, birim ve doğrudan yönetici ilişkisinin tek kaynağıdır. Birim adları ve üst birim ilişkileri [Birim Kataloğu](<02 - Birim Kataloğu.md>) belgesindedir. Kişi profilleri, bağlı oldukları birim belgelerindeki Ekip tablosundan açılır; görev tanımı ve sınırlarını ayrıntılandırır. Unvan, birim ve yönetici ilişkisinin kaynağı bu şemadır.
+Bu belge kişi, unvan, birim ve doğrudan yönetici ilişkisinin tek kaynağıdır. Birim adları ve üst birim ilişkileri [Birim Kataloğu](<02 - Birim Kataloğu.md>) belgesindedir. Kişi profilleri, bağlı oldukları birim belgelerindeki Ekip tablosundan açılır; görev tanımı ve sınırlarını ayrıntılandırır.
 
 ## Kadro
 
