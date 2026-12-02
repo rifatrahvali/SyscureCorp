@@ -14,7 +14,7 @@
 
 ## Sınırlar
 
-- “44 kişi” doğrudan 44 veri prizi veya 44 kablosuz istemci kararı değildir.
+- Kişi sayısı doğrudan veri prizi veya kablosuz istemci sayısı değildir.
 - Toplantı alanı, yazıcı, ağ cihazı ve misafir bağlantısı ihtiyaçları fiziksel planla birlikte değerlendirilir.
 - Fiziksel plan ile teknik tasarım çakışması İdari İşler'e kaydedilir.
 - Şantiye veya uzak ofis bugün yoktur; doğarsa ayrı ihtiyaç ve güvenlik değerlendirmesi açılır.

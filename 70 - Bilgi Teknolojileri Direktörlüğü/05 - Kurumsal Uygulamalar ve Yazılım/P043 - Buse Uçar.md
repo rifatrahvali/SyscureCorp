@@ -2,8 +2,6 @@
 
 - **Unvan:** Kurumsal Uygulamalar ve Yazılım Uzmanı
 - **Birim:** [DEP-015 — Kurumsal Uygulamalar ve Yazılım](<DEP-015 - Kurumsal Uygulamalar ve Yazılım.md>)
-- **Yönetici:** [P038 Cem Aydın](<../P038 - Cem Aydın.md>) — Bilgi Teknolojileri Direktörü
-- **Bağlı personel:** —
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

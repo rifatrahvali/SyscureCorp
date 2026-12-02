@@ -12,6 +12,6 @@ Mali kayıtların hangi iş olayından doğacağını, bütçe ve nakit ihtiyac�
 
 Görev ve sınırlar profil dosyasındadır.
 
-## Departman
+## Departmanlar
 
 - [DEP-007 — Finans ve Muhasebe](<01 - Finans ve Muhasebe/DEP-007 - Finans ve Muhasebe.md>)

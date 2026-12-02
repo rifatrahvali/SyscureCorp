@@ -12,6 +12,6 @@ Tedarik ihtiyaçlarının önceliklerini, talep ve teklif inceleme düzenini ve 
 
 Görev ve sınırlar profil dosyasındadır.
 
-## Departman
+## Departmanlar
 
 - [DEP-008 — Satın Alma](<01 - Satın Alma/DEP-008 - Satın Alma.md>)

@@ -2,8 +2,6 @@
 
 - **Unvan:** Satın Alma Uzmanı
 - **Birim:** [DEP-008 — Satın Alma](<DEP-008 - Satın Alma.md>)
-- **Yönetici:** [P036 Selin Arı](<../P036 - Selin Arı.md>) — Satın Alma Direktörü
-- **Bağlı personel:** —
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

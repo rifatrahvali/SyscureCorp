@@ -2,8 +2,6 @@
 
 - **Unvan:** Ticari İşler Direktörü
 - **Birim:** [DIR-002 — Ticari İşler Direktörlüğü](<DIR-002 - Ticari İşler Direktörlüğü.md>)
-- **Yönetici:** [P001 Selim Karaca](<../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/P001 - Selim Karaca.md>) — Genel Müdür
-- **Bağlı personel:** P022 Seda Yavuz
 - **Şema:** [Organizasyon Şeması](<../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

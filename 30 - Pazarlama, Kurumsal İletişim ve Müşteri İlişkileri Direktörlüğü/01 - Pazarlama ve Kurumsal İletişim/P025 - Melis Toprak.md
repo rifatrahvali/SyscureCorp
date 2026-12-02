@@ -2,8 +2,6 @@
 
 - **Unvan:** Pazarlama Uzmanı
 - **Birim:** [DEP-005 — Pazarlama ve Kurumsal İletişim](<DEP-005 - Pazarlama ve Kurumsal İletişim.md>)
-- **Yönetici:** [P034 Deniz Arman](<../P034 - Deniz Arman.md>) — Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörü
-- **Bağlı personel:** —
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

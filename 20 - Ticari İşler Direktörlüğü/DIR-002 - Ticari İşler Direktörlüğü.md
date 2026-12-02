@@ -12,6 +12,6 @@
 
 Görev ve sınırlar profil dosyasındadır.
 
-## Departman
+## Departmanlar
 
 - [DEP-004 — Satış ve Gayrimenkul](<01 - Satış ve Gayrimenkul/DEP-004 - Satış ve Gayrimenkul.md>)

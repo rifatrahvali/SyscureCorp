@@ -4,7 +4,7 @@
 
 ## Amaç
 
-Çalışanların işe başlayabilmesi için ihtiyaç duyduğu cihaz, hesap, bağlantı ve uygulama işlevlerini kullanıcı gözüyle toplar; kuruluş ihtiyaçlarını ilgili BT uzmanına devreder. Başlangıçta hizmet kurulmadığı için ilk iş arıza çözmek değildir. BT destek talebi ve ticket akışı bu aşamada kapsam dışıdır.
+Çalışanların işe başlayabilmesi için ihtiyaç duyduğu cihaz, hesap, bağlantı ve uygulama işlevlerini kullanıcı gözüyle toplar; kuruluş ihtiyaçlarını ilgili BT uzmanına devreder. Başlangıçta hizmet kurulmadığı için ilk iş arıza çözmek değildir. Bu departman başlangıçta ticket akışı kurmaz; ilk iş kullanıcı ihtiyacını toplamaktır. Proje geneli kapsam: [Proje Kapsamı](<../../00 - Kurumsal Yönetim/00 - Proje Kapsamı.md>).
 
 ## Ekip
 

@@ -2,8 +2,6 @@
 
 - **Unvan:** İnsan Kaynakları ve İdari İşler Direktörü
 - **Birim:** [DIR-006 — İnsan Kaynakları ve İdari İşler Direktörlüğü](<DIR-006 - İnsan Kaynakları ve İdari İşler.md>)
-- **Yönetici:** [P001 Selim Karaca](<../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/P001 - Selim Karaca.md>) — Genel Müdür
-- **Bağlı personel:** P031 Erdem Bozkurt, P039 Dilan Şen
 - **Şema:** [Organizasyon Şeması](<../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

@@ -2,8 +2,6 @@
 
 - **Unvan:** İdari İşler Uzmanı
 - **Birim:** [DEP-010 — İdari İşler](<DEP-010 - İdari İşler.md>)
-- **Yönetici:** [P037 Aylin Ersoy](<../P037 - Aylin Ersoy.md>) — İnsan Kaynakları ve İdari İşler Direktörü
-- **Bağlı personel:** —
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

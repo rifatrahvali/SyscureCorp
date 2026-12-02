@@ -2,8 +2,6 @@
 
 - **Unvan:** Finans ve Muhasebe Müdürü
 - **Birim:** [DEP-007 — Finans ve Muhasebe](<DEP-007 - Finans ve Muhasebe.md>)
-- **Yönetici:** [P035 Barış Yalçın](<../P035 - Barış Yalçın.md>) — Mali İşler Direktörü
-- **Bağlı personel:** P027 Mert Uslu, P028 Ceren Ateş
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

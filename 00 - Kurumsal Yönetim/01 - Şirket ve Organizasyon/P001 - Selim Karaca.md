@@ -2,8 +2,6 @@
 
 - **Unvan:** Genel Müdür
 - **Birim:** [ORG-001 — Genel Müdürlük](<ORG-001 - Genel Müdürlük.md>)
-- **Yönetici:** —
-- **Bağlı personel:** P002 Derya Aksoy, P003 Murat Özdemir, P034 Deniz Arman, P035 Barış Yalçın, P036 Selin Arı, P037 Aylin Ersoy, P038 Cem Aydın
 - **Şema:** [Organizasyon Şeması](<01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı
