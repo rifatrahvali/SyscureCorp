@@ -1,6 +1,6 @@
-# DEP-009 — İnsan Kaynakları
+# DEP-009 - İnsan Kaynakları
 
-**Üst birim:** [DIR-006 — İnsan Kaynakları ve İdari İşler Direktörlüğü](<../DIR-006 - İnsan Kaynakları ve İdari İşler.md>)
+**Üst birim:** [DIR-006 - İnsan Kaynakları ve İdari İşler Direktörlüğü](<../DIR-006 - İnsan Kaynakları ve İdari İşler.md>)
 
 ## Amaç
 

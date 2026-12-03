@@ -1,7 +1,7 @@
-# P029 — Levent Özer
+# P029 - Levent Özer
 
 - **Unvan:** Satın Alma Sorumlusu
-- **Birim:** [DEP-008 — Satın Alma](<DEP-008 - Satın Alma.md>)
+- **Birim:** [DEP-008 - Satın Alma](<DEP-008 - Satın Alma.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

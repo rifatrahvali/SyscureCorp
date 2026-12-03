@@ -1,6 +1,6 @@
-# DEP-007 — Finans ve Muhasebe
+# DEP-007 - Finans ve Muhasebe
 
-**Üst birim:** [DIR-004 — Mali İşler Direktörlüğü](<../DIR-004 - Mali İşler Direktörlüğü.md>)
+**Üst birim:** [DIR-004 - Mali İşler Direktörlüğü](<../DIR-004 - Mali İşler Direktörlüğü.md>)
 
 ## Amaç
 

@@ -1,7 +1,7 @@
-# P031 — Erdem Bozkurt
+# P031 - Erdem Bozkurt
 
 - **Unvan:** İnsan Kaynakları Uzmanı
-- **Birim:** [DEP-009 — İnsan Kaynakları](<DEP-009 - İnsan Kaynakları.md>)
+- **Birim:** [DEP-009 - İnsan Kaynakları](<DEP-009 - İnsan Kaynakları.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

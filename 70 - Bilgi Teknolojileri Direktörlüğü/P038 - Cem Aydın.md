@@ -1,7 +1,7 @@
-# P038 — Cem Aydın
+# P038 - Cem Aydın
 
 - **Unvan:** Bilgi Teknolojileri Direktörü
-- **Birim:** [DIR-007 — Bilgi Teknolojileri Direktörlüğü](<DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
+- **Birim:** [DIR-007 - Bilgi Teknolojileri Direktörlüğü](<DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 - **Şema:** [Organizasyon Şeması](<../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

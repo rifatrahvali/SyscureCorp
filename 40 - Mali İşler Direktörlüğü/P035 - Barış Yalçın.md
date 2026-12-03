@@ -1,7 +1,7 @@
-# P035 — Barış Yalçın
+# P035 - Barış Yalçın
 
 - **Unvan:** Mali İşler Direktörü
-- **Birim:** [DIR-004 — Mali İşler Direktörlüğü](<DIR-004 - Mali İşler Direktörlüğü.md>)
+- **Birim:** [DIR-004 - Mali İşler Direktörlüğü](<DIR-004 - Mali İşler Direktörlüğü.md>)
 - **Şema:** [Organizasyon Şeması](<../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

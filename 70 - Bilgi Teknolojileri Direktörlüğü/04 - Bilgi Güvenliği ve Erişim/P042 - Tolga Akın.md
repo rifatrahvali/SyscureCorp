@@ -1,7 +1,7 @@
-# P042 — Tolga Akın
+# P042 - Tolga Akın
 
 - **Unvan:** Bilgi Güvenliği ve Erişim Uzmanı
-- **Birim:** [DEP-014 — Bilgi Güvenliği ve Erişim](<DEP-014 - Bilgi Güvenliği ve Erişim.md>)
+- **Birim:** [DEP-014 - Bilgi Güvenliği ve Erişim](<DEP-014 - Bilgi Güvenliği ve Erişim.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

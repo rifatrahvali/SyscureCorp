@@ -1,10 +1,10 @@
-# DEP-002 — Mühendislik
+# DEP-002 - Mühendislik
 
-**Üst birim:** [DIR-001 — Teknik Operasyonlar Direktörlüğü](<../DIR-001 - Teknik Operasyonlar Direktörlüğü.md>)
+**Üst birim:** [DIR-001 - Teknik Operasyonlar Direktörlüğü](<../DIR-001 - Teknik Operasyonlar Direktörlüğü.md>)
 
 ## Amaç
 
-Mimari tasarıma ve saha bilgisine dayalı mühendislik girdilerini hazırlar. Taşıyıcı sistem, elektrik, mekanik, harita ve metraj çalışmaları aynı departmanda koordine edilir. Mimari kararın sahibi [DEP-001 — Mimarlık ve Tasarım](<../01 - Mimarlık ve Tasarım/DEP-001 - Mimarlık ve Tasarım.md>) departmanıdır; bu departman kendi teknik varsayım ve hesaplarının sahibidir.
+Mimari tasarıma ve saha bilgisine dayalı mühendislik girdilerini hazırlar. Taşıyıcı sistem, elektrik, mekanik, harita ve metraj çalışmaları aynı departmanda koordine edilir. Mimari kararın sahibi [DEP-001 - Mimarlık ve Tasarım](<../01 - Mimarlık ve Tasarım/DEP-001 - Mimarlık ve Tasarım.md>) departmanıdır; bu departman kendi teknik varsayım ve hesaplarının sahibidir.
 
 ## Ekip
 
@@ -20,6 +20,6 @@ Mimari tasarıma ve saha bilgisine dayalı mühendislik girdilerini hazırlar. T
 
 ## Sınırlar
 
-- Bina elektrik ve mekanik sistemleri BT altyapısına dahil değildir; BT işletimi [DIR-007 — Bilgi Teknolojileri Direktörlüğündedir](<../../70 - Bilgi Teknolojileri Direktörlüğü/DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>).
+- Bina elektrik ve mekanik sistemleri BT altyapısına dahil değildir; BT işletimi [DIR-007 - Bilgi Teknolojileri Direktörlüğündedir](<../../70 - Bilgi Teknolojileri Direktörlüğü/DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>).
 - Metraj, kaynak çizim sürümüne bağlıdır.
 - Mesleki imza ve mevzuat yetkileri somut iş başladığında ayrıca doğrulanır.

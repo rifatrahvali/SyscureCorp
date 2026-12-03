@@ -1,7 +1,7 @@
-# P012 — Eylül Kılıç
+# P012 - Eylül Kılıç
 
 - **Unvan:** Statik Proje Mühendisi
-- **Birim:** [DEP-002 — Mühendislik](<DEP-002 - Mühendislik.md>)
+- **Birim:** [DEP-002 - Mühendislik](<DEP-002 - Mühendislik.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

@@ -1,7 +1,7 @@
-# P024 — Yusuf Demirtaş
+# P024 - Yusuf Demirtaş
 
 - **Unvan:** Satış Temsilcisi
-- **Birim:** [DEP-004 — Satış ve Gayrimenkul](<DEP-004 - Satış ve Gayrimenkul.md>)
+- **Birim:** [DEP-004 - Satış ve Gayrimenkul](<DEP-004 - Satış ve Gayrimenkul.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

@@ -1,6 +1,6 @@
-# DIR-007 — Bilgi Teknolojileri Direktörlüğü
+# DIR-007 - Bilgi Teknolojileri Direktörlüğü
 
-**Üst birim:** [ORG-001 — Genel Müdürlük](<../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/ORG-001 - Genel Müdürlük.md>)
+**Üst birim:** [ORG-001 - Genel Müdürlük](<../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/ORG-001 - Genel Müdürlük.md>)
 
 ## Amaç
 
@@ -8,15 +8,15 @@
 
 ## Direktör profili
 
-[P038 Cem Aydın — Bilgi Teknolojileri Direktörü](<P038 - Cem Aydın.md>)
+[P038 Cem Aydın - Bilgi Teknolojileri Direktörü](<P038 - Cem Aydın.md>)
 
 Görev ve sınırlar profil dosyasındadır.
 
 ## Departmanlar
 
-- [DEP-011 — Help Desk ve Son Kullanıcı Hizmetleri](<01 - Help Desk ve Son Kullanıcı Hizmetleri/DEP-011 - Help Desk ve Son Kullanıcı Hizmetleri.md>)
-- [DEP-012 — Sistem ve Sunucu Yönetimi](<02 - Sistem ve Sunucu Yönetimi/DEP-012 - Sistem ve Sunucu Yönetimi.md>)
-- [DEP-013 — Ağ ve İletişim Altyapısı](<03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>)
-- [DEP-014 — Bilgi Güvenliği ve Erişim](<04 - Bilgi Güvenliği ve Erişim/DEP-014 - Bilgi Güvenliği ve Erişim.md>)
-- [DEP-015 — Kurumsal Uygulamalar ve Yazılım](<05 - Kurumsal Uygulamalar ve Yazılım/DEP-015 - Kurumsal Uygulamalar ve Yazılım.md>)
-- [DEP-016 — Veri, Yedekleme ve İş Sürekliliği](<06 - Veri, Yedekleme ve İş Sürekliliği/DEP-016 - Veri, Yedekleme ve İş Sürekliliği.md>)
+- [DEP-011 - Help Desk ve Son Kullanıcı Hizmetleri](<01 - Help Desk ve Son Kullanıcı Hizmetleri/DEP-011 - Help Desk ve Son Kullanıcı Hizmetleri.md>)
+- [DEP-012 - Sistem ve Sunucu Yönetimi](<02 - Sistem ve Sunucu Yönetimi/DEP-012 - Sistem ve Sunucu Yönetimi.md>)
+- [DEP-013 - Ağ ve İletişim Altyapısı](<03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>)
+- [DEP-014 - Bilgi Güvenliği ve Erişim](<04 - Bilgi Güvenliği ve Erişim/DEP-014 - Bilgi Güvenliği ve Erişim.md>)
+- [DEP-015 - Kurumsal Uygulamalar ve Yazılım](<05 - Kurumsal Uygulamalar ve Yazılım/DEP-015 - Kurumsal Uygulamalar ve Yazılım.md>)
+- [DEP-016 - Veri, Yedekleme ve İş Sürekliliği](<06 - Veri, Yedekleme ve İş Sürekliliği/DEP-016 - Veri, Yedekleme ve İş Sürekliliği.md>)

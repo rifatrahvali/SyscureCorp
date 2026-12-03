@@ -1,6 +1,6 @@
-# DEP-008 — Satın Alma
+# DEP-008 - Satın Alma
 
-**Üst birim:** [DIR-005 — Satın Alma Direktörlüğü](<../DIR-005 - Satın Alma Direktörlüğü.md>)
+**Üst birim:** [DIR-005 - Satın Alma Direktörlüğü](<../DIR-005 - Satın Alma Direktörlüğü.md>)
 
 ## Amaç
 

@@ -1,7 +1,7 @@
-# P021 — Burcu Can
+# P021 - Burcu Can
 
 - **Unvan:** İş Sağlığı ve Güvenliği Uzmanı
-- **Birim:** [DEP-003 — Proje ve Şantiye](<DEP-003 - Proje ve Şantiye.md>)
+- **Birim:** [DEP-003 - Proje ve Şantiye](<DEP-003 - Proje ve Şantiye.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

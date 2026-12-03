@@ -1,7 +1,7 @@
-# P025 — Melis Toprak
+# P025 - Melis Toprak
 
 - **Unvan:** Pazarlama Uzmanı
-- **Birim:** [DEP-005 — Pazarlama ve Kurumsal İletişim](<DEP-005 - Pazarlama ve Kurumsal İletişim.md>)
+- **Birim:** [DEP-005 - Pazarlama ve Kurumsal İletişim](<DEP-005 - Pazarlama ve Kurumsal İletişim.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

@@ -1,12 +1,12 @@
-# P039 — Dilan Şen
+# P039 - Dilan Şen
 
 - **Unvan:** İdari İşler Uzmanı
-- **Birim:** [DEP-010 — İdari İşler](<DEP-010 - İdari İşler.md>)
+- **Birim:** [DEP-010 - İdari İşler](<DEP-010 - İdari İşler.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı
 
-Birimlerin çalışma biçimi, mahremiyet ve kapasite ihtiyaçlarını toplar; oda, masa, ortak alan ve dolaşım taslağını hazırlar; BT'nin teknik alan ve bağlantı ihtiyacıyla çakışmaları birlikte çözer; kişi–masa ve varlık–konum kayıtlarını tutar.
+Birimlerin çalışma biçimi, mahremiyet ve kapasite ihtiyaçlarını toplar; oda, masa, ortak alan ve dolaşım taslağını hazırlar; BT'nin teknik alan ve bağlantı ihtiyacıyla çakışmaları birlikte çözer; kişi-masa ve varlık-konum kayıtlarını tutar.
 
 ## Sınırlar
 

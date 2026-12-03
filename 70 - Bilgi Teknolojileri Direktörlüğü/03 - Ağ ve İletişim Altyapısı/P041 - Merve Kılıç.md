@@ -1,7 +1,7 @@
-# P041 — Merve Kılıç
+# P041 - Merve Kılıç
 
 - **Unvan:** Ağ ve İletişim Uzmanı
-- **Birim:** [DEP-013 — Ağ ve İletişim Altyapısı](<DEP-013 - Ağ ve İletişim Altyapısı.md>)
+- **Birim:** [DEP-013 - Ağ ve İletişim Altyapısı](<DEP-013 - Ağ ve İletişim Altyapısı.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

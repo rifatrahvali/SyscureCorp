@@ -1,10 +1,10 @@
-# DEP-003 — Proje ve Şantiye
+# DEP-003 - Proje ve Şantiye
 
-**Üst birim:** [DIR-001 — Teknik Operasyonlar Direktörlüğü](<../DIR-001 - Teknik Operasyonlar Direktörlüğü.md>)
+**Üst birim:** [DIR-001 - Teknik Operasyonlar Direktörlüğü](<../DIR-001 - Teknik Operasyonlar Direktörlüğü.md>)
 
 ## Amaç
 
-Gelecekte açılacak projelerde yapım hazırlığı, saha uygulaması, ilerleme ve teknik soru akışını koordine eder. Mimari bilginin sahibi [DEP-001 — Mimarlık ve Tasarım](<../01 - Mimarlık ve Tasarım/DEP-001 - Mimarlık ve Tasarım.md>), disiplin hesaplarının sahibi [DEP-002 — Mühendislik](<../02 - Mühendislik/DEP-002 - Mühendislik.md>) departmanıdır; bu ekip bilgileri uygulamada kullanır ve sahadan gelen soruları kaynak disipline taşır. Satın alma, mali kayıt, resmî proje onayı ve tasarım değişikliği tek taraflı yapılmaz.
+Gelecekte açılacak projelerde yapım hazırlığı, saha uygulaması, ilerleme ve teknik soru akışını koordine eder. Mimari bilginin sahibi [DEP-001 - Mimarlık ve Tasarım](<../01 - Mimarlık ve Tasarım/DEP-001 - Mimarlık ve Tasarım.md>), disiplin hesaplarının sahibi [DEP-002 - Mühendislik](<../02 - Mühendislik/DEP-002 - Mühendislik.md>) departmanıdır; bu ekip bilgileri uygulamada kullanır ve sahadan gelen soruları kaynak disipline taşır. Satın alma, mali kayıt, resmî proje onayı ve tasarım değişikliği tek taraflı yapılmaz.
 
 ## Ekip
 

@@ -1,6 +1,6 @@
-# DEP-011 — Help Desk ve Son Kullanıcı Hizmetleri
+# DEP-011 - Help Desk ve Son Kullanıcı Hizmetleri
 
-**Üst birim:** [DIR-007 — Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
+**Üst birim:** [DIR-007 - Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 ## Amaç
 

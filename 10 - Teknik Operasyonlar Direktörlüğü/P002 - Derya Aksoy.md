@@ -1,7 +1,7 @@
-# P002 — Derya Aksoy
+# P002 - Derya Aksoy
 
 - **Unvan:** Teknik Operasyonlar Direktörü
-- **Birim:** [DIR-001 — Teknik Operasyonlar Direktörlüğü](<DIR-001 - Teknik Operasyonlar Direktörlüğü.md>)
+- **Birim:** [DIR-001 - Teknik Operasyonlar Direktörlüğü](<DIR-001 - Teknik Operasyonlar Direktörlüğü.md>)
 - **Şema:** [Organizasyon Şeması](<../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

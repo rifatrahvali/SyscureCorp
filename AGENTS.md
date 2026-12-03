@@ -1,4 +1,4 @@
-# AGENTS.md — SyscureCorp
+# AGENTS.md - SyscureCorp
 
 Bu dosya, bu depoda çalışan tüm yapay zekâ ajanları (Codex, Gemini, Antigravity vb.) için ortak başlangıç ve çalışma protokolüdür. Amaç, oturum veya araç değiştiğinde bağlam kaybını önlemektir.
 
@@ -6,9 +6,9 @@ Bu dosya, bu depoda çalışan tüm yapay zekâ ajanları (Codex, Gemini, Antigr
 
 Yeni bir oturumda veya araç geçişinde iş yapmadan önce şu dosyaları sırayla oku:
 
-1. [Çalışma Planı](<00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) — Aktif aşama, son durum, sabit kararlar ve açık konuların tek kaynağı.
-2. [Proje Kapsamı](<00 - Kurumsal Yönetim/00 - Proje Kapsamı.md>) — Proje amacı, şirket modeli, kapsam dışı sınırlar ve belge sorumluluk matrisi.
-3. [Şirket Profili](<00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/00 - Şirket Profili.md>) — Faaliyet, gelir modeli ve başlangıç durumu.
+1. [Çalışma Planı](<00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) - Aktif aşama, son durum, sabit kararlar ve açık konuların tek kaynağı.
+2. [Proje Kapsamı](<00 - Kurumsal Yönetim/00 - Proje Kapsamı.md>) - Proje amacı, şirket modeli, kapsam dışı sınırlar ve belge sorumluluk matrisi.
+3. [Şirket Profili](<00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/00 - Şirket Profili.md>) - Faaliyet, gelir modeli ve başlangıç durumu.
 4. Kadro, birim veya yetkiyle ilgili bir görev varsa ayrıca oku:
    - [Organizasyon Şeması](<00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
    - [Birim Kataloğu](<00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/02 - Birim Kataloğu.md>)
@@ -16,7 +16,7 @@ Yeni bir oturumda veya araç geçişinde iş yapmadan önce şu dosyaları sıra
 ## 2. Değişmez Kurallar
 
 - **Tek kaynak ilkesi:** Her bilginin tek bir yetkili belgesi vardır ([Proje Kapsamı](<00 - Kurumsal Yönetim/00 - Proje Kapsamı.md>) içindeki *Belge sorumlulukları* tablosu). Aynı bilgiyi ikinci bir dosyada kopyalama; bağlantı ver.
-- **Kod + Ad kuralı:** Birim veya kişi kodu (`ORG-XXX`, `DIR-XXX`, `DEP-XXX`, `PXXX`) kullanıldığında yanında tam adı da yazılır (ör. `DIR-007 — Bilgi Teknolojileri Direktörlüğü`, `P038 Cem Aydın`). Yalnız kod yazılmaz.
+- **Kod + Ad kuralı:** Birim veya kişi kodu (`ORG-XXX`, `DIR-XXX`, `DEP-XXX`, `PXXX`) kullanıldığında yanında tam adı da yazılır (ör. `DIR-007 - Bilgi Teknolojileri Direktörlüğü`, `P038 Cem Aydın`). Yalnız kod yazılmaz.
 - **Kalıcı kodlar:** `ORG`, `DIR`, `DEP` ve `P` kodları kalıcıdır; kullanımdan kalkan kod başka kayda verilmez. Sıradaki boş kodlar [Organizasyon Şeması](<00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>) belgesinden izlenir.
 - **Tıklanabilir çapraz referanslar:** Dosya, birim veya kişi adı geçtiğinde göreli Markdown bağlantısı (`[Etiket](<göreli/yol.md>)`) kullanılır. Düzenleme sonrası kırık bağlantı bırakılmaz.
 - **Rol ve kapsam sınırları:**

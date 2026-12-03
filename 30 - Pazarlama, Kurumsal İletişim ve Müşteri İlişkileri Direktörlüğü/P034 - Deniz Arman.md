@@ -1,7 +1,7 @@
-# P034 — Deniz Arman
+# P034 - Deniz Arman
 
 - **Unvan:** Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörü
-- **Birim:** [DIR-003 — Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörlüğü](<DIR-003 - Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri.md>)
+- **Birim:** [DIR-003 - Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörlüğü](<DIR-003 - Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri.md>)
 - **Şema:** [Organizasyon Şeması](<../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

@@ -1,7 +1,7 @@
-# P043 — Buse Uçar
+# P043 - Buse Uçar
 
 - **Unvan:** Kurumsal Uygulamalar ve Yazılım Uzmanı
-- **Birim:** [DEP-015 — Kurumsal Uygulamalar ve Yazılım](<DEP-015 - Kurumsal Uygulamalar ve Yazılım.md>)
+- **Birim:** [DEP-015 - Kurumsal Uygulamalar ve Yazılım](<DEP-015 - Kurumsal Uygulamalar ve Yazılım.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

@@ -1,7 +1,7 @@
-# P018 — Umut Polat
+# P018 - Umut Polat
 
 - **Unvan:** Şantiye Şefi
-- **Birim:** [DEP-003 — Proje ve Şantiye](<DEP-003 - Proje ve Şantiye.md>)
+- **Birim:** [DEP-003 - Proje ve Şantiye](<DEP-003 - Proje ve Şantiye.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

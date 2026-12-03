@@ -1,6 +1,6 @@
-# DEP-004 — Satış ve Gayrimenkul
+# DEP-004 - Satış ve Gayrimenkul
 
-**Üst birim:** [DIR-002 — Ticari İşler Direktörlüğü](<../DIR-002 - Ticari İşler Direktörlüğü.md>)
+**Üst birim:** [DIR-002 - Ticari İşler Direktörlüğü](<../DIR-002 - Ticari İşler Direktörlüğü.md>)
 
 ## Amaç
 
@@ -16,6 +16,6 @@
 
 ## Sınırlar
 
-- Teknik özellik [DEP-001 — Mimarlık ve Tasarım](<../../10 - Teknik Operasyonlar Direktörlüğü/01 - Mimarlık ve Tasarım/DEP-001 - Mimarlık ve Tasarım.md>) ve [DEP-002 — Mühendislik](<../../10 - Teknik Operasyonlar Direktörlüğü/02 - Mühendislik/DEP-002 - Mühendislik.md>) departmanlarından, yapım ve teslim durumu [DEP-003 — Proje ve Şantiye](<../../10 - Teknik Operasyonlar Direktörlüğü/03 - Proje ve Şantiye/DEP-003 - Proje ve Şantiye.md>) departmanından doğrulanır.
+- Teknik özellik [DEP-001 - Mimarlık ve Tasarım](<../../10 - Teknik Operasyonlar Direktörlüğü/01 - Mimarlık ve Tasarım/DEP-001 - Mimarlık ve Tasarım.md>) ve [DEP-002 - Mühendislik](<../../10 - Teknik Operasyonlar Direktörlüğü/02 - Mühendislik/DEP-002 - Mühendislik.md>) departmanlarından, yapım ve teslim durumu [DEP-003 - Proje ve Şantiye](<../../10 - Teknik Operasyonlar Direktörlüğü/03 - Proje ve Şantiye/DEP-003 - Proje ve Şantiye.md>) departmanından doğrulanır.
 - İlan ve tanıtım içeriği Pazarlama ve Kurumsal İletişim'in; ödeme ve muhasebe kayıtları Mali İşler'in işidir.
 - Müşteriyle görüşme, fiyat onayı veya para tahsil etme yetkisi anlamına gelmez.

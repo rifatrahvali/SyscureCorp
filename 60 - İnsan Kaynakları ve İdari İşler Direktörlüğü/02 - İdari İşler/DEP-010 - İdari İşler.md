@@ -1,6 +1,6 @@
-# DEP-010 — İdari İşler
+# DEP-010 - İdari İşler
 
-**Üst birim:** [DIR-006 — İnsan Kaynakları ve İdari İşler Direktörlüğü](<../DIR-006 - İnsan Kaynakları ve İdari İşler.md>)
+**Üst birim:** [DIR-006 - İnsan Kaynakları ve İdari İşler Direktörlüğü](<../DIR-006 - İnsan Kaynakları ve İdari İşler.md>)
 
 ## Amaç
 

@@ -1,10 +1,10 @@
-# DEP-001 — Mimarlık ve Tasarım
+# DEP-001 - Mimarlık ve Tasarım
 
-**Üst birim:** [DIR-001 — Teknik Operasyonlar Direktörlüğü](<../DIR-001 - Teknik Operasyonlar Direktörlüğü.md>)
+**Üst birim:** [DIR-001 - Teknik Operasyonlar Direktörlüğü](<../DIR-001 - Teknik Operasyonlar Direktörlüğü.md>)
 
 ## Amaç
 
-Konut, ofis ve ticari yapı projelerinde mekânsal ihtiyaçları mimari çözüme dönüştürür; tasarım kararlarını diğer disiplinlerin çalışabileceği çizim, model ve açıklamalara aktarır. Statik, elektrik ve mekanik hesaplar [DEP-002 — Mühendislik](<../02 - Mühendislik/DEP-002 - Mühendislik.md>) departmanının; şantiye uygulamasının yönetimi [DEP-003 — Proje ve Şantiye](<../03 - Proje ve Şantiye/DEP-003 - Proje ve Şantiye.md>) departmanının işidir.
+Konut, ofis ve ticari yapı projelerinde mekânsal ihtiyaçları mimari çözüme dönüştürür; tasarım kararlarını diğer disiplinlerin çalışabileceği çizim, model ve açıklamalara aktarır. Statik, elektrik ve mekanik hesaplar [DEP-002 - Mühendislik](<../02 - Mühendislik/DEP-002 - Mühendislik.md>) departmanının; şantiye uygulamasının yönetimi [DEP-003 - Proje ve Şantiye](<../03 - Proje ve Şantiye/DEP-003 - Proje ve Şantiye.md>) departmanının işidir.
 
 ## Ekip
 
@@ -19,5 +19,5 @@ Konut, ofis ve ticari yapı projelerinde mekânsal ihtiyaçları mimari çözüm
 
 ## Sınırlar
 
-- Mimari karar bu departmanda, disiplin hesabı [DEP-002 — Mühendislik](<../02 - Mühendislik/DEP-002 - Mühendislik.md>) departmanında, saha uygulama bilgisi [DEP-003 — Proje ve Şantiye](<../03 - Proje ve Şantiye/DEP-003 - Proje ve Şantiye.md>) departmanında kalır.
+- Mimari karar bu departmanda, disiplin hesabı [DEP-002 - Mühendislik](<../02 - Mühendislik/DEP-002 - Mühendislik.md>) departmanında, saha uygulama bilgisi [DEP-003 - Proje ve Şantiye](<../03 - Proje ve Şantiye/DEP-003 - Proje ve Şantiye.md>) departmanında kalır.
 - Mesleki imza ve yasal yetki ataması bu belgeden doğmaz.

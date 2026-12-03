@@ -1,7 +1,7 @@
-# P008 — Nilay Arslan
+# P008 - Nilay Arslan
 
 - **Unvan:** BIM Uzmanı
-- **Birim:** [DEP-001 — Mimarlık ve Tasarım](<DEP-001 - Mimarlık ve Tasarım.md>)
+- **Birim:** [DEP-001 - Mimarlık ve Tasarım](<DEP-001 - Mimarlık ve Tasarım.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

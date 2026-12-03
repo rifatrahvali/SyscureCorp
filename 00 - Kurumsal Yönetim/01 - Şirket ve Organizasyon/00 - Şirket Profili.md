@@ -1,4 +1,4 @@
-# SyscureCorp — Şirket Profili
+# SyscureCorp - Şirket Profili
 
 ## Faaliyet ve gelir modeli
 

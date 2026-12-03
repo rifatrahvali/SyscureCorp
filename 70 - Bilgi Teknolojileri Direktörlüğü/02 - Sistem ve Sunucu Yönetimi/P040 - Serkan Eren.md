@@ -1,7 +1,7 @@
-# P040 — Serkan Eren
+# P040 - Serkan Eren
 
 - **Unvan:** Sistem ve Sunucu Uzmanı
-- **Birim:** [DEP-012 — Sistem ve Sunucu Yönetimi](<DEP-012 - Sistem ve Sunucu Yönetimi.md>)
+- **Birim:** [DEP-012 - Sistem ve Sunucu Yönetimi](<DEP-012 - Sistem ve Sunucu Yönetimi.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

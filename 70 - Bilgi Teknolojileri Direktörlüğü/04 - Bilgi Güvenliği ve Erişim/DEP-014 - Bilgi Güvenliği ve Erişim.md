@@ -1,6 +1,6 @@
-# DEP-014 — Bilgi Güvenliği ve Erişim
+# DEP-014 - Bilgi Güvenliği ve Erişim
 
-**Üst birim:** [DIR-007 — Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
+**Üst birim:** [DIR-007 - Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 ## Amaç
 

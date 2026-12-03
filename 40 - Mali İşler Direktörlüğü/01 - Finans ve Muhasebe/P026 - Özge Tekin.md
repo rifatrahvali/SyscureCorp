@@ -1,7 +1,7 @@
-# P026 — Özge Tekin
+# P026 - Özge Tekin
 
 - **Unvan:** Finans ve Muhasebe Müdürü
-- **Birim:** [DEP-007 — Finans ve Muhasebe](<DEP-007 - Finans ve Muhasebe.md>)
+- **Birim:** [DEP-007 - Finans ve Muhasebe](<DEP-007 - Finans ve Muhasebe.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

@@ -1,6 +1,6 @@
-# SyscureCorp — Çalışma Planı
+# SyscureCorp - Çalışma Planı
 
-**Son güncelleme:** 02.12.2026
+**Son güncelleme:** 03.12.2026
 
 ## Projenin amacı
 
@@ -24,6 +24,7 @@ Ofis ve fiziksel yerleşim: bina/kat, oda, masa kapasitesi, mahremiyet ve teknik
 - BT dışındaki şirket işleri tanımlı şirket modelinde ilgili roller tarafından temsil edilir; gerçek operasyon yürütülmez.
 - Dış dünya ve ticket sınırları: [Proje Kapsamı](<00 - Proje Kapsamı.md>).
 - Kurumsal belgelerde mesleki dil kullanılır.
+- Belgelerde ayırıcı olarak yalnız tire (-) kullanılır.
 - Her personelin kendi tanım dosyası vardır; görev tanımının tek kaynağı bu dosyadır.
 - Kod kullanılıyorsa yanında adı da yazılır; yalnız kod kullanılmaz.
 - 3B aşaması ofis yerleşiminden sonra gelir; tek aşamada iki çıktı üretir.

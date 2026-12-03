@@ -1,6 +1,6 @@
-# DEP-015 — Kurumsal Uygulamalar ve Yazılım
+# DEP-015 - Kurumsal Uygulamalar ve Yazılım
 
-**Üst birim:** [DIR-007 — Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
+**Üst birim:** [DIR-007 - Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 ## Amaç
 

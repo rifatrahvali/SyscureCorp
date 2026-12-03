@@ -1,6 +1,6 @@
-# DEP-016 — Veri, Yedekleme ve İş Sürekliliği
+# DEP-016 - Veri, Yedekleme ve İş Sürekliliği
 
-**Üst birim:** [DIR-007 — Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
+**Üst birim:** [DIR-007 - Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 ## Amaç
 

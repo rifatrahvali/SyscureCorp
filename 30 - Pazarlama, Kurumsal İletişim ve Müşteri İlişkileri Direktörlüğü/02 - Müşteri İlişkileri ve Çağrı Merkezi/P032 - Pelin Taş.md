@@ -1,7 +1,7 @@
-# P032 — Pelin Taş
+# P032 - Pelin Taş
 
 - **Unvan:** Müşteri Temsilcisi
-- **Birim:** [DEP-006 — Müşteri İlişkileri ve Çağrı Merkezi](<DEP-006 - Müşteri İlişkileri ve Çağrı Merkezi.md>)
+- **Birim:** [DEP-006 - Müşteri İlişkileri ve Çağrı Merkezi](<DEP-006 - Müşteri İlişkileri ve Çağrı Merkezi.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

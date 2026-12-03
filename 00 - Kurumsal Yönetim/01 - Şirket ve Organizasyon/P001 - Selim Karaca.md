@@ -1,7 +1,7 @@
-# P001 — Selim Karaca
+# P001 - Selim Karaca
 
 - **Unvan:** Genel Müdür
-- **Birim:** [ORG-001 — Genel Müdürlük](<ORG-001 - Genel Müdürlük.md>)
+- **Birim:** [ORG-001 - Genel Müdürlük](<ORG-001 - Genel Müdürlük.md>)
 - **Şema:** [Organizasyon Şeması](<01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı

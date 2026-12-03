@@ -1,6 +1,6 @@
-# DEP-013 — Ağ ve İletişim Altyapısı
+# DEP-013 - Ağ ve İletişim Altyapısı
 
-**Üst birim:** [DIR-007 — Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
+**Üst birim:** [DIR-007 - Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 ## Amaç
 

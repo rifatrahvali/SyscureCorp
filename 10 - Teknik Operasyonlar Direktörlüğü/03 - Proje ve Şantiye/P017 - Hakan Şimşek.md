@@ -1,7 +1,7 @@
-# P017 — Hakan Şimşek
+# P017 - Hakan Şimşek
 
 - **Unvan:** Proje ve Şantiye Müdürü
-- **Birim:** [DEP-003 — Proje ve Şantiye](<DEP-003 - Proje ve Şantiye.md>)
+- **Birim:** [DEP-003 - Proje ve Şantiye](<DEP-003 - Proje ve Şantiye.md>)
 - **Şema:** [Organizasyon Şeması](<../../00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 
 ## Görev tanımı
