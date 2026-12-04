@@ -1,0 +1,712 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4288" height="2764" viewBox="0 0 2144 1382" lang="tr"><title>SyscureCorp - Tek katlı ofis yerleşimi</title><desc>44 isimli çalışma yeri, 24 birim ve ayrı sistem odası. Ölçeksiz taslak.</desc>
+<defs><clipPath id="outline"><path d="M5.3 5.2H56.8V26H41V33L38 39H24L21 34V26H5.3Z"/></clipPath><g id="desk"><image width="62" height="41.34" xlink:href="data:image/png;base64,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" clip-path="url(#outline)"/></g><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#ccc8b9" stroke-width=".7"/></pattern></defs>
+<rect x="0" y="0" width="2144" height="1382" rx="0" fill="#fbf9f3" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="2144" height="10" rx="0" fill="#234c49" stroke="none" stroke-width="1"/>
+<text x="72" y="58" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" letter-spacing="3" fill="#1e3332">SYSCURECORP</text>
+<path d="M275 50 L323 50" fill="none" stroke="#a45539" stroke-width="2" />
+<text x="342" y="57" font-family="Helvetica Neue,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" letter-spacing="2.2" fill="#4e6460">OFİS VE FİZİKSEL YERLEŞİM</text>
+<text x="70" y="139" font-family="Georgia,serif" font-size="72" font-weight="400" text-anchor="start" letter-spacing="0" fill="#1e3332">Tek katlı ofis planı</text>
+<text x="74" y="180" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4e6460">Çalışma alanları, ortak kullanım ve teknik hacim</text>
+<path d="M1435 83 L1435 163" fill="none" stroke="#c6cdc3" stroke-width="1" />
+<text x="1455" y="130" font-family="Georgia,serif" font-size="53" font-weight="400" text-anchor="start" letter-spacing="0" fill="#1e3332">44</text>
+<text x="1457" y="158" font-family="Helvetica Neue,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.35" fill="#4e6460">ÇALIŞAN</text>
+<path d="M1645 83 L1645 163" fill="none" stroke="#c6cdc3" stroke-width="1" />
+<text x="1665" y="130" font-family="Georgia,serif" font-size="53" font-weight="400" text-anchor="start" letter-spacing="0" fill="#1e3332">7</text>
+<text x="1667" y="158" font-family="Helvetica Neue,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.35" fill="#4e6460">DİREKTÖRLÜK</text>
+<path d="M1855 83 L1855 163" fill="none" stroke="#c6cdc3" stroke-width="1" />
+<text x="1875" y="130" font-family="Georgia,serif" font-size="53" font-weight="400" text-anchor="start" letter-spacing="0" fill="#1e3332">16</text>
+<text x="1877" y="158" font-family="Helvetica Neue,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.35" fill="#4e6460">DEPARTMAN</text>
+<path d="M72 207 L2072 207" fill="none" stroke="#bfc9be" stroke-width="1" />
+<text x="73" y="234" font-family="Helvetica Neue,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.7" fill="#1e3332">01   /   ZEMİN KAT</text>
+<text x="2070" y="234" font-family="Helvetica Neue,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="end" letter-spacing="1.5" fill="#4e6460">ŞEMATİK YERLEŞİM    /    ÖLÇEKSİZ TASLAK</text>
+<g transform="translate(72 259)">
+<rect x="0" y="0" width="2000" height="909" rx="0" fill="#e2e4d9" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="2000" height="909" rx="0" fill="#f9f5e9" stroke="#2b4142" stroke-width="6"/>
+<rect x="0" y="0" width="350" height="252" rx="0" fill="#e2efec" stroke="#2b4142" stroke-width="3"/>
+<path d="M80.5 0 L262.5 0" fill="none" stroke="#b6d5d1" stroke-width="7" />
+<path d="M80.5 -2 L262.5 -2" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M80.5 2 L262.5 2" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M80.5 -3 L80.5 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M171.5 -3 L171.5 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M262.5 -3 L262.5 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Mimarl%C4%B1k%20ve%20Tasar%C4%B1m/DEP-001%20-%20Mimarl%C4%B1k%20ve%20Tasar%C4%B1m.md">
+<g data-unit="DEP-001">
+<text x="15" y="24" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#21655e">TASARIM STÜDYOSU</text>
+<text x="15" y="49" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Mimarlık ve Tasarım</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Mimarl%C4%B1k%20ve%20Tasar%C4%B1m/P004%20-%20Ay%C5%9Fe%20Demir.md">
+<g data-person="4"><use x="32.666666666666664" y="71.5" xlink:href="#desk"/>
+<text x="63.666666666666664" y="125.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Ayşe Demir</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Mimarl%C4%B1k%20ve%20Tasar%C4%B1m/P005%20-%20Ece%20Y%C4%B1lmaz.md">
+<g data-person="5"><use x="144.0" y="71.5" xlink:href="#desk"/>
+<text x="175.0" y="125.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Ece Yılmaz</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Mimarl%C4%B1k%20ve%20Tasar%C4%B1m/P006%20-%20Berk%20Ayd%C4%B1n.md">
+<g data-person="6"><use x="255.33333333333331" y="71.5" xlink:href="#desk"/>
+<text x="286.3333333333333" y="125.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Berk Aydın</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Mimarl%C4%B1k%20ve%20Tasar%C4%B1m/P007%20-%20Zeynep%20%C3%87elik.md">
+<g data-person="7"><use x="32.666666666666664" y="157.5" xlink:href="#desk"/>
+<text x="63.666666666666664" y="211.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Zeynep Çelik</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Mimarl%C4%B1k%20ve%20Tasar%C4%B1m/P008%20-%20Nilay%20Arslan.md">
+<g data-person="8"><use x="144.0" y="157.5" xlink:href="#desk"/>
+<text x="175.0" y="211.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Nilay Arslan</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Mimarl%C4%B1k%20ve%20Tasar%C4%B1m/P009%20-%20Kerem%20Ko%C3%A7.md">
+<g data-person="9"><use x="255.33333333333331" y="157.5" xlink:href="#desk"/>
+<text x="286.3333333333333" y="211.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Kerem Koç</text>
+</g>
+</a>
+<path d="M300 252 L332 252" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M300 252 L300 220" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M300 220 A32 32 0 0 0 332 252" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="350" y="0" width="430" height="252" rx="0" fill="#e2efec" stroke="#2b4142" stroke-width="3"/>
+<path d="M448.9 0 L672.5 0" fill="none" stroke="#b6d5d1" stroke-width="7" />
+<path d="M448.9 -2 L672.5 -2" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M448.9 2 L672.5 2" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M448.9 -3 L448.9 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M560.6999999999999 -3 L560.6999999999999 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M672.5 -3 L672.5 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20M%C3%BChendislik/DEP-002%20-%20M%C3%BChendislik.md">
+<g data-unit="DEP-002">
+<text x="365" y="24" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#21655e">EKİP ODASI</text>
+<text x="365" y="49" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Mühendislik</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20M%C3%BChendislik/P010%20-%20Emre%20Kaplan.md">
+<g data-person="10"><use x="378.75" y="71.5" xlink:href="#desk"/>
+<text x="409.75" y="125.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Emre Kaplan</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20M%C3%BChendislik/P011%20-%20Tuna%20Y%C4%B1ld%C4%B1z.md">
+<g data-person="11"><use x="482.25" y="71.5" xlink:href="#desk"/>
+<text x="513.25" y="125.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Tuna Yıldız</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20M%C3%BChendislik/P012%20-%20Eyl%C3%BCl%20K%C4%B1l%C4%B1%C3%A7.md">
+<g data-person="12"><use x="585.75" y="71.5" xlink:href="#desk"/>
+<text x="616.75" y="125.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Eylül Kılıç</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20M%C3%BChendislik/P013%20-%20Bora%20Aslan.md">
+<g data-person="13"><use x="689.25" y="71.5" xlink:href="#desk"/>
+<text x="720.25" y="125.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Bora Aslan</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20M%C3%BChendislik/P014%20-%20Deniz%20G%C3%BCne%C5%9F.md">
+<g data-person="14"><use x="396.0" y="157.5" xlink:href="#desk"/>
+<text x="427.0" y="211.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Deniz Güneş</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20M%C3%BChendislik/P015%20-%20%C4%B0pek%20Bulut.md">
+<g data-person="15"><use x="534.0" y="157.5" xlink:href="#desk"/>
+<text x="565.0" y="211.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">İpek Bulut</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20M%C3%BChendislik/P016%20-%20O%C4%9Fuz%20%C3%96zt%C3%BCrk.md">
+<g data-person="16"><use x="672.0" y="157.5" xlink:href="#desk"/>
+<text x="703.0" y="211.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Oğuz Öztürk</text>
+</g>
+</a>
+<path d="M730 252 L762 252" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M730 252 L730 220" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M730 220 A32 32 0 0 0 762 252" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="780" y="0" width="310" height="252" rx="0" fill="#e2efec" stroke="#2b4142" stroke-width="3"/>
+<path d="M851.3 0 L1012.5 0" fill="none" stroke="#b6d5d1" stroke-width="7" />
+<path d="M851.3 -2 L1012.5 -2" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M851.3 2 L1012.5 2" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M851.3 -3 L851.3 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M931.9 -3 L931.9 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M1012.5 -3 L1012.5 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/03%20-%20Proje%20ve%20%C5%9Eantiye/DEP-003%20-%20Proje%20ve%20%C5%9Eantiye.md">
+<g data-unit="DEP-003">
+<text x="795" y="24" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#21655e">EKİP ODASI</text>
+<text x="795" y="49" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Proje ve Şantiye</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/03%20-%20Proje%20ve%20%C5%9Eantiye/P017%20-%20Hakan%20%C5%9Eim%C5%9Fek.md">
+<g data-person="17"><use x="806.0" y="71.5" xlink:href="#desk"/>
+<text x="837.0" y="125.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Hakan Şimşek</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/03%20-%20Proje%20ve%20%C5%9Eantiye/P018%20-%20Umut%20Polat.md">
+<g data-person="18"><use x="904.0" y="71.5" xlink:href="#desk"/>
+<text x="935.0" y="125.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Umut Polat</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/03%20-%20Proje%20ve%20%C5%9Eantiye/P019%20-%20Nehir%20Acar.md">
+<g data-person="19"><use x="1002.0" y="71.5" xlink:href="#desk"/>
+<text x="1033.0" y="125.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Nehir Acar</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/03%20-%20Proje%20ve%20%C5%9Eantiye/P020%20-%20Alper%20Erdem.md">
+<g data-person="20"><use x="830.5" y="157.5" xlink:href="#desk"/>
+<text x="861.5" y="211.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Alper Erdem</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/03%20-%20Proje%20ve%20%C5%9Eantiye/P021%20-%20Burcu%20Can.md">
+<g data-person="21"><use x="977.5" y="157.5" xlink:href="#desk"/>
+<text x="1008.5" y="211.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Burcu Can</text>
+</g>
+</a>
+<path d="M1040 252 L1072 252" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1040 252 L1040 220" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1040 220 A32 32 0 0 0 1072 252" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1090" y="0" width="165" height="252" rx="0" fill="#e2efec" stroke="#2b4142" stroke-width="3"/>
+<path d="M1127.95 0 L1213.75 0" fill="none" stroke="#b6d5d1" stroke-width="7" />
+<path d="M1127.95 -2 L1213.75 -2" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M1127.95 2 L1213.75 2" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M1127.95 -3 L1127.95 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M1170.8500000000001 -3 L1170.8500000000001 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M1213.75 -3 L1213.75 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/DIR-001%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC.md">
+<g data-unit="DIR-001">
+<text x="1105" y="24" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#21655e">YÖNETİCİ OFİSİ</text>
+<text x="1105" y="49" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Teknik</text>
+<text x="1105" y="68" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Operasyonlar</text>
+<text x="1105" y="87" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Direktörlüğü</text>
+</g>
+</a>
+<a xlink:href="../../10%20-%20Teknik%20Operasyonlar%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/P002%20-%20Derya%20Aksoy.md">
+<g data-person="2"><use x="1141.5" y="138.0" xlink:href="#desk"/>
+<text x="1172.5" y="192.0" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Derya Aksoy</text>
+</g>
+</a>
+<path d="M1205 252 L1237 252" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1205 252 L1205 220" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1205 220 A32 32 0 0 0 1237 252" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1255" y="0" width="550" height="252" rx="0" fill="#e4eef2" stroke="#2b4142" stroke-width="3"/>
+<path d="M1381.5 0 L1667.5 0" fill="none" stroke="#b6d5d1" stroke-width="7" />
+<path d="M1381.5 -2 L1667.5 -2" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M1381.5 2 L1667.5 2" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M1381.5 -3 L1381.5 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M1524.5 -3 L1524.5 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M1667.5 -3 L1667.5 3" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<text x="1270" y="24" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#34677a">ALTI DEPARTMAN</text>
+<text x="1270" y="49" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">BT uzman çalışma alanı</text>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Help%20Desk%20ve%20Son%20Kullan%C4%B1c%C4%B1%20Hizmetleri/P033%20-%20Onur%20Ekinci.md">
+<g data-person="33"><use x="1321.0" y="59.5" xlink:href="#desk"/>
+<text x="1352.0" y="113.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Onur Ekinci</text>
+</g>
+</a>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Help%20Desk%20ve%20Son%20Kullan%C4%B1c%C4%B1%20Hizmetleri/DEP-011%20-%20Help%20Desk%20ve%20Son%20Kullan%C4%B1c%C4%B1%20Hizmetleri.md">
+<g data-unit="DEP-011">
+<text x="1352.0" y="128.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="10.7" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#4e6460">Help Desk ve Son Kullanıcı</text>
+<text x="1352.0" y="140.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="10.7" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#4e6460">Hizmetleri</text>
+</g>
+</a>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20Sistem%20ve%20Sunucu%20Y%C3%B6netimi/P040%20-%20Serkan%20Eren.md">
+<g data-person="40"><use x="1499.0" y="59.5" xlink:href="#desk"/>
+<text x="1530.0" y="113.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Serkan Eren</text>
+</g>
+</a>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20Sistem%20ve%20Sunucu%20Y%C3%B6netimi/DEP-012%20-%20Sistem%20ve%20Sunucu%20Y%C3%B6netimi.md">
+<g data-unit="DEP-012">
+<text x="1530.0" y="128.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="10.7" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#4e6460">Sistem ve Sunucu Yönetimi</text>
+</g>
+</a>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/03%20-%20A%C4%9F%20ve%20%C4%B0leti%C5%9Fim%20Altyap%C4%B1s%C4%B1/P041%20-%20Merve%20K%C4%B1l%C4%B1%C3%A7.md">
+<g data-person="41"><use x="1677.0" y="59.5" xlink:href="#desk"/>
+<text x="1708.0" y="113.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Merve Kılıç</text>
+</g>
+</a>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/03%20-%20A%C4%9F%20ve%20%C4%B0leti%C5%9Fim%20Altyap%C4%B1s%C4%B1/DEP-013%20-%20A%C4%9F%20ve%20%C4%B0leti%C5%9Fim%20Altyap%C4%B1s%C4%B1.md">
+<g data-unit="DEP-013">
+<text x="1708.0" y="128.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="10.7" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#4e6460">Ağ ve İletişim Altyapısı</text>
+</g>
+</a>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/04%20-%20Bilgi%20G%C3%BCvenli%C4%9Fi%20ve%20Eri%C5%9Fim/P042%20-%20Tolga%20Ak%C4%B1n.md">
+<g data-person="42"><use x="1321.0" y="145.5" xlink:href="#desk"/>
+<text x="1352.0" y="199.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Tolga Akın</text>
+</g>
+</a>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/04%20-%20Bilgi%20G%C3%BCvenli%C4%9Fi%20ve%20Eri%C5%9Fim/DEP-014%20-%20Bilgi%20G%C3%BCvenli%C4%9Fi%20ve%20Eri%C5%9Fim.md">
+<g data-unit="DEP-014">
+<text x="1352.0" y="214.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="10.7" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#4e6460">Bilgi Güvenliği ve Erişim</text>
+</g>
+</a>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/05%20-%20Kurumsal%20Uygulamalar%20ve%20Yaz%C4%B1l%C4%B1m/P043%20-%20Buse%20U%C3%A7ar.md">
+<g data-person="43"><use x="1499.0" y="145.5" xlink:href="#desk"/>
+<text x="1530.0" y="199.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Buse Uçar</text>
+</g>
+</a>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/05%20-%20Kurumsal%20Uygulamalar%20ve%20Yaz%C4%B1l%C4%B1m/DEP-015%20-%20Kurumsal%20Uygulamalar%20ve%20Yaz%C4%B1l%C4%B1m.md">
+<g data-unit="DEP-015">
+<text x="1530.0" y="214.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="10.7" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#4e6460">Kurumsal Uygulamalar ve</text>
+<text x="1530.0" y="226.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="10.7" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#4e6460">Yazılım</text>
+</g>
+</a>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/06%20-%20Veri%2C%20Yedekleme%20ve%20%C4%B0%C5%9F%20S%C3%BCreklili%C4%9Fi/P044%20-%20Canan%20Erdem.md">
+<g data-person="44"><use x="1677.0" y="145.5" xlink:href="#desk"/>
+<text x="1708.0" y="199.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Canan Erdem</text>
+</g>
+</a>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/06%20-%20Veri%2C%20Yedekleme%20ve%20%C4%B0%C5%9F%20S%C3%BCreklili%C4%9Fi/DEP-016%20-%20Veri%2C%20Yedekleme%20ve%20%C4%B0%C5%9F%20S%C3%BCreklili%C4%9Fi.md">
+<g data-unit="DEP-016">
+<text x="1708.0" y="214.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="10.7" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#4e6460">Veri, Yedekleme ve İş</text>
+<text x="1708.0" y="226.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="10.7" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#4e6460">Sürekliliği</text>
+</g>
+</a>
+<path d="M1755 252 L1787 252" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1755 252 L1755 220" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1755 220 A32 32 0 0 0 1787 252" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1805" y="0" width="195" height="252" rx="0" fill="#e6ddd0" stroke="#2b4142" stroke-width="3"/>
+<text x="1820" y="24" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#8d4c30">TEKNİK ALAN</text>
+<text x="1820" y="49" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Sistem odası</text>
+<rect x="1862.5" y="131.32000000000002" width="24" height="45" rx="2" fill="#526564" stroke="#2b4142" stroke-width="1.7"/>
+<path d="M1866.5 137.32000000000002 L1882.5 137.32000000000002" fill="none" stroke="#e4e5d7" stroke-width="1.4" />
+<path d="M1866.5 143.32000000000002 L1882.5 143.32000000000002" fill="none" stroke="#e4e5d7" stroke-width="1.4" />
+<path d="M1866.5 149.32000000000002 L1882.5 149.32000000000002" fill="none" stroke="#e4e5d7" stroke-width="1.4" />
+<path d="M1866.5 155.32000000000002 L1882.5 155.32000000000002" fill="none" stroke="#e4e5d7" stroke-width="1.4" />
+<path d="M1866.5 161.32000000000002 L1882.5 161.32000000000002" fill="none" stroke="#e4e5d7" stroke-width="1.4" />
+<path d="M1866.5 167.32000000000002 L1882.5 167.32000000000002" fill="none" stroke="#e4e5d7" stroke-width="1.4" />
+<rect x="1919.5" y="131.32000000000002" width="24" height="45" rx="2" fill="#526564" stroke="#2b4142" stroke-width="1.7"/>
+<path d="M1923.5 137.32000000000002 L1939.5 137.32000000000002" fill="none" stroke="#e4e5d7" stroke-width="1.4" />
+<path d="M1923.5 143.32000000000002 L1939.5 143.32000000000002" fill="none" stroke="#e4e5d7" stroke-width="1.4" />
+<path d="M1923.5 149.32000000000002 L1939.5 149.32000000000002" fill="none" stroke="#e4e5d7" stroke-width="1.4" />
+<path d="M1923.5 155.32000000000002 L1939.5 155.32000000000002" fill="none" stroke="#e4e5d7" stroke-width="1.4" />
+<path d="M1923.5 161.32000000000002 L1939.5 161.32000000000002" fill="none" stroke="#e4e5d7" stroke-width="1.4" />
+<path d="M1923.5 167.32000000000002 L1939.5 167.32000000000002" fill="none" stroke="#e4e5d7" stroke-width="1.4" />
+<text x="1902.5" y="205.32000000000002" font-family="Helvetica Neue,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#8d4c30">Teknik hacim</text>
+<path d="M1950 252 L1982 252" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1950 252 L1950 220" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1950 220 A32 32 0 0 0 1982 252" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="0" y="314" width="210" height="181" rx="0" fill="#ecf0e8" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../01%20-%20%C5%9Eirket%20ve%20Organizasyon/ORG-001%20-%20Genel%20M%C3%BCd%C3%BCrl%C3%BCk.md">
+<g data-unit="ORG-001">
+<text x="15" y="338" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#43654d">YÖNETİCİ OFİSİ</text>
+<text x="15" y="363" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Genel Müdürlük</text>
+</g>
+</a>
+<a xlink:href="../01%20-%20%C5%9Eirket%20ve%20Organizasyon/P001%20-%20Selim%20Karaca.md">
+<g data-person="1"><use x="74.0" y="397.5" xlink:href="#desk"/>
+<text x="105.0" y="451.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Selim Karaca</text>
+</g>
+</a>
+<path d="M160 314 L192 314" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M160 314 L160 346" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M160 346 A32 32 0 0 1 192 314" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="210" y="314" width="190" height="181" rx="0" fill="#f1ede3" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../40%20-%20Mali%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/DIR-004%20-%20Mali%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC.md">
+<g data-unit="DIR-004">
+<text x="225" y="338" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#77643c">YÖNETİCİ OFİSİ</text>
+<text x="225" y="363" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Mali İşler</text>
+<text x="225" y="382" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Direktörlüğü</text>
+</g>
+</a>
+<a xlink:href="../../40%20-%20Mali%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/P035%20-%20Bar%C4%B1%C5%9F%20Yal%C3%A7%C4%B1n.md">
+<g data-person="35"><use x="274.0" y="407.0" xlink:href="#desk"/>
+<text x="305.0" y="461.0" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Barış Yalçın</text>
+</g>
+</a>
+<path d="M350 314 L382 314" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M350 314 L350 346" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M350 346 A32 32 0 0 1 382 314" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="400" y="314" width="340" height="181" rx="0" fill="#f1ede3" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../40%20-%20Mali%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Finans%20ve%20Muhasebe/DEP-007%20-%20Finans%20ve%20Muhasebe.md">
+<g data-unit="DEP-007">
+<text x="415" y="338" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#77643c">EKİP ODASI</text>
+<text x="415" y="363" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Finans ve Muhasebe</text>
+</g>
+</a>
+<a xlink:href="../../40%20-%20Mali%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Finans%20ve%20Muhasebe/P026%20-%20%C3%96zge%20Tekin.md">
+<g data-person="26"><use x="431.0" y="397.5" xlink:href="#desk"/>
+<text x="462.0" y="451.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Özge Tekin</text>
+</g>
+</a>
+<a xlink:href="../../40%20-%20Mali%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Finans%20ve%20Muhasebe/P027%20-%20Mert%20Uslu.md">
+<g data-person="27"><use x="539.0" y="397.5" xlink:href="#desk"/>
+<text x="570.0" y="451.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Mert Uslu</text>
+</g>
+</a>
+<a xlink:href="../../40%20-%20Mali%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Finans%20ve%20Muhasebe/P028%20-%20Ceren%20Ate%C5%9F.md">
+<g data-person="28"><use x="647.0" y="397.5" xlink:href="#desk"/>
+<text x="678.0" y="451.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Ceren Ateş</text>
+</g>
+</a>
+<path d="M690 314 L722 314" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M690 314 L690 346" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M690 346 A32 32 0 0 1 722 314" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="740" y="314" width="225" height="181" rx="0" fill="#e9edf5" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../50%20-%20Sat%C4%B1n%20Alma%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/DIR-005%20-%20Sat%C4%B1n%20Alma%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC.md">
+<g data-unit="DIR-005">
+<text x="755" y="338" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#525f86">YÖNETİCİ OFİSİ</text>
+<text x="755" y="363" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Satın Alma</text>
+<text x="755" y="382" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Direktörlüğü</text>
+</g>
+</a>
+<a xlink:href="../../50%20-%20Sat%C4%B1n%20Alma%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/P036%20-%20Selin%20Ar%C4%B1.md">
+<g data-person="36"><use x="821.5" y="407.0" xlink:href="#desk"/>
+<text x="852.5" y="461.0" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Selin Arı</text>
+</g>
+</a>
+<path d="M915 314 L947 314" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M915 314 L915 346" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M915 346 A32 32 0 0 1 947 314" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1045" y="314" width="210" height="181" rx="0" fill="#e9edf5" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../50%20-%20Sat%C4%B1n%20Alma%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Sat%C4%B1n%20Alma/DEP-008%20-%20Sat%C4%B1n%20Alma.md">
+<g data-unit="DEP-008">
+<text x="1060" y="338" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#525f86">EKİP ODASI</text>
+<text x="1060" y="363" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Satın Alma</text>
+</g>
+</a>
+<a xlink:href="../../50%20-%20Sat%C4%B1n%20Alma%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Sat%C4%B1n%20Alma/P029%20-%20Levent%20%C3%96zer.md">
+<g data-person="29"><use x="1070.5" y="397.5" xlink:href="#desk"/>
+<text x="1101.5" y="451.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Levent Özer</text>
+</g>
+</a>
+<a xlink:href="../../50%20-%20Sat%C4%B1n%20Alma%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Sat%C4%B1n%20Alma/P030%20-%20Gizem%20Kurt.md">
+<g data-person="30"><use x="1167.5" y="397.5" xlink:href="#desk"/>
+<text x="1198.5" y="451.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Gizem Kurt</text>
+</g>
+</a>
+<path d="M1205 314 L1237 314" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1205 314 L1205 346" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1205 346 A32 32 0 0 1 1237 314" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1255" y="314" width="235" height="181" rx="0" fill="#f3e9e7" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../60%20-%20%C4%B0nsan%20Kaynaklar%C4%B1%20ve%20%C4%B0dari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/DIR-006%20-%20%C4%B0nsan%20Kaynaklar%C4%B1%20ve%20%C4%B0dari%20%C4%B0%C5%9Fler.md">
+<g data-unit="DIR-006">
+<text x="1270" y="338" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#84594e">YÖNETİCİ OFİSİ</text>
+<text x="1270" y="363" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">İnsan Kaynakları ve</text>
+<text x="1270" y="382" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">İdari İşler</text>
+<text x="1270" y="401" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Direktörlüğü</text>
+</g>
+</a>
+<a xlink:href="../../60%20-%20%C4%B0nsan%20Kaynaklar%C4%B1%20ve%20%C4%B0dari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/P037%20-%20Aylin%20Ersoy.md">
+<g data-person="37"><use x="1341.5" y="416.5" xlink:href="#desk"/>
+<text x="1372.5" y="470.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Aylin Ersoy</text>
+</g>
+</a>
+<path d="M1440 314 L1472 314" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1440 314 L1440 346" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1440 346 A32 32 0 0 1 1472 314" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1490" y="314" width="170" height="181" rx="0" fill="#f3e9e7" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../60%20-%20%C4%B0nsan%20Kaynaklar%C4%B1%20ve%20%C4%B0dari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20%C4%B0nsan%20Kaynaklar%C4%B1/DEP-009%20-%20%C4%B0nsan%20Kaynaklar%C4%B1.md">
+<g data-unit="DEP-009">
+<text x="1505" y="338" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#84594e">EKİP ODASI</text>
+<text x="1505" y="363" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">İnsan</text>
+<text x="1505" y="382" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Kaynakları</text>
+</g>
+</a>
+<a xlink:href="../../60%20-%20%C4%B0nsan%20Kaynaklar%C4%B1%20ve%20%C4%B0dari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20%C4%B0nsan%20Kaynaklar%C4%B1/P031%20-%20Erdem%20Bozkurt.md">
+<g data-person="31"><use x="1544.0" y="407.0" xlink:href="#desk"/>
+<text x="1575.0" y="461.0" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Erdem Bozkurt</text>
+</g>
+</a>
+<path d="M1610 314 L1642 314" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1610 314 L1610 346" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1610 346 A32 32 0 0 1 1642 314" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1660" y="314" width="145" height="181" rx="0" fill="#f3e9e7" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../60%20-%20%C4%B0nsan%20Kaynaklar%C4%B1%20ve%20%C4%B0dari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20%C4%B0dari%20%C4%B0%C5%9Fler/DEP-010%20-%20%C4%B0dari%20%C4%B0%C5%9Fler.md">
+<g data-unit="DEP-010">
+<text x="1675" y="338" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#84594e">EKİP ODASI</text>
+<text x="1675" y="363" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">İdari İşler</text>
+</g>
+</a>
+<a xlink:href="../../60%20-%20%C4%B0nsan%20Kaynaklar%C4%B1%20ve%20%C4%B0dari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20%C4%B0dari%20%C4%B0%C5%9Fler/P039%20-%20Dilan%20%C5%9Een.md">
+<g data-person="39"><use x="1701.5" y="397.5" xlink:href="#desk"/>
+<text x="1732.5" y="451.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Dilan Şen</text>
+</g>
+</a>
+<path d="M1755 314 L1787 314" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1755 314 L1755 346" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1755 346 A32 32 0 0 1 1787 314" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1805" y="314" width="195" height="181" rx="0" fill="#e4eef2" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/DIR-007%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC.md">
+<g data-unit="DIR-007">
+<text x="1820" y="338" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#34677a">YÖNETİCİ OFİSİ</text>
+<text x="1820" y="363" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Bilgi</text>
+<text x="1820" y="382" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Teknolojileri</text>
+<text x="1820" y="401" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Direktörlüğü</text>
+</g>
+</a>
+<a xlink:href="../../70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/P038%20-%20Cem%20Ayd%C4%B1n.md">
+<g data-person="38"><use x="1871.5" y="416.5" xlink:href="#desk"/>
+<text x="1902.5" y="470.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Cem Aydın</text>
+</g>
+</a>
+<path d="M1950 314 L1982 314" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1950 314 L1950 346" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1950 346 A32 32 0 0 1 1982 314" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="0" y="495" width="210" height="181" rx="0" fill="#e8edf3" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../20%20-%20Ticari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/DIR-002%20-%20Ticari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC.md">
+<g data-unit="DIR-002">
+<text x="15" y="519" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#45627c">YÖNETİCİ OFİSİ</text>
+<text x="15" y="544" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Ticari İşler</text>
+<text x="15" y="563" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Direktörlüğü</text>
+</g>
+</a>
+<a xlink:href="../../20%20-%20Ticari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/P003%20-%20Murat%20%C3%96zdemir.md">
+<g data-person="3"><use x="74.0" y="588.0" xlink:href="#desk"/>
+<text x="105.0" y="642.0" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Murat Özdemir</text>
+</g>
+</a>
+<path d="M160 676 L192 676" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M160 676 L160 644" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M160 644 A32 32 0 0 0 192 676" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="210" y="495" width="365" height="181" rx="0" fill="#e8edf3" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../20%20-%20Ticari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Sat%C4%B1%C5%9F%20ve%20Gayrimenkul/DEP-004%20-%20Sat%C4%B1%C5%9F%20ve%20Gayrimenkul.md">
+<g data-unit="DEP-004">
+<text x="225" y="519" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#45627c">EKİP ODASI</text>
+<text x="225" y="544" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Satış ve Gayrimenkul</text>
+</g>
+</a>
+<a xlink:href="../../20%20-%20Ticari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Sat%C4%B1%C5%9F%20ve%20Gayrimenkul/P022%20-%20Seda%20Yavuz.md">
+<g data-person="22"><use x="245.16666666666669" y="578.5" xlink:href="#desk"/>
+<text x="276.1666666666667" y="632.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Seda Yavuz</text>
+</g>
+</a>
+<a xlink:href="../../20%20-%20Ticari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Sat%C4%B1%C5%9F%20ve%20Gayrimenkul/P023%20-%20Asl%C4%B1%20Tun%C3%A7.md">
+<g data-person="23"><use x="361.5" y="578.5" xlink:href="#desk"/>
+<text x="392.5" y="632.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Aslı Tunç</text>
+</g>
+</a>
+<a xlink:href="../../20%20-%20Ticari%20%C4%B0%C5%9Fler%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Sat%C4%B1%C5%9F%20ve%20Gayrimenkul/P024%20-%20Yusuf%20Demirta%C5%9F.md">
+<g data-person="24"><use x="477.8333333333333" y="578.5" xlink:href="#desk"/>
+<text x="508.8333333333333" y="632.5" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Yusuf Demirtaş</text>
+</g>
+</a>
+<path d="M525 676 L557 676" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M525 676 L525 644" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M525 644 A32 32 0 0 0 557 676" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="575" y="495" width="390" height="181" rx="0" fill="#f6ebe2" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../30%20-%20Pazarlama%2C%20Kurumsal%20%C4%B0leti%C5%9Fim%20ve%20M%C3%BC%C5%9Fteri%20%C4%B0li%C5%9Fkileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/DIR-003%20-%20Pazarlama%2C%20Kurumsal%20%C4%B0leti%C5%9Fim%20ve%20M%C3%BC%C5%9Fteri%20%C4%B0li%C5%9Fkileri.md">
+<g data-unit="DIR-003">
+<text x="590" y="519" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#985e41">YÖNETİCİ OFİSİ</text>
+<text x="590" y="544" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Pazarlama, Kurumsal İletişim ve</text>
+<text x="590" y="563" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Müşteri İlişkileri Direktörlüğü</text>
+</g>
+</a>
+<a xlink:href="../../30%20-%20Pazarlama%2C%20Kurumsal%20%C4%B0leti%C5%9Fim%20ve%20M%C3%BC%C5%9Fteri%20%C4%B0li%C5%9Fkileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/P034%20-%20Deniz%20Arman.md">
+<g data-person="34"><use x="739.0" y="588.0" xlink:href="#desk"/>
+<text x="770.0" y="642.0" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Deniz Arman</text>
+</g>
+</a>
+<path d="M915 676 L947 676" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M915 676 L915 644" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M915 644 A32 32 0 0 0 947 676" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1045" y="495" width="246" height="181" rx="0" fill="#f6ebe2" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../30%20-%20Pazarlama%2C%20Kurumsal%20%C4%B0leti%C5%9Fim%20ve%20M%C3%BC%C5%9Fteri%20%C4%B0li%C5%9Fkileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Pazarlama%20ve%20Kurumsal%20%C4%B0leti%C5%9Fim/DEP-005%20-%20Pazarlama%20ve%20Kurumsal%20%C4%B0leti%C5%9Fim.md">
+<g data-unit="DEP-005">
+<text x="1060" y="519" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#985e41">EKİP ODASI</text>
+<text x="1060" y="544" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Pazarlama ve Kurumsal</text>
+<text x="1060" y="563" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">İletişim</text>
+</g>
+</a>
+<a xlink:href="../../30%20-%20Pazarlama%2C%20Kurumsal%20%C4%B0leti%C5%9Fim%20ve%20M%C3%BC%C5%9Fteri%20%C4%B0li%C5%9Fkileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/01%20-%20Pazarlama%20ve%20Kurumsal%20%C4%B0leti%C5%9Fim/P025%20-%20Melis%20Toprak.md">
+<g data-person="25"><use x="1137.0" y="588.0" xlink:href="#desk"/>
+<text x="1168.0" y="642.0" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Melis Toprak</text>
+</g>
+</a>
+<path d="M1241 676 L1273 676" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1241 676 L1241 644" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1241 644 A32 32 0 0 0 1273 676" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1291" y="495" width="243" height="181" rx="0" fill="#f6ebe2" stroke="#2b4142" stroke-width="3"/>
+<a xlink:href="../../30%20-%20Pazarlama%2C%20Kurumsal%20%C4%B0leti%C5%9Fim%20ve%20M%C3%BC%C5%9Fteri%20%C4%B0li%C5%9Fkileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20M%C3%BC%C5%9Fteri%20%C4%B0li%C5%9Fkileri%20ve%20%C3%87a%C4%9Fr%C4%B1%20Merkezi/DEP-006%20-%20M%C3%BC%C5%9Fteri%20%C4%B0li%C5%9Fkileri%20ve%20%C3%87a%C4%9Fr%C4%B1%20Merkezi.md">
+<g data-unit="DEP-006">
+<text x="1306" y="519" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#985e41">KAPALI ÇAĞRI ODASI</text>
+<text x="1306" y="544" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Müşteri İlişkileri ve</text>
+<text x="1306" y="563" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Çağrı Merkezi</text>
+</g>
+</a>
+<a xlink:href="../../30%20-%20Pazarlama%2C%20Kurumsal%20%C4%B0leti%C5%9Fim%20ve%20M%C3%BC%C5%9Fteri%20%C4%B0li%C5%9Fkileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC/02%20-%20M%C3%BC%C5%9Fteri%20%C4%B0li%C5%9Fkileri%20ve%20%C3%87a%C4%9Fr%C4%B1%20Merkezi/P032%20-%20Pelin%20Ta%C5%9F.md">
+<g data-person="32"><use x="1381.5" y="588.0" xlink:href="#desk"/>
+<text x="1412.5" y="642.0" font-family="Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#1e3332">Pelin Taş</text>
+</g>
+</a>
+<path d="M1484 676 L1516 676" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1484 676 L1484 644" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1484 644 A32 32 0 0 0 1516 676" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1534" y="495" width="235" height="181" rx="0" fill="#efeee5" stroke="#2b4142" stroke-width="3"/>
+<text x="1549" y="519" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#686a54">ORTAK KULLANIM</text>
+<text x="1549" y="544" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Bire bir görüşme</text>
+<rect x="1614.548" y="585.46" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="1614.548" y="631.46" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="1672.452" y="585.46" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="1672.452" y="631.46" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="1585.7" y="597.46" width="131.60000000000002" height="34" rx="12" fill="#d1b997" stroke="#2b4142" stroke-width="1.5"/>
+<path d="M1719 676 L1751 676" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1719 676 L1719 644" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1719 644 A32 32 0 0 0 1751 676" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1769" y="495" width="231" height="181" rx="0" fill="#efeee5" stroke="#2b4142" stroke-width="3"/>
+<text x="1784" y="519" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#686a54">SERVİS ALANI</text>
+<text x="1784" y="544" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">WC ve lavabo</text>
+<path d="M1832.5 589.46 v47 h22" fill="none" stroke="#889a92" stroke-width="1.5" />
+<path d="M1880.5 589.46 v47 h22" fill="none" stroke="#889a92" stroke-width="1.5" />
+<rect x="1932.5" y="594.46" width="23" height="42" rx="2" fill="#cbd6d0" stroke="#7e908b" stroke-width="1.3"/>
+<ellipse cx="1943.5" cy="605.46" rx="7" ry="6" fill="#fafaf3" stroke="#7e908b"/>
+<ellipse cx="1943.5" cy="624.46" rx="7" ry="6" fill="#fafaf3" stroke="#7e908b"/>
+<rect x="1839.5" y="600.46" width="22" height="8" rx="2" fill="#cbd6d0" stroke="#7e908b" stroke-width="1.3"/>
+<ellipse cx="1850.5" cy="616.46" rx="9" ry="13" fill="#fafaf3" stroke="#7e908b" stroke-width="1.4"/>
+<rect x="1887.5" y="600.46" width="22" height="8" rx="2" fill="#cbd6d0" stroke="#7e908b" stroke-width="1.3"/>
+<ellipse cx="1898.5" cy="616.46" rx="9" ry="13" fill="#fafaf3" stroke="#7e908b" stroke-width="1.4"/>
+<path d="M1950 676 L1982 676" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1950 676 L1950 644" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1950 644 A32 32 0 0 0 1982 676" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="0" y="738" width="338" height="171" rx="0" fill="#efeee5" stroke="#2b4142" stroke-width="3"/>
+<path d="M87.88000000000001 909 L246.74 909" fill="none" stroke="#b6d5d1" stroke-width="7" />
+<path d="M87.88000000000001 907 L246.74 907" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M87.88000000000001 911 L246.74 911" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M87.88000000000001 906 L87.88000000000001 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M167.31 906 L167.31 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M246.74 906 L246.74 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<text x="15" y="762" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#686a54">ORTAK KULLANIM</text>
+<text x="15" y="787" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Toplantı odası</text>
+<rect x="113.0" y="821.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="113.0" y="867.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="161.0" y="821.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="161.0" y="867.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="209.0" y="821.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="209.0" y="867.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="89.0" y="833.86" width="160" height="34" rx="12" fill="#d1b997" stroke="#2b4142" stroke-width="1.5"/>
+<path d="M288 738 L320 738" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M288 738 L288 770" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M288 770 A32 32 0 0 1 320 738" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="338" y="738" width="235" height="171" rx="0" fill="#efeee5" stroke="#2b4142" stroke-width="3"/>
+<path d="M399.1 909 L509.55 909" fill="none" stroke="#b6d5d1" stroke-width="7" />
+<path d="M399.1 907 L509.55 907" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M399.1 911 L509.55 911" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M399.1 906 L399.1 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M454.32500000000005 906 L454.32500000000005 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M509.55 906 L509.55 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<text x="353" y="762" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#686a54">ORTAK KULLANIM</text>
+<text x="353" y="787" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Malzeme ve numune</text>
+<text x="353" y="806" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">odası</text>
+<rect x="408.02" y="821.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="408.02" y="867.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="447.5" y="821.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="447.5" y="867.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="486.98" y="821.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="486.98" y="867.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="389.7" y="833.86" width="131.60000000000002" height="34" rx="12" fill="#d1b997" stroke="#2b4142" stroke-width="1.5"/>
+<rect x="421.5" y="843.86" width="18" height="14" rx="0" fill="#ece6d4" stroke="#a09078" stroke-width="0.9"/>
+<rect x="446.5" y="843.86" width="18" height="14" rx="0" fill="#ece6d4" stroke="#a09078" stroke-width="0.9"/>
+<rect x="471.5" y="843.86" width="18" height="14" rx="0" fill="#ece6d4" stroke="#a09078" stroke-width="0.9"/>
+<path d="M523 738 L555 738" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M523 738 L523 770" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M523 770 A32 32 0 0 1 555 738" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="573" y="738" width="243" height="171" rx="0" fill="#efeee5" stroke="#2b4142" stroke-width="3"/>
+<path d="M636.18 909 L750.39 909" fill="none" stroke="#b6d5d1" stroke-width="7" />
+<path d="M636.18 907 L750.39 907" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M636.18 911 L750.39 911" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M636.18 906 L636.18 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M693.285 906 L693.285 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M750.39 906 L750.39 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<text x="588" y="762" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#686a54">ORTAK KULLANIM</text>
+<text x="588" y="787" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Müşteri görüşme odası</text>
+<rect x="656.5624" y="821.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="656.5624" y="867.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="716.4376" y="821.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="716.4376" y="867.86" width="16" height="12" rx="3" fill="#aab9aa" stroke="#2b4142" stroke-width="1"/>
+<rect x="626.46" y="833.86" width="136.08" height="34" rx="12" fill="#d1b997" stroke="#2b4142" stroke-width="1.5"/>
+<path d="M766 738 L798 738" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M766 738 L766 770" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M766 770 A32 32 0 0 1 798 738" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="816" y="738" width="377" height="171" rx="0" fill="#efeee5" stroke="#2b4142" stroke-width="3"/>
+<text x="831" y="762" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#686a54">GİRİŞ HOLÜ</text>
+<text x="831" y="787" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Karşılama ve bekleme</text>
+<rect x="908.5" y="829.86" width="32" height="46" rx="5" fill="#bbc6b3" stroke="#637767" stroke-width="1.6"/>
+<path d="M908.5 852.86 L940.5 852.86" fill="none" stroke="#718073" stroke-width="1" />
+<rect x="1068.5" y="829.86" width="32" height="46" rx="5" fill="#bbc6b3" stroke="#637767" stroke-width="1.6"/>
+<path d="M1068.5 852.86 L1100.5 852.86" fill="none" stroke="#718073" stroke-width="1" />
+<path d="M969.5 738 L1001.5 738" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M969.5 738 L969.5 770" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M969.5 770 A32 32 0 0 1 1001.5 738" fill="none" stroke="#91a097" stroke-width="1.25" />
+<path d="M1004.5 738 L1036.5 738" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1004.5 738 L1004.5 770" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1004.5 770 A32 32 0 0 1 1036.5 738" fill="none" stroke="#91a097" stroke-width="1.25" />
+<path d="M969.5 909 L1001.5 909" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M969.5 909 L969.5 877" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M969.5 877 A32 32 0 0 0 1001.5 909" fill="none" stroke="#91a097" stroke-width="1.25" />
+<path d="M1004.5 909 L1036.5 909" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1004.5 909 L1004.5 877" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1004.5 877 A32 32 0 0 0 1036.5 909" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1193" y="738" width="440" height="171" rx="0" fill="#efeee5" stroke="#2b4142" stroke-width="3"/>
+<path d="M1307.4 909 L1514.2 909" fill="none" stroke="#b6d5d1" stroke-width="7" />
+<path d="M1307.4 907 L1514.2 907" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M1307.4 911 L1514.2 911" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M1307.4 906 L1307.4 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M1410.8000000000002 906 L1410.8000000000002 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M1514.2 906 L1514.2 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<text x="1208" y="762" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#686a54">ORTAK KULLANIM</text>
+<text x="1208" y="787" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Mutfak ve dinlenme</text>
+<rect x="1212" y="822.86" width="78" height="22" rx="0" fill="#c2c2a8" stroke="#757d6d" stroke-width="1.3"/>
+<rect x="1222" y="825.86" width="17" height="13" rx="3" fill="#e9e9dd" stroke="#757d6d" stroke-width="1"/>
+<rect x="1360.0" y="822.86" width="16" height="10" rx="3" fill="#9ead98" stroke="#76816e" stroke-width="1"/>
+<rect x="1360.0" y="868.86" width="16" height="10" rx="3" fill="#9ead98" stroke="#76816e" stroke-width="1"/>
+<circle cx="1368.0" cy="850.86" r="19" fill="#d1b997" stroke="#7a816f" stroke-width="1.5"/>
+<rect x="1447.0" y="822.86" width="16" height="10" rx="3" fill="#9ead98" stroke="#76816e" stroke-width="1"/>
+<rect x="1447.0" y="868.86" width="16" height="10" rx="3" fill="#9ead98" stroke="#76816e" stroke-width="1"/>
+<circle cx="1455.0" cy="850.86" r="19" fill="#d1b997" stroke="#7a816f" stroke-width="1.5"/>
+<path d="M1583 738 L1615 738" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1583 738 L1583 770" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1583 770 A32 32 0 0 1 1615 738" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1633" y="738" width="175" height="171" rx="0" fill="#efeee5" stroke="#2b4142" stroke-width="3"/>
+<path d="M1678.5 909 L1760.75 909" fill="none" stroke="#b6d5d1" stroke-width="7" />
+<path d="M1678.5 907 L1760.75 907" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M1678.5 911 L1760.75 911" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M1678.5 906 L1678.5 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M1719.625 906 L1719.625 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M1760.75 906 L1760.75 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<text x="1648" y="762" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#686a54">SERVİS ALANI</text>
+<text x="1648" y="787" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Depo</text>
+<rect x="1685.5" y="831.86" width="70" height="10" rx="0" fill="#d2cfbf" stroke="#878b78" stroke-width="1.3"/>
+<path d="M1704.5 831.86 L1704.5 841.86" fill="none" stroke="#878b78" stroke-width="1" />
+<path d="M1720.5 831.86 L1720.5 841.86" fill="none" stroke="#878b78" stroke-width="1" />
+<path d="M1736.5 831.86 L1736.5 841.86" fill="none" stroke="#878b78" stroke-width="1" />
+<rect x="1685.5" y="859.86" width="70" height="10" rx="0" fill="#d2cfbf" stroke="#878b78" stroke-width="1.3"/>
+<path d="M1704.5 859.86 L1704.5 869.86" fill="none" stroke="#878b78" stroke-width="1" />
+<path d="M1720.5 859.86 L1720.5 869.86" fill="none" stroke="#878b78" stroke-width="1" />
+<path d="M1736.5 859.86 L1736.5 869.86" fill="none" stroke="#878b78" stroke-width="1" />
+<path d="M1758 738 L1790 738" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1758 738 L1758 770" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1758 770 A32 32 0 0 1 1790 738" fill="none" stroke="#91a097" stroke-width="1.25" />
+<rect x="1808" y="738" width="192" height="171" rx="0" fill="#efeee5" stroke="#2b4142" stroke-width="3"/>
+<path d="M1857.92 909 L1948.16 909" fill="none" stroke="#b6d5d1" stroke-width="7" />
+<path d="M1857.92 907 L1948.16 907" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M1857.92 911 L1948.16 911" fill="none" stroke="#2b4142" stroke-width="0.9" />
+<path d="M1857.92 906 L1857.92 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M1903.04 906 L1903.04 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<path d="M1948.16 906 L1948.16 912" fill="none" stroke="#2b4142" stroke-width="1.2" />
+<text x="1823" y="762" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" letter-spacing="1.25" fill="#686a54">SERVİS ALANI</text>
+<text x="1823" y="787" font-family="Helvetica Neue,Arial,sans-serif" font-size="16.8" font-weight="650" text-anchor="start" letter-spacing="0" fill="#1e3332">Temizlik odası</text>
+<rect x="1869.0" y="831.86" width="70" height="10" rx="0" fill="#d2cfbf" stroke="#878b78" stroke-width="1.3"/>
+<path d="M1888.0 831.86 L1888.0 841.86" fill="none" stroke="#878b78" stroke-width="1" />
+<path d="M1904.0 831.86 L1904.0 841.86" fill="none" stroke="#878b78" stroke-width="1" />
+<path d="M1920.0 831.86 L1920.0 841.86" fill="none" stroke="#878b78" stroke-width="1" />
+<rect x="1869.0" y="859.86" width="70" height="10" rx="0" fill="#d2cfbf" stroke="#878b78" stroke-width="1.3"/>
+<path d="M1888.0 859.86 L1888.0 869.86" fill="none" stroke="#878b78" stroke-width="1" />
+<path d="M1904.0 859.86 L1904.0 869.86" fill="none" stroke="#878b78" stroke-width="1" />
+<path d="M1920.0 859.86 L1920.0 869.86" fill="none" stroke="#878b78" stroke-width="1" />
+<path d="M1950 738 L1982 738" fill="none" stroke="#f9f5e9" stroke-width="6" />
+<path d="M1950 738 L1950 770" fill="none" stroke="#61736c" stroke-width="1.8" />
+<path d="M1950 770 A32 32 0 0 1 1982 738" fill="none" stroke="#91a097" stroke-width="1.25" />
+<path d="M30 283 L895 283" fill="none" stroke="#d2d3bf" stroke-width="0.9" />
+<path d="M1115 283 L1970 283" fill="none" stroke="#d2d3bf" stroke-width="0.9" />
+<text x="510" y="278" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" font-weight="650" text-anchor="middle" letter-spacing="2" fill="#4e6460">PERSONEL KORİDORU</text>
+<path d="M30 707 L895 707" fill="none" stroke="#d2d3bf" stroke-width="0.9" />
+<path d="M1115 707 L1970 707" fill="none" stroke="#d2d3bf" stroke-width="0.9" />
+<text x="510" y="702" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" font-weight="650" text-anchor="middle" letter-spacing="2" fill="#4e6460">GİRİŞ KORİDORU</text>
+<text x="1006" y="505" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" font-weight="600" text-anchor="middle" letter-spacing="0.8" fill="#4e6460">GEÇİŞ</text>
+</g>
+<path d="M1076.5 1194 v-18 m-5 6 l5 -6 5 6" fill="none" stroke="#a45539" stroke-width="2.4" />
+<text x="1076.5" y="1215" font-family="Helvetica Neue,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.5" fill="#a45539">ANA GİRİŞ</text>
+<path d="M72 1236 L2072 1236" fill="none" stroke="#bfc9be" stroke-width="1" />
+<text x="72" y="1275" font-family="Georgia,serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0" fill="#1e3332">Çalışma masaları</text>
+<text x="72" y="1304" font-family="Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4e6460">Her masanın altında o yeri kullanan çalışanın adı yer alır.</text>
+<text x="767" y="1275" font-family="Georgia,serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0" fill="#1e3332">BT yerleşimi</text>
+<text x="767" y="1304" font-family="Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4e6460">Altı uzman aynı alanda çalışır. Sistem odası bitişiktedir.</text>
+<text x="1450" y="1275" font-family="Georgia,serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0" fill="#1e3332">Plan durumu</text>
+<text x="1450" y="1304" font-family="Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4e6460">Oda boyutları ve mobilya konumları öneridir.</text>
+<path d="M72 1328 L2072 1328" fill="none" stroke="#bfc9be" stroke-width="1" />
+<text x="72" y="1355" font-family="Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="start" letter-spacing="1.4" fill="#4e6460">SYSCURECORP    /    KURUMSAL YÖNETİM</text>
+<text x="2072" y="1355" font-family="Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="end" letter-spacing="1.4" fill="#4e6460">03.12.2026     /     AŞAMA 2</text>
+</svg>

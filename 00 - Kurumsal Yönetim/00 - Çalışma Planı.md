@@ -10,15 +10,17 @@ Bu plan, tanımlı şirket modeli üzerinde BT altyapısı kurma ve 3B portföy 
 
 ## Şimdiki hedef
 
-Ofis ve fiziksel yerleşim: bina/kat, oda, masa kapasitesi, mahremiyet ve teknik hacim taslağının hazırlanması.
+[Tek katlı ofis yerleşimini](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) oda tipleri, masa dizilimi ve mahremiyet açısından kullanıcıyla değerlendirmek.
 
 ## Durum
 
 - **Hazır:** Şirket profili, organizasyon şeması, birim kataloğu, birim belgeleri ve personel dosyaları (kullanıcı incelemesiyle onaylandı).
-- **Aktif:** Ofis ve fiziksel yerleşim taslağı (Aşama 2).
+- **Aktif:** Aşama 2 için isimli kat planı hazırlandı. Tüm kadro ve birimlerin yerleşimi kontrol edildi. Taslak kullanıcı incelemesinde.
 - **Sıradaki:** 3B sanal ofis yerleşim taslağı (Aşama 3).
 
 ## Sabit kararlar
+
+- Bina tek katlıdır ve ayrı bir sistem odası içerir. Yerleşim kararı [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) belgesinde izlenir.
 
 - BT direktör ve uzman rollerini kullanıcı yürütür; BT kararları kullanıcı tarafından tamamlanır.
 - BT dışındaki şirket işleri tanımlı şirket modelinde ilgili roller tarafından temsil edilir; gerçek operasyon yürütülmez.
@@ -41,7 +43,7 @@ Ofis ve fiziksel yerleşim: bina/kat, oda, masa kapasitesi, mahremiyet ve teknik
 | # | Aşama | Hedef | Durum |
 | --- | --- | --- | --- |
 | 1 | Kurumsal temel | Şirket, birimler, kadro ve personel tanımları | Tamamlandı |
-| 2 | Ofis ve fiziksel yerleşim | Oda, masa ve teknik hacim taslağı | Aktif |
+| 2 | Ofis ve fiziksel yerleşim | Oda, masa ve teknik hacim taslağı | Taslak hazır, kullanıcı incelemesinde |
 | 3 | 3B sanal ofis ve portföy | Yerleşimin görsel doğrulaması; kurulum sonrası portföy | Ofis sonrası |
 | 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Bekliyor |
 | 5 | Tek hizmetle deneme | Seçilen hizmetin uçtan uca denenmesi | Bekliyor |
@@ -59,11 +61,11 @@ Proje geliştirme ve diğer iş birimlerinin derin operasyonları ilk proje veya
 
 ## Açık konular
 
-Bu oturumda kapatılanlar: personel dosyası adlandırma, görev tanımının yeri, yönetici dosyalarının konumu, kod + ad kuralı, 3B aşamasının sırası, 3B görünüm tanımı, kapsam metninin tek kaynağa taşınması, tüm dosya içi çapraz referansların bağlantıya dönüştürülmesi ve Aşama 1 (personel tanımları, birim amaçları, organizasyon doğrulaması) kullanıcı onayı.
+Aşama 1 sonunda kapatılanlar: personel dosyası adlandırma, görev tanımının yeri, yönetici dosyalarının konumu, kod + ad kuralı, 3B aşamasının sırası, 3B görünüm tanımı, kapsam metninin tek kaynağa taşınması, tüm dosya içi çapraz referansların bağlantıya dönüştürülmesi ve Aşama 1 (personel tanımları, birim amaçları, organizasyon doğrulaması) kullanıcı onayı.
 
 | # | Konu | Açık nokta | Sonraki adım |
 | --- | --- | --- | --- |
-| 4 | Ofis ve yerleşim | Bina, oda sayısı, masa kapasitesi ve mahremiyet ihtiyaçları belirsiz. | Ofis aşamasında yerleşim taslağı hazırlanacak. |
+| 4 | Ofis ve yerleşim | Tek kat ve ayrı sistem odası kararlaştırıldı. Oda tipleri, komşuluklar, mahremiyet ve bina ölçüleri açık. | [Kat planını](<02 - Ofis ve Fiziksel Yerleşim/Tek Katlı Ofis Planı.svg>) kullanıcıyla değerlendirmek ve yerleşimi onaya hazırlamak. |
 | 5 | 3B ayrıntı düzeyi | Ortam ve perspektifli görünüm tanımlı; mobilya, cihaz, ağ ve altyapı ayrıntısı belirsiz. | Yerleşim taslağında oda, masa ve kişi; portföyde cihaz ve altyapı katmanı. |
 | 6 | 3B aracı | Araç, çıktı biçimi ve paylaşım yöntemi seçilmedi. | 3B aşamasında değerlendirilecek; şimdi seçilmeyecek. |
 | 7 | BT hizmet kapsamı | Hangi hizmetler kurulacak, öncelik sırası ne? | BT kuruluş tasarımında hizmet listesi ve öncelik. |

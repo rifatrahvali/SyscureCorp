@@ -1,6 +1,6 @@
 # Proje Kapsamı
 
-**Son güncelleme:** 02.12.2026
+**Son güncelleme:** 03.12.2026
 
 Bu belge proje amacı, şirket modeli ve kapsam dışı sınırların tek kaynağıdır.
 
@@ -34,5 +34,6 @@ Kadro ve birim listesi [Organizasyon Şeması](<01 - Şirket ve Organizasyon/01 
 | Birim kodu, adı, üst birim, yönetici, kişi sayısı | [Birim Kataloğu](<01 - Şirket ve Organizasyon/02 - Birim Kataloğu.md>) |
 | Birim amacı ve sınırları | Birim kartı |
 | Kişi görev tanımı ve sınırları | Personel profili |
+| Bina, oda ve masa yerleşimi, teknik hacimler | [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) |
 | Aşamalar ve açık konular | [Çalışma Planı](<00 - Çalışma Planı.md>) |
 | Giriş ve gezinme | [README](<../README.md>) |
