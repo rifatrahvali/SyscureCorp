@@ -42,6 +42,18 @@
       <canvas id="sceneCanvas" aria-label="SyscureCorp 3B sanal ofis görünümü"></canvas>
 
       <div class="floating-controls" id="floatingControls">
+        <section class="control-card" aria-label="Gezinme modu">
+          <div class="card-title-row">
+            <span class="card-title">Gezinme Modu</span>
+            <button type="button" class="mini-reset-btn" id="resetViewBtn" title="Görünümü sıfırla (R)">Sıfırla</button>
+          </div>
+          <div class="mode-segment" id="navModeButtons" role="group" aria-label="Fare veya trackpad modu">
+            <button type="button" class="mode-btn is-active" data-nav-mode="rotate">Döndür</button>
+            <button type="button" class="mode-btn" data-nav-mode="pan">Kaydır</button>
+          </div>
+          <div class="nav-micro-hint">Space: Geçici kaydır · WASD/Ok: Yürü · Çift tık: Odaklan</div>
+        </section>
+
         <section class="control-card" aria-label="Kamera açıları">
           <div class="card-title">Kamera Açıları</div>
           <div class="preset-grid" id="presetButtons">
@@ -114,7 +126,7 @@
             görüntüleyebilir ve ilgili Markdown dosyasına geçebilirsiniz.
           </p>
           <p class="hint-controls">
-            <strong>Gezinme:</strong> Sol tuş ile döndür · Sağ tuş ile kaydır · Tekerlek ile yakınlaş.
+            <strong>Gezinme:</strong> Döndür/Kaydır modu (veya Space) · İki parmakla yakınlaş · WASD / Ok tuşları ile yürü · Q/E ile dön · Çift tıkla odaya/masaya odaklan · R ile sıfırla.
           </p>
         </div>
       </div>

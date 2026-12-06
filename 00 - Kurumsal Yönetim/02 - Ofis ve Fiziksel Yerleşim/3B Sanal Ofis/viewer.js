@@ -79,13 +79,17 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(PALETTE.bg);
 scene.fog = new THREE.Fog(PALETTE.bg, 2600, 5200);
 
-const camera = new THREE.PerspectiveCamera(42, 1, 8, 8000);
+const camera = new THREE.PerspectiveCamera(36, 1, 10, 8000);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
-controls.maxPolarAngle = Math.PI * 0.485;
-controls.minDistance = 110;
-controls.maxDistance = 3200;
+controls.screenSpacePanning = false;
+controls.rotateSpeed = 0.65;
+controls.panSpeed = 0.85;
+controls.zoomSpeed = 0.85;
+controls.maxPolarAngle = Math.PI * 0.46;
+controls.minDistance = 120;
+controls.maxDistance = 2600;
 
 const shellGroup = new THREE.Group();
 const furnitureGroup = new THREE.Group();
@@ -108,7 +112,16 @@ let selectedEntry = null;
 let hoveredEntry = null;
 let cameraAnim = null;
 let activeDetailSeq = 0;
+let navMode = 'rotate';
+let spacePanActive = false;
+let lastFrameTime = performance.now();
+const pressedKeys = new Set();
 const docCache = new Map();
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
+const _fwd = new THREE.Vector3();
+const _right = new THREE.Vector3();
+const _moveDelta = new THREE.Vector3();
+const _offset = new THREE.Vector3();
 
 function setupLights() {
   const hemi = new THREE.HemisphereLight(0xfffdf7, 0xd4cec0, 0.98);
@@ -136,23 +149,23 @@ function setupLights() {
 function getPresets(footprint) {
   return {
     overview: {
-      pos: new THREE.Vector3(170, 1080, 1280),
-      target: new THREE.Vector3(0, 18, -15),
+      pos: new THREE.Vector3(210, 1220, 1460),
+      target: new THREE.Vector3(0, 18, -10),
     },
     bt: {
-      pos: new THREE.Vector3(650, 355, 315),
+      pos: new THREE.Vector3(680, 410, 385),
       target: new THREE.Vector3(620, 26, -245),
     },
     entrance: {
-      pos: new THREE.Vector3(-45, 450, 770),
+      pos: new THREE.Vector3(-45, 510, 870),
       target: new THREE.Vector3(-35, 22, 290),
     },
     exec: {
-      pos: new THREE.Vector3(-480, 440, 320),
+      pos: new THREE.Vector3(-480, 500, 380),
       target: new THREE.Vector3(-520, 24, -65),
     },
     top: {
-      pos: new THREE.Vector3(0, 1880, 180),
+      pos: new THREE.Vector3(0, 2150, 220),
       target: new THREE.Vector3(0, 0, 0),
     },
   };
@@ -1010,8 +1023,9 @@ function selectRoom(roomId, focusCamera = false) {
       room.rect.y + room.rect.h / 2,
       sceneData.meta.footprint
     );
+    const span = Math.max(240, Math.max(room.rect.w, room.rect.h));
     animateCameraTo(
-      new THREE.Vector3(pos.x + 140, 320, pos.z + 320),
+      new THREE.Vector3(pos.x + span * 0.42, span * 0.95, pos.z + span * 0.95),
       new THREE.Vector3(pos.x, 20, pos.z)
     );
   }
@@ -1344,7 +1358,7 @@ function setupPicking() {
 
     if (!hit) {
       hoverTooltip.hidden = true;
-      renderer.domElement.style.cursor = 'grab';
+      renderer.domElement.style.cursor = spacePanActive || navMode === 'pan' ? 'move' : 'grab';
       return;
     }
 
@@ -1379,6 +1393,181 @@ function setupPicking() {
       selectRoom(hit.room.id, false);
     }
   });
+
+  renderer.domElement.addEventListener('dblclick', (ev) => {
+    updatePointer(ev);
+    const hit = findHit();
+    if (!hit) return;
+    if (hit.pickType === 'desk') {
+      selectDesk(hit.desk.id, true);
+    } else if (hit.pickType === 'room') {
+      selectRoom(hit.room.id, true);
+    }
+  });
+}
+
+function applyEffectivePointerMode() {
+  const panPrimary = navMode === 'pan' || spacePanActive;
+  controls.mouseButtons.LEFT = panPrimary ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+  controls.mouseButtons.RIGHT = panPrimary ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN;
+  controls.touches.ONE = panPrimary ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+  if (!hoveredEntry) {
+    renderer.domElement.style.cursor = panPrimary ? 'move' : 'grab';
+  }
+}
+
+function setNavMode(mode) {
+  navMode = mode === 'pan' ? 'pan' : 'rotate';
+  document.querySelectorAll('.mode-btn').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.navMode === navMode);
+  });
+  applyEffectivePointerMode();
+}
+
+function isTypingTarget(target) {
+  if (!target) return false;
+  const tag = target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  return Boolean(target.isContentEditable);
+}
+
+function setupKeyboardAndPointerModes() {
+  document.querySelectorAll('.mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => setNavMode(btn.dataset.navMode));
+  });
+
+  const resetBtn = document.getElementById('resetViewBtn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => applyPreset('overview'));
+  }
+
+  controls.addEventListener('start', () => {
+    cameraAnim = null;
+  });
+
+  renderer.domElement.addEventListener(
+    'wheel',
+    () => {
+      cameraAnim = null;
+    },
+    { passive: true }
+  );
+
+  const moveCodes = new Set([
+    'KeyW',
+    'KeyS',
+    'KeyA',
+    'KeyD',
+    'ArrowUp',
+    'ArrowDown',
+    'ArrowLeft',
+    'ArrowRight',
+    'KeyQ',
+    'KeyE',
+  ]);
+
+  window.addEventListener('keydown', (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || isTypingTarget(ev.target)) {
+      return;
+    }
+
+    if (ev.code === 'Space') {
+      const tag = ev.target?.tagName;
+      if (tag !== 'BUTTON' && tag !== 'A') {
+        ev.preventDefault();
+        if (!spacePanActive) {
+          spacePanActive = true;
+          applyEffectivePointerMode();
+        }
+      }
+      return;
+    }
+
+    if (ev.code === 'KeyR' && !ev.repeat) {
+      applyPreset('overview');
+      return;
+    }
+
+    if (moveCodes.has(ev.code)) {
+      ev.preventDefault();
+      cameraAnim = null;
+      pressedKeys.add(ev.code);
+    }
+  });
+
+  window.addEventListener('keyup', (ev) => {
+    if (ev.code === 'Space' && spacePanActive) {
+      spacePanActive = false;
+      applyEffectivePointerMode();
+    }
+    pressedKeys.delete(ev.code);
+  });
+
+  window.addEventListener('blur', () => {
+    pressedKeys.clear();
+    if (spacePanActive) {
+      spacePanActive = false;
+      applyEffectivePointerMode();
+    }
+  });
+
+  applyEffectivePointerMode();
+}
+
+function clampControlsTarget() {
+  const prevX = controls.target.x;
+  const prevY = controls.target.y;
+  const prevZ = controls.target.z;
+  const nx = THREE.MathUtils.clamp(prevX, -1150, 1150);
+  const ny = THREE.MathUtils.clamp(prevY, 0, 60);
+  const nz = THREE.MathUtils.clamp(prevZ, -650, 650);
+  if (nx !== prevX || ny !== prevY || nz !== prevZ) {
+    camera.position.x += nx - prevX;
+    camera.position.y += ny - prevY;
+    camera.position.z += nz - prevZ;
+    controls.target.set(nx, ny, nz);
+  }
+}
+
+function applyKeyboardMovement(dt) {
+  if (pressedKeys.size === 0) return;
+
+  const forwardInput =
+    (pressedKeys.has('KeyW') || pressedKeys.has('ArrowUp') ? 1 : 0) -
+    (pressedKeys.has('KeyS') || pressedKeys.has('ArrowDown') ? 1 : 0);
+  const strafeInput =
+    (pressedKeys.has('KeyD') || pressedKeys.has('ArrowRight') ? 1 : 0) -
+    (pressedKeys.has('KeyA') || pressedKeys.has('ArrowLeft') ? 1 : 0);
+  const yawInput = (pressedKeys.has('KeyQ') ? 1 : 0) - (pressedKeys.has('KeyE') ? 1 : 0);
+
+  if (forwardInput !== 0 || strafeInput !== 0) {
+    _fwd.subVectors(controls.target, camera.position);
+    _fwd.y = 0;
+    if (_fwd.lengthSq() < 1e-6) {
+      _fwd.set(0, 0, -1);
+    } else {
+      _fwd.normalize();
+    }
+    _right.crossVectors(_fwd, WORLD_UP).normalize();
+
+    _moveDelta.set(0, 0, 0);
+    _moveDelta.addScaledVector(_fwd, forwardInput);
+    _moveDelta.addScaledVector(_right, strafeInput);
+    if (_moveDelta.lengthSq() > 0) {
+      _moveDelta.normalize();
+      const dist = camera.position.distanceTo(controls.target);
+      const speed = Math.max(180, dist * 0.72) * dt;
+      _moveDelta.multiplyScalar(speed);
+      camera.position.add(_moveDelta);
+      controls.target.add(_moveDelta);
+    }
+  }
+
+  if (yawInput !== 0) {
+    _offset.subVectors(camera.position, controls.target);
+    _offset.applyAxisAngle(WORLD_UP, yawInput * 1.45 * dt);
+    camera.position.copy(controls.target).add(_offset);
+  }
 }
 
 function setupControls() {
@@ -1415,20 +1604,28 @@ function handleResize() {
 
 function animate(now) {
   requestAnimationFrame(animate);
+  const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+  lastFrameTime = now;
+
   if (cameraAnim) {
     const t = Math.min(1, (now - cameraAnim.startTime) / cameraAnim.duration);
     const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     camera.position.lerpVectors(cameraAnim.startPos, cameraAnim.endPos, ease);
     controls.target.lerpVectors(cameraAnim.startTarget, cameraAnim.endTarget, ease);
     if (t >= 1) cameraAnim = null;
+  } else {
+    applyKeyboardMovement(dt);
   }
+
   controls.update();
+  clampControlsTarget();
   renderer.render(scene, camera);
 }
 
 async function init() {
   setupLights();
   setupControls();
+  setupKeyboardAndPointerModes();
   setupSearch();
   setupPicking();
   handleResize();
