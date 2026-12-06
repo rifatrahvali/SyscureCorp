@@ -1,0 +1,47 @@
+# 00 - BT Hizmet Kapsamı ve Öncelik Sırası
+
+**Son güncelleme:** 06.12.2026
+**Üst birim:** [DIR-007 - Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
+
+Bu belge, Aşama 4 kapsamındaki BT hizmet kapsamını (#7), 5 katmanlı öncelik sırasını, departman bazlı öğrenme ve tasarım sırasını, klasör yapısını ve Aşama 5 ilk deneme adayını tanımlayan tek kaynaktır.
+
+## 5 katmanlı BT hizmet kapsamı ve öncelik sırası
+
+Hizmetler bağımlılık sırasına göre alttan üste 5 katmanda ele alınır. Her katmanın etkileşimli 3B tasarım önizlemesi [3B Sanal Ofis Görüntüleyici](<../../00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>) içinde ayrı renkli ve koridor güzergahlı katmanlar halinde yer alır; bu önizleme şematik tasarım amacı taşır ve henüz kurulu değildir.
+
+| Öncelik | Katman | 3B önizleme katmanı ve hedef kabin | Sorumlu birimler | Kapsam özeti |
+| --- | --- | --- | --- | --- |
+| 1 | Ağ ve Bağlantı Altyapısı | Mavi (`it-network`) - Kabin 1 (Şematik) | [DEP-013 - Ağ ve İletişim Altyapısı](<../03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>) | Kablolu omurga anahtarlama, bölümlendirme (VLAN), DHCP/DNS ve ortak alan kablosuz erişim noktaları (sistem odası, WC, depo ve temizlik odası hariç tüm çalışma, toplantı ve karşılama alanları) |
+| 2 | Kimlik, Dizin ve Sunucu | Mor (`it-identity`) - Kabin 2 (Şematik) | [DEP-012 - Sistem ve Sunucu Yönetimi](<../02 - Sistem ve Sunucu Yönetimi/DEP-012 - Sistem ve Sunucu Yönetimi.md>), [DEP-014 - Bilgi Güvenliği ve Erişim](<../04 - Bilgi Güvenliği ve Erişim/DEP-014 - Bilgi Güvenliği ve Erişim.md>) | Merkezi kullanıcı dizini, kimlik doğrulama, rol bazlı erişim ve temel sunucu hizmetleri (44 çalışan ve 24 birimin yer aldığı tüm çalışma odaları) |
+| 3 | Son Kullanıcı, Dosya ve İletişim | Zümrüt Yeşili (`it-workplace`) - Kabin 2 (Şematik) | [DEP-011 - Help Desk ve Son Kullanıcı Hizmetleri](<../01 - Help Desk ve Son Kullanıcı Hizmetleri/DEP-011 - Help Desk ve Son Kullanıcı Hizmetleri.md>), [DEP-012 - Sistem ve Sunucu Yönetimi](<../02 - Sistem ve Sunucu Yönetimi/DEP-012 - Sistem ve Sunucu Yönetimi.md>) | İstemci standartları, ortak dosya paylaşımı, iç iletişim ve ortak yazıcı noktası; teknik birimler için yüksek bant genişlikli CAD/BIM omurgası |
+| 4 | Kurumsal İş Uygulamaları | Kehribar/Turuncu (`it-apps`) - Kabin 2 (Şematik) | [DEP-015 - Kurumsal Uygulamalar ve Yazılım](<../05 - Kurumsal Uygulamalar ve Yazılım/DEP-015 - Kurumsal Uygulamalar ve Yazılım.md>) | Genel yönetim, ticari işler, satış, pazarlama, çağrı merkezi, mali işler, satın alma ve insan kaynakları birimlerine yönelik kurumsal uygulamalar |
+| 5 | Yedekleme, Güvenlik ve İzleme | Kırmızı (`it-backup`) - Kabin 2 (Şematik) | [DEP-016 - Veri, Yedekleme ve İş Sürekliliği](<../06 - Veri, Yedekleme ve İş Sürekliliği/DEP-016 - Veri, Yedekleme ve İş Sürekliliği.md>), [DEP-014 - Bilgi Güvenliği ve Erişim](<../04 - Bilgi Güvenliği ve Erişim/DEP-014 - Bilgi Güvenliği ve Erişim.md>) | Kritik veri üreten odalar için yedekleme, güvenlik duvarı/erişim izleme ve Kabin 1 - Kabin 2 replikasyon/izleme köprüsü |
+
+## Departman sırası ve çalışma yöntemi
+
+Aşama 4 boyunca 6 BT departmanı alttan üste **"Öğren -> Tasarla -> Dene"** döngüsüyle sırayla ele alınır:
+
+1. **Tur 1:** [DEP-013 - Ağ ve İletişim Altyapısı](<../03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>) ([P041 Merve Kılıç](<../03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) - Katman 1 (Ağ ve Bağlantı Altyapısı)
+2. **Tur 2:** [DEP-012 - Sistem ve Sunucu Yönetimi](<../02 - Sistem ve Sunucu Yönetimi/DEP-012 - Sistem ve Sunucu Yönetimi.md>) ([P040 Serkan Eren](<../02 - Sistem ve Sunucu Yönetimi/P040 - Serkan Eren.md>)) - Katman 2 (Kimlik, Dizin ve Sunucu Temeli)
+3. **Tur 3:** [DEP-014 - Bilgi Güvenliği ve Erişim](<../04 - Bilgi Güvenliği ve Erişim/DEP-014 - Bilgi Güvenliği ve Erişim.md>) ([P042 Tolga Akın](<../04 - Bilgi Güvenliği ve Erişim/P042 - Tolga Akın.md>)) - Gizlilik sınıfları (#9), RBAC ve görevler ayrılığı
+4. **Tur 4:** [DEP-011 - Help Desk ve Son Kullanıcı Hizmetleri](<../01 - Help Desk ve Son Kullanıcı Hizmetleri/DEP-011 - Help Desk ve Son Kullanıcı Hizmetleri.md>) ([P033 Onur Ekinci](<../01 - Help Desk ve Son Kullanıcı Hizmetleri/P033 - Onur Ekinci.md>)) - Katman 3 (Son Kullanıcı, Dosya ve İletişim)
+5. **Tur 5:** [DEP-015 - Kurumsal Uygulamalar ve Yazılım](<../05 - Kurumsal Uygulamalar ve Yazılım/DEP-015 - Kurumsal Uygulamalar ve Yazılım.md>) ([P043 Buse Uçar](<../05 - Kurumsal Uygulamalar ve Yazılım/P043 - Buse Uçar.md>)) - Katman 4 (Kurumsal İş Uygulamaları)
+6. **Tur 6:** [DEP-016 - Veri, Yedekleme ve İş Sürekliliği](<../06 - Veri, Yedekleme ve İş Sürekliliği/DEP-016 - Veri, Yedekleme ve İş Sürekliliği.md>) ([P044 Canan Erdem](<../06 - Veri, Yedekleme ve İş Sürekliliği/P044 - Canan Erdem.md>)) - Katman 5 (Yedekleme, Güvenlik ve İzleme)
+
+## Klasör düzeni
+
+`70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/` altındaki içerikler üç grupta tutulur:
+
+- **Kök dizin (`00 - ...`, `01 - ...`):** Kuruluş tasarımı karar belgeleri ve mimari özetler.
+- **`Öğrenme Rehberleri/`:** Kuramsal temel, ilgili departmanın gerçek iş dünyasındaki görevleri ile topoloji/mimari kavramları.
+- **`Deney Kılavuzları/`:** Kullanıcının kendi ayrı deney ortamında uygulayacağı platformdan bağımsız ve somut deney kılavuzları (uygulama Aşama 5-6'da yapılır).
+
+## Aşama 5 ilk deneme (pilot) adayı
+
+İlk uçtan uca deneme hizmeti olarak **Katman 1 çekirdeği** seçilmiştir: [DEP-013 - Ağ ve İletişim Altyapısı](<../03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>) kapsamında temel ağ bölümlendirme (VLAN), DNS ve DHCP kurulumu.
+
+## Kapsam dışı ve 3B ilişki
+
+- Destek talebi / ticket akışı, şantiye ve uzak ofis VPN bağlantıları ile gerçek dış dünya entegrasyonları bu aşamada kapsam dışıdır. Proje geneli sınırlar: [Proje Kapsamı](<../../00 - Kurumsal Yönetim/00 - Proje Kapsamı.md>).
+- İlerleme takibi ve açık teknik ilkeler: [Çalışma Planı](<../../00 - Kurumsal Yönetim/00 - Çalışma Planı.md>).
+- Kurulum sonrası gerçek cihaz, kabin ve ağ katmanı bilgileri Aşama 3 - Çıktı 2 kapsamında [3B Sanal Ofis Görüntüleyici](<../../00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>) modeline işlenecektir.

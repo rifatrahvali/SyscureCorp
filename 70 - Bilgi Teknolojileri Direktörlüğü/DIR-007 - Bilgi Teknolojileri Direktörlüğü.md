@@ -20,3 +20,7 @@ Görev ve sınırlar profil dosyasındadır.
 - [DEP-014 - Bilgi Güvenliği ve Erişim](<04 - Bilgi Güvenliği ve Erişim/DEP-014 - Bilgi Güvenliği ve Erişim.md>)
 - [DEP-015 - Kurumsal Uygulamalar ve Yazılım](<05 - Kurumsal Uygulamalar ve Yazılım/DEP-015 - Kurumsal Uygulamalar ve Yazılım.md>)
 - [DEP-016 - Veri, Yedekleme ve İş Sürekliliği](<06 - Veri, Yedekleme ve İş Sürekliliği/DEP-016 - Veri, Yedekleme ve İş Sürekliliği.md>)
+
+## Kuruluş tasarımı
+
+Aşama 4 kapsamındaki 5 katmanlı BT hizmet kapsamı, öncelik sırası, altı departman için "Öğren -> Tasarla -> Dene" çalışma sırası ve ilk deneme adayı [00 - BT Hizmet Kapsamı ve Öncelik Sırası](<00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) belgesinde izlenir.

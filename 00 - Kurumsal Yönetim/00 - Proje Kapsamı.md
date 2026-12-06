@@ -1,6 +1,6 @@
 # Proje Kapsamı
 
-**Son güncelleme:** 03.12.2026
+**Son güncelleme:** 06.12.2026
 
 Bu belge proje amacı, şirket modeli ve kapsam dışı sınırların tek kaynağıdır.
 
@@ -35,5 +35,7 @@ Kadro ve birim listesi [Organizasyon Şeması](<01 - Şirket ve Organizasyon/01 
 | Birim amacı ve sınırları | Birim kartı |
 | Kişi görev tanımı ve sınırları | Personel profili |
 | Bina, oda ve masa yerleşimi, teknik hacimler | [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) |
+| BT hizmet kapsamı, öncelik sırası ve tasarım akışı | [00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) |
+| BT öğrenme rehberleri ve deney kılavuzları | [00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) (`70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/` alt klasörleri) |
 | Aşamalar ve açık konular | [Çalışma Planı](<00 - Çalışma Planı.md>) |
 | Giriş ve gezinme | [README](<../README.md>) |
