@@ -10,18 +10,20 @@ Bu plan, tanımlı şirket modeli üzerinde BT altyapısı kurma ve 3B portföy 
 
 ## Şimdiki hedef
 
-Onaylanan [tek katlı ofis yerleşimini](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) esas alarak 3B sanal ofis yerleşim taslağının ayrıntı düzeyini ve çıktı biçimini belirlemek.
+Üretilen 3B sanal ofis yerleşim taslağının (Aşama 3 - Çıktı 1) kullanıcı tarafından görsel olarak onaylanması ve ardından Aşama 4 (BT kuruluş tasarımı) hazırlığına geçilmesi.
 
 ## Durum
 
 - **Hazır:** Şirket profili, organizasyon şeması, birim kataloğu, birim belgeleri ve personel dosyaları (kullanıcı incelemesiyle onaylandı).
-- **Tamamlanan:** Aşama 2 için isimli kat planı hazırlandı. Tüm kadro ve birimlerin yerleşimi kontrol edildi; oda düzeni, mahremiyet ve BT alanı kullanıcı tarafından onaylandı.
-- **Sıradaki:** Onaylanan yerleşimin 3B sanal ofis taslağı (Aşama 3). Bina ölçüleri henüz verilmediği için boyutlar şematik kalacak.
+- **Tamamlanan:** Aşama 2 için isimli kat planı hazırlandı ve kullanıcı tarafından onaylandı. Aşama 3 - Çıktı 1 kapsamında [ofis yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) esas alınarak etkileşimli 3B sanal ofis taslağı, sahne verisi ve perspektif görselleri üretildi.
+- **Sıradaki:** Üretilen 3B sanal ofis taslağının (Çıktı 1) kullanıcı görsel onayı; onay sonrası Aşama 4 (BT kuruluş tasarımı).
 
 ## Sabit kararlar
 
 - Bina tek katlıdır ve ayrı bir sistem odası içerir. Yerleşim kararı [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) belgesinde izlenir.
 - Oda düzeni, mahremiyet için ayrılan odalar ve altı BT uzmanının bitişik sistem odasıyla yerleşimi 06.12.2026 tarihinde kullanıcı tarafından onaylandı. Çizim ölçeksizdir.
+- Aşama 3 çıktı biçimi ve aracı 06.12.2026 tarihinde kullanıcı tarafından etkileşimli WebGL (Three.js tabanlı yerel görüntüleyici, JSON sahne verisi ve Chrome PNG görselleri) olarak seçildi.
+- Aşama 3 - Çıktı 1 ayrıntı düzeyi 06.12.2026 tarihinde şematik oda hacimleri, mahremiyet ayrımı, 44 isimli masa, ortak/servis mobilyaları ve sistem odasında yalnız şematik kabin yer tutucuları olarak onaylandı; BT cihaz ve ağ katmanı Aşama 4-6 sonrasında Çıktı 2'ye eklenecektir.
 
 - BT direktör ve uzman rollerini kullanıcı yürütür; BT kararları kullanıcı tarafından tamamlanır.
 - BT dışındaki şirket işleri tanımlı şirket modelinde ilgili roller tarafından temsil edilir; gerçek operasyon yürütülmez.
@@ -45,7 +47,7 @@ Onaylanan [tek katlı ofis yerleşimini](<02 - Ofis ve Fiziksel Yerleşim/Ofis Y
 | --- | --- | --- | --- |
 | 1 | Kurumsal temel | Şirket, birimler, kadro ve personel tanımları | Tamamlandı |
 | 2 | Ofis ve fiziksel yerleşim | Oda, masa ve teknik hacim taslağı | Tamamlandı; kullanıcı onayladı |
-| 3 | 3B sanal ofis ve portföy | Yerleşimin görsel doğrulaması; kurulum sonrası portföy | Sıradaki |
+| 3 | 3B sanal ofis ve portföy | Yerleşimin görsel doğrulaması; kurulum sonrası portföy | Çıktı 1 hazır; kullanıcı görsel onayı bekleniyor |
 | 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Bekliyor |
 | 5 | Tek hizmetle deneme | Seçilen hizmetin uçtan uca denenmesi | Bekliyor |
 | 6 | Aşamalı kurulum | Hizmetlerin sırayla kurulması, testi ve açılışı | Bekliyor |
@@ -56,7 +58,7 @@ Onaylanan [tek katlı ofis yerleşimini](<02 - Ofis ve Fiziksel Yerleşim/Ofis Y
 1. **Yerleşim 3B taslağı:** Ofis yerleşimi görsel olarak onaylanır; BT tasarımına geçmeden karar kapısı olur.
 2. **Portföy güncellemesi:** Kurulum sonrası cihaz ve altyapı bilgileri aynı modele işlenir.
 
-Araç seçimi bu aşamada yapılmaz.
+3B biçimi ve ayrıntı düzeyi 06.12.2026 tarihinde kullanıcı tarafından onaylanmıştır; uygulama bağlantıları [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) belgesindedir.
 
 Proje geliştirme ve diğer iş birimlerinin derin operasyonları ilk proje veya ilgili ihtiyaç doğduğunda ayrı iş olarak açılır. Ofis yerleşimi ve BT kuruluşunu bekletmez.
 
@@ -66,10 +68,10 @@ Aşama 1 sonunda kapatılanlar: personel dosyası adlandırma, görev tanımın�
 
 Aşama 2 sonunda kapatılanlar: oda tipleri ve komşulukları, mahremiyet için ayrılan odalar, masa yerleşimi ve BT çalışma alanı ile ayrı sistem odasının kullanıcı onayı. Bina ölçüleri verilmedi; 3B taslakta şematik ölçüler kullanılacak.
 
+Aşama 3 (Çıktı 1) kapsamında kapatılanlar: 3B ayrıntı düzeyi kararı (#5 - şematik Çıktı 1 kapsamı; cihaz ve altyapı katmanı Aşama 4-6 sonrasında Çıktı 2'ye işlenecektir) ve 3B aracı/biçimi seçimi (#6 - etkileşimli Three.js WebGL görüntüleyici, JSON sahne verisi ve PNG görseller).
+
 | # | Konu | Açık nokta | Sonraki adım |
 | --- | --- | --- | --- |
-| 5 | 3B ayrıntı düzeyi | Ortam ve perspektifli görünüm tanımlı; mobilya, cihaz, ağ ve altyapı ayrıntısı ile bina ölçüleri belirsiz. | Onaylanan [ofis yerleşimini](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) temel alarak oda, masa ve kişileri şematik ölçülerle modellemek; portföyde cihaz ve altyapı katmanını eklemek. |
-| 6 | 3B aracı | Araç, çıktı biçimi ve paylaşım yöntemi seçilmedi. | 3B aşamasında değerlendirilecek; şimdi seçilmeyecek. |
 | 7 | BT hizmet kapsamı | Hangi hizmetler kurulacak, öncelik sırası ne? | BT kuruluş tasarımında hizmet listesi ve öncelik. |
 | 8 | BT teknik ilkeler | Ağ, kimlik, sunucu ve yedekleme için ürün/mimari seçilmedi. | Tasarım aşamasında seçenekler ve kararlar. |
 | 9 | Gizlilik sınıfları | Personel, mali, müşteri ve teknik verinin görünürlüğü tanımlı değil. | İlgili birimlerle veri sınıflandırması. |

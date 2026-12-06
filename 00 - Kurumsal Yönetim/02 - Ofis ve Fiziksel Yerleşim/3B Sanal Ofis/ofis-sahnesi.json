@@ -1,0 +1,2242 @@
+{
+  "meta": {
+    "title": "SyscureCorp - 3B Sanal Ofis Yerleşim Taslağı",
+    "stage": "Aşama 3 - Çıktı 1",
+    "scaleNote": "Ölçeksiz şematik taslak (2000:909)",
+    "footprint": {
+      "width": 2000,
+      "height": 909,
+      "wallHeight": 92,
+      "wallThickness": 5
+    },
+    "layers": {
+      "active": [
+        "shell",
+        "furniture",
+        "labels"
+      ],
+      "upcoming": [
+        "devices",
+        "racks",
+        "network"
+      ]
+    }
+  },
+  "corridors": [
+    {
+      "id": "corridor-01",
+      "name": "PERSONEL KORİDORU",
+      "rect": {
+        "x": 0,
+        "y": 252,
+        "w": 2000,
+        "h": 62
+      }
+    },
+    {
+      "id": "corridor-02",
+      "name": "GEÇİŞ",
+      "rect": {
+        "x": 965,
+        "y": 314,
+        "w": 80,
+        "h": 362
+      }
+    },
+    {
+      "id": "corridor-03",
+      "name": "GİRİŞ KORİDORU",
+      "rect": {
+        "x": 0,
+        "y": 676,
+        "w": 2000,
+        "h": 62
+      }
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room-01",
+      "name": "Mimarlık ve Tasarım",
+      "category": "TASARIM STÜDYOSU",
+      "privacy": "open",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 350,
+        "h": 252
+      },
+      "units": [
+        {
+          "code": "DEP-001",
+          "name": "Mimarlık ve Tasarım",
+          "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/01 - Mimarlık ve Tasarım/DEP-001 - Mimarlık ve Tasarım.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 300,
+          "y1": 252,
+          "x2": 332,
+          "y2": 252,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": [
+        {
+          "x1": 80.5,
+          "y1": 0,
+          "x2": 262.5,
+          "y2": 0,
+          "wall": "N"
+        }
+      ]
+    },
+    {
+      "id": "room-02",
+      "name": "Mühendislik",
+      "category": "EKİP ODASI",
+      "privacy": "open",
+      "rect": {
+        "x": 350,
+        "y": 0,
+        "w": 430,
+        "h": 252
+      },
+      "units": [
+        {
+          "code": "DEP-002",
+          "name": "Mühendislik",
+          "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/02 - Mühendislik/DEP-002 - Mühendislik.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 730,
+          "y1": 252,
+          "x2": 762,
+          "y2": 252,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": [
+        {
+          "x1": 448.9,
+          "y1": 0,
+          "x2": 672.5,
+          "y2": 0,
+          "wall": "N"
+        }
+      ]
+    },
+    {
+      "id": "room-03",
+      "name": "Proje ve Şantiye",
+      "category": "EKİP ODASI",
+      "privacy": "open",
+      "rect": {
+        "x": 780,
+        "y": 0,
+        "w": 310,
+        "h": 252
+      },
+      "units": [
+        {
+          "code": "DEP-003",
+          "name": "Proje ve Şantiye",
+          "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/03 - Proje ve Şantiye/DEP-003 - Proje ve Şantiye.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 1040,
+          "y1": 252,
+          "x2": 1072,
+          "y2": 252,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": [
+        {
+          "x1": 851.3,
+          "y1": 0,
+          "x2": 1012.5,
+          "y2": 0,
+          "wall": "N"
+        }
+      ]
+    },
+    {
+      "id": "room-04",
+      "name": "Teknik Operasyonlar Direktörlüğü",
+      "category": "YÖNETİCİ OFİSİ",
+      "privacy": "semi-open",
+      "rect": {
+        "x": 1090,
+        "y": 0,
+        "w": 165,
+        "h": 252
+      },
+      "units": [
+        {
+          "code": "DIR-001",
+          "name": "Teknik Operasyonlar Direktörlüğü",
+          "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/DIR-001 - Teknik Operasyonlar Direktörlüğü.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 1205,
+          "y1": 252,
+          "x2": 1237,
+          "y2": 252,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": [
+        {
+          "x1": 1127.95,
+          "y1": 0,
+          "x2": 1213.75,
+          "y2": 0,
+          "wall": "N"
+        }
+      ]
+    },
+    {
+      "id": "room-05",
+      "name": "BT uzman çalışma alanı",
+      "category": "ALTI DEPARTMAN",
+      "privacy": "open",
+      "rect": {
+        "x": 1255,
+        "y": 0,
+        "w": 550,
+        "h": 252
+      },
+      "units": [
+        {
+          "code": "DEP-011",
+          "name": "Help Desk ve Son Kullanıcı Hizmetleri",
+          "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/01 - Help Desk ve Son Kullanıcı Hizmetleri/DEP-011 - Help Desk ve Son Kullanıcı Hizmetleri.md"
+        },
+        {
+          "code": "DEP-012",
+          "name": "Sistem ve Sunucu Yönetimi",
+          "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/02 - Sistem ve Sunucu Yönetimi/DEP-012 - Sistem ve Sunucu Yönetimi.md"
+        },
+        {
+          "code": "DEP-013",
+          "name": "Ağ ve İletişim Altyapısı",
+          "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md"
+        },
+        {
+          "code": "DEP-014",
+          "name": "Bilgi Güvenliği ve Erişim",
+          "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/04 - Bilgi Güvenliği ve Erişim/DEP-014 - Bilgi Güvenliği ve Erişim.md"
+        },
+        {
+          "code": "DEP-015",
+          "name": "Kurumsal Uygulamalar ve Yazılım",
+          "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/05 - Kurumsal Uygulamalar ve Yazılım/DEP-015 - Kurumsal Uygulamalar ve Yazılım.md"
+        },
+        {
+          "code": "DEP-016",
+          "name": "Veri, Yedekleme ve İş Sürekliliği",
+          "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/06 - Veri, Yedekleme ve İş Sürekliliği/DEP-016 - Veri, Yedekleme ve İş Sürekliliği.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 1755,
+          "y1": 252,
+          "x2": 1787,
+          "y2": 252,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": [
+        {
+          "x1": 1381.5,
+          "y1": 0,
+          "x2": 1667.5,
+          "y2": 0,
+          "wall": "N"
+        }
+      ]
+    },
+    {
+      "id": "room-06",
+      "name": "Sistem odası",
+      "category": "TEKNİK ALAN",
+      "privacy": "restricted",
+      "rect": {
+        "x": 1805,
+        "y": 0,
+        "w": 195,
+        "h": 252
+      },
+      "units": [],
+      "doors": [
+        {
+          "x1": 1950,
+          "y1": 252,
+          "x2": 1982,
+          "y2": 252,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-07",
+      "name": "Genel Müdürlük",
+      "category": "YÖNETİCİ OFİSİ",
+      "privacy": "semi-open",
+      "rect": {
+        "x": 0,
+        "y": 314,
+        "w": 210,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "ORG-001",
+          "name": "Genel Müdürlük",
+          "href": "../../01 - Şirket ve Organizasyon/ORG-001 - Genel Müdürlük.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 160,
+          "y1": 314,
+          "x2": 192,
+          "y2": 314,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-08",
+      "name": "Mali İşler Direktörlüğü",
+      "category": "YÖNETİCİ OFİSİ",
+      "privacy": "closed",
+      "rect": {
+        "x": 210,
+        "y": 314,
+        "w": 190,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DIR-004",
+          "name": "Mali İşler Direktörlüğü",
+          "href": "../../../40 - Mali İşler Direktörlüğü/DIR-004 - Mali İşler Direktörlüğü.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 350,
+          "y1": 314,
+          "x2": 382,
+          "y2": 314,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-09",
+      "name": "Finans ve Muhasebe",
+      "category": "EKİP ODASI",
+      "privacy": "closed",
+      "rect": {
+        "x": 400,
+        "y": 314,
+        "w": 340,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DEP-007",
+          "name": "Finans ve Muhasebe",
+          "href": "../../../40 - Mali İşler Direktörlüğü/01 - Finans ve Muhasebe/DEP-007 - Finans ve Muhasebe.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 690,
+          "y1": 314,
+          "x2": 722,
+          "y2": 314,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-10",
+      "name": "Satın Alma Direktörlüğü",
+      "category": "YÖNETİCİ OFİSİ",
+      "privacy": "semi-open",
+      "rect": {
+        "x": 740,
+        "y": 314,
+        "w": 225,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DIR-005",
+          "name": "Satın Alma Direktörlüğü",
+          "href": "../../../50 - Satın Alma Direktörlüğü/DIR-005 - Satın Alma Direktörlüğü.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 915,
+          "y1": 314,
+          "x2": 947,
+          "y2": 314,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-11",
+      "name": "Satın Alma",
+      "category": "EKİP ODASI",
+      "privacy": "open",
+      "rect": {
+        "x": 1045,
+        "y": 314,
+        "w": 210,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DEP-008",
+          "name": "Satın Alma",
+          "href": "../../../50 - Satın Alma Direktörlüğü/01 - Satın Alma/DEP-008 - Satın Alma.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 1205,
+          "y1": 314,
+          "x2": 1237,
+          "y2": 314,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-12",
+      "name": "İnsan Kaynakları ve İdari İşler Direktörlüğü",
+      "category": "YÖNETİCİ OFİSİ",
+      "privacy": "closed",
+      "rect": {
+        "x": 1255,
+        "y": 314,
+        "w": 235,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DIR-006",
+          "name": "İnsan Kaynakları ve İdari İşler Direktörlüğü",
+          "href": "../../../60 - İnsan Kaynakları ve İdari İşler Direktörlüğü/DIR-006 - İnsan Kaynakları ve İdari İşler.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 1440,
+          "y1": 314,
+          "x2": 1472,
+          "y2": 314,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-13",
+      "name": "İnsan Kaynakları",
+      "category": "EKİP ODASI",
+      "privacy": "closed",
+      "rect": {
+        "x": 1490,
+        "y": 314,
+        "w": 170,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DEP-009",
+          "name": "İnsan Kaynakları",
+          "href": "../../../60 - İnsan Kaynakları ve İdari İşler Direktörlüğü/01 - İnsan Kaynakları/DEP-009 - İnsan Kaynakları.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 1610,
+          "y1": 314,
+          "x2": 1642,
+          "y2": 314,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-14",
+      "name": "İdari İşler",
+      "category": "EKİP ODASI",
+      "privacy": "open",
+      "rect": {
+        "x": 1660,
+        "y": 314,
+        "w": 145,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DEP-010",
+          "name": "İdari İşler",
+          "href": "../../../60 - İnsan Kaynakları ve İdari İşler Direktörlüğü/02 - İdari İşler/DEP-010 - İdari İşler.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 1755,
+          "y1": 314,
+          "x2": 1787,
+          "y2": 314,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-15",
+      "name": "Bilgi Teknolojileri Direktörlüğü",
+      "category": "YÖNETİCİ OFİSİ",
+      "privacy": "semi-open",
+      "rect": {
+        "x": 1805,
+        "y": 314,
+        "w": 195,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DIR-007",
+          "name": "Bilgi Teknolojileri Direktörlüğü",
+          "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/DIR-007 - Bilgi Teknolojileri Direktörlüğü.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 1950,
+          "y1": 314,
+          "x2": 1982,
+          "y2": 314,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-16",
+      "name": "Ticari İşler Direktörlüğü",
+      "category": "YÖNETİCİ OFİSİ",
+      "privacy": "semi-open",
+      "rect": {
+        "x": 0,
+        "y": 495,
+        "w": 210,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DIR-002",
+          "name": "Ticari İşler Direktörlüğü",
+          "href": "../../../20 - Ticari İşler Direktörlüğü/DIR-002 - Ticari İşler Direktörlüğü.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 160,
+          "y1": 676,
+          "x2": 192,
+          "y2": 676,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-17",
+      "name": "Satış ve Gayrimenkul",
+      "category": "EKİP ODASI",
+      "privacy": "open",
+      "rect": {
+        "x": 210,
+        "y": 495,
+        "w": 365,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DEP-004",
+          "name": "Satış ve Gayrimenkul",
+          "href": "../../../20 - Ticari İşler Direktörlüğü/01 - Satış ve Gayrimenkul/DEP-004 - Satış ve Gayrimenkul.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 525,
+          "y1": 676,
+          "x2": 557,
+          "y2": 676,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-18",
+      "name": "Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörlüğü",
+      "category": "YÖNETİCİ OFİSİ",
+      "privacy": "semi-open",
+      "rect": {
+        "x": 575,
+        "y": 495,
+        "w": 390,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DIR-003",
+          "name": "Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörlüğü",
+          "href": "../../../30 - Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörlüğü/DIR-003 - Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 915,
+          "y1": 676,
+          "x2": 947,
+          "y2": 676,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-19",
+      "name": "Pazarlama ve Kurumsal İletişim",
+      "category": "EKİP ODASI",
+      "privacy": "open",
+      "rect": {
+        "x": 1045,
+        "y": 495,
+        "w": 246,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DEP-005",
+          "name": "Pazarlama ve Kurumsal İletişim",
+          "href": "../../../30 - Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörlüğü/01 - Pazarlama ve Kurumsal İletişim/DEP-005 - Pazarlama ve Kurumsal İletişim.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 1241,
+          "y1": 676,
+          "x2": 1273,
+          "y2": 676,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-20",
+      "name": "Müşteri İlişkileri ve Çağrı Merkezi",
+      "category": "KAPALI ÇAĞRI ODASI",
+      "privacy": "closed",
+      "rect": {
+        "x": 1291,
+        "y": 495,
+        "w": 243,
+        "h": 181
+      },
+      "units": [
+        {
+          "code": "DEP-006",
+          "name": "Müşteri İlişkileri ve Çağrı Merkezi",
+          "href": "../../../30 - Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörlüğü/02 - Müşteri İlişkileri ve Çağrı Merkezi/DEP-006 - Müşteri İlişkileri ve Çağrı Merkezi.md"
+        }
+      ],
+      "doors": [
+        {
+          "x1": 1484,
+          "y1": 676,
+          "x2": 1516,
+          "y2": 676,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-21",
+      "name": "Bire bir görüşme",
+      "category": "ORTAK KULLANIM",
+      "privacy": "closed",
+      "rect": {
+        "x": 1534,
+        "y": 495,
+        "w": 235,
+        "h": 181
+      },
+      "units": [],
+      "doors": [
+        {
+          "x1": 1719,
+          "y1": 676,
+          "x2": 1751,
+          "y2": 676,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-22",
+      "name": "WC ve lavabo",
+      "category": "SERVİS ALANI",
+      "privacy": "closed",
+      "rect": {
+        "x": 1769,
+        "y": 495,
+        "w": 231,
+        "h": 181
+      },
+      "units": [],
+      "doors": [
+        {
+          "x1": 1950,
+          "y1": 676,
+          "x2": 1982,
+          "y2": 676,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-23",
+      "name": "Toplantı odası",
+      "category": "ORTAK KULLANIM",
+      "privacy": "semi-open",
+      "rect": {
+        "x": 0,
+        "y": 738,
+        "w": 338,
+        "h": 171
+      },
+      "units": [],
+      "doors": [
+        {
+          "x1": 288,
+          "y1": 738,
+          "x2": 320,
+          "y2": 738,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": [
+        {
+          "x1": 87.88,
+          "y1": 909,
+          "x2": 246.74,
+          "y2": 909,
+          "wall": "S"
+        }
+      ]
+    },
+    {
+      "id": "room-24",
+      "name": "Malzeme ve numune odası",
+      "category": "ORTAK KULLANIM",
+      "privacy": "semi-open",
+      "rect": {
+        "x": 338,
+        "y": 738,
+        "w": 235,
+        "h": 171
+      },
+      "units": [],
+      "doors": [
+        {
+          "x1": 523,
+          "y1": 738,
+          "x2": 555,
+          "y2": 738,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": [
+        {
+          "x1": 399.1,
+          "y1": 909,
+          "x2": 509.55,
+          "y2": 909,
+          "wall": "S"
+        }
+      ]
+    },
+    {
+      "id": "room-25",
+      "name": "Müşteri görüşme odası",
+      "category": "ORTAK KULLANIM",
+      "privacy": "semi-open",
+      "rect": {
+        "x": 573,
+        "y": 738,
+        "w": 243,
+        "h": 171
+      },
+      "units": [],
+      "doors": [
+        {
+          "x1": 766,
+          "y1": 738,
+          "x2": 798,
+          "y2": 738,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": [
+        {
+          "x1": 636.18,
+          "y1": 909,
+          "x2": 750.39,
+          "y2": 909,
+          "wall": "S"
+        }
+      ]
+    },
+    {
+      "id": "room-26",
+      "name": "Karşılama ve bekleme",
+      "category": "GİRİŞ HOLÜ",
+      "privacy": "open",
+      "rect": {
+        "x": 816,
+        "y": 738,
+        "w": 377,
+        "h": 171
+      },
+      "units": [],
+      "doors": [
+        {
+          "x1": 969.5,
+          "y1": 738,
+          "x2": 1001.5,
+          "y2": 738,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": true
+        },
+        {
+          "x1": 1004.5,
+          "y1": 738,
+          "x2": 1036.5,
+          "y2": 738,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": true
+        },
+        {
+          "x1": 969.5,
+          "y1": 909,
+          "x2": 1001.5,
+          "y2": 909,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": true
+        },
+        {
+          "x1": 1004.5,
+          "y1": 909,
+          "x2": 1036.5,
+          "y2": 909,
+          "wall": "S",
+          "width": 32,
+          "doubleLeaf": true
+        }
+      ],
+      "windows": []
+    },
+    {
+      "id": "room-27",
+      "name": "Mutfak ve dinlenme",
+      "category": "ORTAK KULLANIM",
+      "privacy": "open",
+      "rect": {
+        "x": 1193,
+        "y": 738,
+        "w": 440,
+        "h": 171
+      },
+      "units": [],
+      "doors": [
+        {
+          "x1": 1583,
+          "y1": 738,
+          "x2": 1615,
+          "y2": 738,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": [
+        {
+          "x1": 1307.4,
+          "y1": 909,
+          "x2": 1514.2,
+          "y2": 909,
+          "wall": "S"
+        }
+      ]
+    },
+    {
+      "id": "room-28",
+      "name": "Depo",
+      "category": "SERVİS ALANI",
+      "privacy": "closed",
+      "rect": {
+        "x": 1633,
+        "y": 738,
+        "w": 175,
+        "h": 171
+      },
+      "units": [],
+      "doors": [
+        {
+          "x1": 1758,
+          "y1": 738,
+          "x2": 1790,
+          "y2": 738,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": [
+        {
+          "x1": 1678.5,
+          "y1": 909,
+          "x2": 1760.75,
+          "y2": 909,
+          "wall": "S"
+        }
+      ]
+    },
+    {
+      "id": "room-29",
+      "name": "Temizlik odası",
+      "category": "SERVİS ALANI",
+      "privacy": "closed",
+      "rect": {
+        "x": 1808,
+        "y": 738,
+        "w": 192,
+        "h": 171
+      },
+      "units": [],
+      "doors": [
+        {
+          "x1": 1950,
+          "y1": 738,
+          "x2": 1982,
+          "y2": 738,
+          "wall": "N",
+          "width": 32,
+          "doubleLeaf": false
+        }
+      ],
+      "windows": [
+        {
+          "x1": 1857.92,
+          "y1": 909,
+          "x2": 1948.16,
+          "y2": 909,
+          "wall": "S"
+        }
+      ]
+    }
+  ],
+  "desks": [
+    {
+      "id": "P001",
+      "code": "P001",
+      "name": "Selim Karaca",
+      "roomId": "room-07",
+      "rect": {
+        "x": 74,
+        "y": 397.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../01 - Şirket ve Organizasyon/P001 - Selim Karaca.md",
+      "unitCode": "ORG-001",
+      "unitName": "Genel Müdürlük"
+    },
+    {
+      "id": "P002",
+      "code": "P002",
+      "name": "Derya Aksoy",
+      "roomId": "room-04",
+      "rect": {
+        "x": 1141.5,
+        "y": 138,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/P002 - Derya Aksoy.md",
+      "unitCode": "DIR-001",
+      "unitName": "Teknik Operasyonlar Direktörlüğü"
+    },
+    {
+      "id": "P003",
+      "code": "P003",
+      "name": "Murat Özdemir",
+      "roomId": "room-16",
+      "rect": {
+        "x": 74,
+        "y": 588,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../20 - Ticari İşler Direktörlüğü/P003 - Murat Özdemir.md",
+      "unitCode": "DIR-002",
+      "unitName": "Ticari İşler Direktörlüğü"
+    },
+    {
+      "id": "P004",
+      "code": "P004",
+      "name": "Ayşe Demir",
+      "roomId": "room-01",
+      "rect": {
+        "x": 32.6667,
+        "y": 71.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/01 - Mimarlık ve Tasarım/P004 - Ayşe Demir.md",
+      "unitCode": "DEP-001",
+      "unitName": "Mimarlık ve Tasarım"
+    },
+    {
+      "id": "P005",
+      "code": "P005",
+      "name": "Ece Yılmaz",
+      "roomId": "room-01",
+      "rect": {
+        "x": 144,
+        "y": 71.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/01 - Mimarlık ve Tasarım/P005 - Ece Yılmaz.md",
+      "unitCode": "DEP-001",
+      "unitName": "Mimarlık ve Tasarım"
+    },
+    {
+      "id": "P006",
+      "code": "P006",
+      "name": "Berk Aydın",
+      "roomId": "room-01",
+      "rect": {
+        "x": 255.3333,
+        "y": 71.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/01 - Mimarlık ve Tasarım/P006 - Berk Aydın.md",
+      "unitCode": "DEP-001",
+      "unitName": "Mimarlık ve Tasarım"
+    },
+    {
+      "id": "P007",
+      "code": "P007",
+      "name": "Zeynep Çelik",
+      "roomId": "room-01",
+      "rect": {
+        "x": 32.6667,
+        "y": 157.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/01 - Mimarlık ve Tasarım/P007 - Zeynep Çelik.md",
+      "unitCode": "DEP-001",
+      "unitName": "Mimarlık ve Tasarım"
+    },
+    {
+      "id": "P008",
+      "code": "P008",
+      "name": "Nilay Arslan",
+      "roomId": "room-01",
+      "rect": {
+        "x": 144,
+        "y": 157.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/01 - Mimarlık ve Tasarım/P008 - Nilay Arslan.md",
+      "unitCode": "DEP-001",
+      "unitName": "Mimarlık ve Tasarım"
+    },
+    {
+      "id": "P009",
+      "code": "P009",
+      "name": "Kerem Koç",
+      "roomId": "room-01",
+      "rect": {
+        "x": 255.3333,
+        "y": 157.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/01 - Mimarlık ve Tasarım/P009 - Kerem Koç.md",
+      "unitCode": "DEP-001",
+      "unitName": "Mimarlık ve Tasarım"
+    },
+    {
+      "id": "P010",
+      "code": "P010",
+      "name": "Emre Kaplan",
+      "roomId": "room-02",
+      "rect": {
+        "x": 378.75,
+        "y": 71.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/02 - Mühendislik/P010 - Emre Kaplan.md",
+      "unitCode": "DEP-002",
+      "unitName": "Mühendislik"
+    },
+    {
+      "id": "P011",
+      "code": "P011",
+      "name": "Tuna Yıldız",
+      "roomId": "room-02",
+      "rect": {
+        "x": 482.25,
+        "y": 71.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/02 - Mühendislik/P011 - Tuna Yıldız.md",
+      "unitCode": "DEP-002",
+      "unitName": "Mühendislik"
+    },
+    {
+      "id": "P012",
+      "code": "P012",
+      "name": "Eylül Kılıç",
+      "roomId": "room-02",
+      "rect": {
+        "x": 585.75,
+        "y": 71.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/02 - Mühendislik/P012 - Eylül Kılıç.md",
+      "unitCode": "DEP-002",
+      "unitName": "Mühendislik"
+    },
+    {
+      "id": "P013",
+      "code": "P013",
+      "name": "Bora Aslan",
+      "roomId": "room-02",
+      "rect": {
+        "x": 689.25,
+        "y": 71.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/02 - Mühendislik/P013 - Bora Aslan.md",
+      "unitCode": "DEP-002",
+      "unitName": "Mühendislik"
+    },
+    {
+      "id": "P014",
+      "code": "P014",
+      "name": "Deniz Güneş",
+      "roomId": "room-02",
+      "rect": {
+        "x": 396,
+        "y": 157.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/02 - Mühendislik/P014 - Deniz Güneş.md",
+      "unitCode": "DEP-002",
+      "unitName": "Mühendislik"
+    },
+    {
+      "id": "P015",
+      "code": "P015",
+      "name": "İpek Bulut",
+      "roomId": "room-02",
+      "rect": {
+        "x": 534,
+        "y": 157.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/02 - Mühendislik/P015 - İpek Bulut.md",
+      "unitCode": "DEP-002",
+      "unitName": "Mühendislik"
+    },
+    {
+      "id": "P016",
+      "code": "P016",
+      "name": "Oğuz Öztürk",
+      "roomId": "room-02",
+      "rect": {
+        "x": 672,
+        "y": 157.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/02 - Mühendislik/P016 - Oğuz Öztürk.md",
+      "unitCode": "DEP-002",
+      "unitName": "Mühendislik"
+    },
+    {
+      "id": "P017",
+      "code": "P017",
+      "name": "Hakan Şimşek",
+      "roomId": "room-03",
+      "rect": {
+        "x": 806,
+        "y": 71.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/03 - Proje ve Şantiye/P017 - Hakan Şimşek.md",
+      "unitCode": "DEP-003",
+      "unitName": "Proje ve Şantiye"
+    },
+    {
+      "id": "P018",
+      "code": "P018",
+      "name": "Umut Polat",
+      "roomId": "room-03",
+      "rect": {
+        "x": 904,
+        "y": 71.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/03 - Proje ve Şantiye/P018 - Umut Polat.md",
+      "unitCode": "DEP-003",
+      "unitName": "Proje ve Şantiye"
+    },
+    {
+      "id": "P019",
+      "code": "P019",
+      "name": "Nehir Acar",
+      "roomId": "room-03",
+      "rect": {
+        "x": 1002,
+        "y": 71.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/03 - Proje ve Şantiye/P019 - Nehir Acar.md",
+      "unitCode": "DEP-003",
+      "unitName": "Proje ve Şantiye"
+    },
+    {
+      "id": "P020",
+      "code": "P020",
+      "name": "Alper Erdem",
+      "roomId": "room-03",
+      "rect": {
+        "x": 830.5,
+        "y": 157.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/03 - Proje ve Şantiye/P020 - Alper Erdem.md",
+      "unitCode": "DEP-003",
+      "unitName": "Proje ve Şantiye"
+    },
+    {
+      "id": "P021",
+      "code": "P021",
+      "name": "Burcu Can",
+      "roomId": "room-03",
+      "rect": {
+        "x": 977.5,
+        "y": 157.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../10 - Teknik Operasyonlar Direktörlüğü/03 - Proje ve Şantiye/P021 - Burcu Can.md",
+      "unitCode": "DEP-003",
+      "unitName": "Proje ve Şantiye"
+    },
+    {
+      "id": "P022",
+      "code": "P022",
+      "name": "Seda Yavuz",
+      "roomId": "room-17",
+      "rect": {
+        "x": 245.1667,
+        "y": 578.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../20 - Ticari İşler Direktörlüğü/01 - Satış ve Gayrimenkul/P022 - Seda Yavuz.md",
+      "unitCode": "DEP-004",
+      "unitName": "Satış ve Gayrimenkul"
+    },
+    {
+      "id": "P023",
+      "code": "P023",
+      "name": "Aslı Tunç",
+      "roomId": "room-17",
+      "rect": {
+        "x": 361.5,
+        "y": 578.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../20 - Ticari İşler Direktörlüğü/01 - Satış ve Gayrimenkul/P023 - Aslı Tunç.md",
+      "unitCode": "DEP-004",
+      "unitName": "Satış ve Gayrimenkul"
+    },
+    {
+      "id": "P024",
+      "code": "P024",
+      "name": "Yusuf Demirtaş",
+      "roomId": "room-17",
+      "rect": {
+        "x": 477.8333,
+        "y": 578.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../20 - Ticari İşler Direktörlüğü/01 - Satış ve Gayrimenkul/P024 - Yusuf Demirtaş.md",
+      "unitCode": "DEP-004",
+      "unitName": "Satış ve Gayrimenkul"
+    },
+    {
+      "id": "P025",
+      "code": "P025",
+      "name": "Melis Toprak",
+      "roomId": "room-19",
+      "rect": {
+        "x": 1137,
+        "y": 588,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../30 - Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörlüğü/01 - Pazarlama ve Kurumsal İletişim/P025 - Melis Toprak.md",
+      "unitCode": "DEP-005",
+      "unitName": "Pazarlama ve Kurumsal İletişim"
+    },
+    {
+      "id": "P026",
+      "code": "P026",
+      "name": "Özge Tekin",
+      "roomId": "room-09",
+      "rect": {
+        "x": 431,
+        "y": 397.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../40 - Mali İşler Direktörlüğü/01 - Finans ve Muhasebe/P026 - Özge Tekin.md",
+      "unitCode": "DEP-007",
+      "unitName": "Finans ve Muhasebe"
+    },
+    {
+      "id": "P027",
+      "code": "P027",
+      "name": "Mert Uslu",
+      "roomId": "room-09",
+      "rect": {
+        "x": 539,
+        "y": 397.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../40 - Mali İşler Direktörlüğü/01 - Finans ve Muhasebe/P027 - Mert Uslu.md",
+      "unitCode": "DEP-007",
+      "unitName": "Finans ve Muhasebe"
+    },
+    {
+      "id": "P028",
+      "code": "P028",
+      "name": "Ceren Ateş",
+      "roomId": "room-09",
+      "rect": {
+        "x": 647,
+        "y": 397.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../40 - Mali İşler Direktörlüğü/01 - Finans ve Muhasebe/P028 - Ceren Ateş.md",
+      "unitCode": "DEP-007",
+      "unitName": "Finans ve Muhasebe"
+    },
+    {
+      "id": "P029",
+      "code": "P029",
+      "name": "Levent Özer",
+      "roomId": "room-11",
+      "rect": {
+        "x": 1070.5,
+        "y": 397.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../50 - Satın Alma Direktörlüğü/01 - Satın Alma/P029 - Levent Özer.md",
+      "unitCode": "DEP-008",
+      "unitName": "Satın Alma"
+    },
+    {
+      "id": "P030",
+      "code": "P030",
+      "name": "Gizem Kurt",
+      "roomId": "room-11",
+      "rect": {
+        "x": 1167.5,
+        "y": 397.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../50 - Satın Alma Direktörlüğü/01 - Satın Alma/P030 - Gizem Kurt.md",
+      "unitCode": "DEP-008",
+      "unitName": "Satın Alma"
+    },
+    {
+      "id": "P031",
+      "code": "P031",
+      "name": "Erdem Bozkurt",
+      "roomId": "room-13",
+      "rect": {
+        "x": 1544,
+        "y": 407,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../60 - İnsan Kaynakları ve İdari İşler Direktörlüğü/01 - İnsan Kaynakları/P031 - Erdem Bozkurt.md",
+      "unitCode": "DEP-009",
+      "unitName": "İnsan Kaynakları"
+    },
+    {
+      "id": "P032",
+      "code": "P032",
+      "name": "Pelin Taş",
+      "roomId": "room-20",
+      "rect": {
+        "x": 1381.5,
+        "y": 588,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../30 - Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörlüğü/02 - Müşteri İlişkileri ve Çağrı Merkezi/P032 - Pelin Taş.md",
+      "unitCode": "DEP-006",
+      "unitName": "Müşteri İlişkileri ve Çağrı Merkezi"
+    },
+    {
+      "id": "P033",
+      "code": "P033",
+      "name": "Onur Ekinci",
+      "roomId": "room-05",
+      "rect": {
+        "x": 1321,
+        "y": 59.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/01 - Help Desk ve Son Kullanıcı Hizmetleri/P033 - Onur Ekinci.md",
+      "unitCode": "DEP-011",
+      "unitName": "Help Desk ve Son Kullanıcı Hizmetleri"
+    },
+    {
+      "id": "P034",
+      "code": "P034",
+      "name": "Deniz Arman",
+      "roomId": "room-18",
+      "rect": {
+        "x": 739,
+        "y": 588,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../30 - Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörlüğü/P034 - Deniz Arman.md",
+      "unitCode": "DIR-003",
+      "unitName": "Pazarlama, Kurumsal İletişim ve Müşteri İlişkileri Direktörlüğü"
+    },
+    {
+      "id": "P035",
+      "code": "P035",
+      "name": "Barış Yalçın",
+      "roomId": "room-08",
+      "rect": {
+        "x": 274,
+        "y": 407,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../40 - Mali İşler Direktörlüğü/P035 - Barış Yalçın.md",
+      "unitCode": "DIR-004",
+      "unitName": "Mali İşler Direktörlüğü"
+    },
+    {
+      "id": "P036",
+      "code": "P036",
+      "name": "Selin Arı",
+      "roomId": "room-10",
+      "rect": {
+        "x": 821.5,
+        "y": 407,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../50 - Satın Alma Direktörlüğü/P036 - Selin Arı.md",
+      "unitCode": "DIR-005",
+      "unitName": "Satın Alma Direktörlüğü"
+    },
+    {
+      "id": "P037",
+      "code": "P037",
+      "name": "Aylin Ersoy",
+      "roomId": "room-12",
+      "rect": {
+        "x": 1341.5,
+        "y": 416.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../60 - İnsan Kaynakları ve İdari İşler Direktörlüğü/P037 - Aylin Ersoy.md",
+      "unitCode": "DIR-006",
+      "unitName": "İnsan Kaynakları ve İdari İşler Direktörlüğü"
+    },
+    {
+      "id": "P038",
+      "code": "P038",
+      "name": "Cem Aydın",
+      "roomId": "room-15",
+      "rect": {
+        "x": 1871.5,
+        "y": 416.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/P038 - Cem Aydın.md",
+      "unitCode": "DIR-007",
+      "unitName": "Bilgi Teknolojileri Direktörlüğü"
+    },
+    {
+      "id": "P039",
+      "code": "P039",
+      "name": "Dilan Şen",
+      "roomId": "room-14",
+      "rect": {
+        "x": 1701.5,
+        "y": 397.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../60 - İnsan Kaynakları ve İdari İşler Direktörlüğü/02 - İdari İşler/P039 - Dilan Şen.md",
+      "unitCode": "DEP-010",
+      "unitName": "İdari İşler"
+    },
+    {
+      "id": "P040",
+      "code": "P040",
+      "name": "Serkan Eren",
+      "roomId": "room-05",
+      "rect": {
+        "x": 1499,
+        "y": 59.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/02 - Sistem ve Sunucu Yönetimi/P040 - Serkan Eren.md",
+      "unitCode": "DEP-012",
+      "unitName": "Sistem ve Sunucu Yönetimi"
+    },
+    {
+      "id": "P041",
+      "code": "P041",
+      "name": "Merve Kılıç",
+      "roomId": "room-05",
+      "rect": {
+        "x": 1677,
+        "y": 59.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md",
+      "unitCode": "DEP-013",
+      "unitName": "Ağ ve İletişim Altyapısı"
+    },
+    {
+      "id": "P042",
+      "code": "P042",
+      "name": "Tolga Akın",
+      "roomId": "room-05",
+      "rect": {
+        "x": 1321,
+        "y": 145.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/04 - Bilgi Güvenliği ve Erişim/P042 - Tolga Akın.md",
+      "unitCode": "DEP-014",
+      "unitName": "Bilgi Güvenliği ve Erişim"
+    },
+    {
+      "id": "P043",
+      "code": "P043",
+      "name": "Buse Uçar",
+      "roomId": "room-05",
+      "rect": {
+        "x": 1499,
+        "y": 145.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/05 - Kurumsal Uygulamalar ve Yazılım/P043 - Buse Uçar.md",
+      "unitCode": "DEP-015",
+      "unitName": "Kurumsal Uygulamalar ve Yazılım"
+    },
+    {
+      "id": "P044",
+      "code": "P044",
+      "name": "Canan Erdem",
+      "roomId": "room-05",
+      "rect": {
+        "x": 1677,
+        "y": 145.5,
+        "w": 62,
+        "h": 41.34
+      },
+      "href": "../../../70 - Bilgi Teknolojileri Direktörlüğü/06 - Veri, Yedekleme ve İş Sürekliliği/P044 - Canan Erdem.md",
+      "unitCode": "DEP-016",
+      "unitName": "Veri, Yedekleme ve İş Sürekliliği"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "rack-placeholder-01",
+      "type": "rack-placeholder",
+      "roomId": "room-06",
+      "rect": {
+        "x": 1862.5,
+        "y": 131.32,
+        "w": 24,
+        "h": 45
+      },
+      "label": "Kabin 1 (Şematik)"
+    },
+    {
+      "id": "rack-placeholder-02",
+      "type": "rack-placeholder",
+      "roomId": "room-06",
+      "rect": {
+        "x": 1919.5,
+        "y": 131.32,
+        "w": 24,
+        "h": 45
+      },
+      "label": "Kabin 2 (Şematik)"
+    },
+    {
+      "id": "chair-01",
+      "type": "chair",
+      "roomId": "room-21",
+      "rect": {
+        "x": 1614.548,
+        "y": 585.46,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-02",
+      "type": "chair",
+      "roomId": "room-21",
+      "rect": {
+        "x": 1614.548,
+        "y": 631.46,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-03",
+      "type": "chair",
+      "roomId": "room-21",
+      "rect": {
+        "x": 1672.452,
+        "y": 585.46,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-04",
+      "type": "chair",
+      "roomId": "room-21",
+      "rect": {
+        "x": 1672.452,
+        "y": 631.46,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "meeting-table-01",
+      "type": "meeting-table",
+      "roomId": "room-21",
+      "rect": {
+        "x": 1585.7,
+        "y": 597.46,
+        "w": 131.6,
+        "h": 34
+      },
+      "label": "Görüşme / Toplantı Masası"
+    },
+    {
+      "id": "wc-stall-01",
+      "type": "wc-stall",
+      "roomId": "room-22",
+      "rect": {
+        "x": 1832.5,
+        "y": 589.46,
+        "w": 30,
+        "h": 47
+      },
+      "label": "WC Kabini 1"
+    },
+    {
+      "id": "wc-stall-02",
+      "type": "wc-stall",
+      "roomId": "room-22",
+      "rect": {
+        "x": 1880.5,
+        "y": 589.46,
+        "w": 30,
+        "h": 47
+      },
+      "label": "WC Kabini 2"
+    },
+    {
+      "id": "vanity-01",
+      "type": "vanity",
+      "roomId": "room-22",
+      "rect": {
+        "x": 1932.5,
+        "y": 594.46,
+        "w": 23,
+        "h": 42
+      },
+      "label": "Çift Lavabo Tezgahı"
+    },
+    {
+      "id": "chair-05",
+      "type": "chair",
+      "roomId": "room-23",
+      "rect": {
+        "x": 113,
+        "y": 821.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-06",
+      "type": "chair",
+      "roomId": "room-23",
+      "rect": {
+        "x": 113,
+        "y": 867.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-07",
+      "type": "chair",
+      "roomId": "room-23",
+      "rect": {
+        "x": 161,
+        "y": 821.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-08",
+      "type": "chair",
+      "roomId": "room-23",
+      "rect": {
+        "x": 161,
+        "y": 867.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-09",
+      "type": "chair",
+      "roomId": "room-23",
+      "rect": {
+        "x": 209,
+        "y": 821.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-10",
+      "type": "chair",
+      "roomId": "room-23",
+      "rect": {
+        "x": 209,
+        "y": 867.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "meeting-table-02",
+      "type": "meeting-table",
+      "roomId": "room-23",
+      "rect": {
+        "x": 89,
+        "y": 833.86,
+        "w": 160,
+        "h": 34
+      },
+      "label": "Görüşme / Toplantı Masası"
+    },
+    {
+      "id": "chair-11",
+      "type": "chair",
+      "roomId": "room-24",
+      "rect": {
+        "x": 408.02,
+        "y": 821.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-12",
+      "type": "chair",
+      "roomId": "room-24",
+      "rect": {
+        "x": 408.02,
+        "y": 867.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-13",
+      "type": "chair",
+      "roomId": "room-24",
+      "rect": {
+        "x": 447.5,
+        "y": 821.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-14",
+      "type": "chair",
+      "roomId": "room-24",
+      "rect": {
+        "x": 447.5,
+        "y": 867.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-15",
+      "type": "chair",
+      "roomId": "room-24",
+      "rect": {
+        "x": 486.98,
+        "y": 821.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-16",
+      "type": "chair",
+      "roomId": "room-24",
+      "rect": {
+        "x": 486.98,
+        "y": 867.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "meeting-table-03",
+      "type": "meeting-table",
+      "roomId": "room-24",
+      "rect": {
+        "x": 389.7,
+        "y": 833.86,
+        "w": 131.6,
+        "h": 34
+      },
+      "label": "Görüşme / Toplantı Masası"
+    },
+    {
+      "id": "sample-plate-01",
+      "type": "sample-plate",
+      "roomId": "room-24",
+      "rect": {
+        "x": 421.5,
+        "y": 843.86,
+        "w": 18,
+        "h": 14
+      },
+      "label": "Numune Panosu"
+    },
+    {
+      "id": "sample-plate-02",
+      "type": "sample-plate",
+      "roomId": "room-24",
+      "rect": {
+        "x": 446.5,
+        "y": 843.86,
+        "w": 18,
+        "h": 14
+      },
+      "label": "Numune Panosu"
+    },
+    {
+      "id": "sample-plate-03",
+      "type": "sample-plate",
+      "roomId": "room-24",
+      "rect": {
+        "x": 471.5,
+        "y": 843.86,
+        "w": 18,
+        "h": 14
+      },
+      "label": "Numune Panosu"
+    },
+    {
+      "id": "chair-17",
+      "type": "chair",
+      "roomId": "room-25",
+      "rect": {
+        "x": 656.5624,
+        "y": 821.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-18",
+      "type": "chair",
+      "roomId": "room-25",
+      "rect": {
+        "x": 656.5624,
+        "y": 867.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-19",
+      "type": "chair",
+      "roomId": "room-25",
+      "rect": {
+        "x": 716.4376,
+        "y": 821.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-20",
+      "type": "chair",
+      "roomId": "room-25",
+      "rect": {
+        "x": 716.4376,
+        "y": 867.86,
+        "w": 16,
+        "h": 12
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "meeting-table-04",
+      "type": "meeting-table",
+      "roomId": "room-25",
+      "rect": {
+        "x": 626.46,
+        "y": 833.86,
+        "w": 136.08,
+        "h": 34
+      },
+      "label": "Görüşme / Toplantı Masası"
+    },
+    {
+      "id": "bench-01",
+      "type": "bench",
+      "roomId": "room-26",
+      "rect": {
+        "x": 908.5,
+        "y": 829.86,
+        "w": 32,
+        "h": 46
+      },
+      "label": "Bekleme Koltuğu 1"
+    },
+    {
+      "id": "bench-02",
+      "type": "bench",
+      "roomId": "room-26",
+      "rect": {
+        "x": 1068.5,
+        "y": 829.86,
+        "w": 32,
+        "h": 46
+      },
+      "label": "Bekleme Koltuğu 2"
+    },
+    {
+      "id": "kitchen-counter-01",
+      "type": "kitchen-counter",
+      "roomId": "room-27",
+      "rect": {
+        "x": 1212,
+        "y": 822.86,
+        "w": 78,
+        "h": 22
+      },
+      "label": "Mutfak Tezgahı"
+    },
+    {
+      "id": "chair-21",
+      "type": "chair",
+      "roomId": "room-27",
+      "rect": {
+        "x": 1360,
+        "y": 822.86,
+        "w": 16,
+        "h": 10
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-22",
+      "type": "chair",
+      "roomId": "room-27",
+      "rect": {
+        "x": 1360,
+        "y": 868.86,
+        "w": 16,
+        "h": 10
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "cafe-table-01",
+      "type": "cafe-table",
+      "roomId": "room-27",
+      "rect": {
+        "x": 1349,
+        "y": 831.86,
+        "w": 38,
+        "h": 38
+      },
+      "label": "Dinlenme Masası 1"
+    },
+    {
+      "id": "chair-23",
+      "type": "chair",
+      "roomId": "room-27",
+      "rect": {
+        "x": 1447,
+        "y": 822.86,
+        "w": 16,
+        "h": 10
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "chair-24",
+      "type": "chair",
+      "roomId": "room-27",
+      "rect": {
+        "x": 1447,
+        "y": 868.86,
+        "w": 16,
+        "h": 10
+      },
+      "label": "Sandalye"
+    },
+    {
+      "id": "cafe-table-02",
+      "type": "cafe-table",
+      "roomId": "room-27",
+      "rect": {
+        "x": 1436,
+        "y": 831.86,
+        "w": 38,
+        "h": 38
+      },
+      "label": "Dinlenme Masası 2"
+    },
+    {
+      "id": "storage-rack-01",
+      "type": "storage-rack",
+      "roomId": "room-28",
+      "rect": {
+        "x": 1685.5,
+        "y": 831.86,
+        "w": 70,
+        "h": 10
+      },
+      "label": "Depolama Rafı"
+    },
+    {
+      "id": "storage-rack-02",
+      "type": "storage-rack",
+      "roomId": "room-28",
+      "rect": {
+        "x": 1685.5,
+        "y": 859.86,
+        "w": 70,
+        "h": 10
+      },
+      "label": "Depolama Rafı"
+    },
+    {
+      "id": "storage-rack-03",
+      "type": "storage-rack",
+      "roomId": "room-29",
+      "rect": {
+        "x": 1869,
+        "y": 831.86,
+        "w": 70,
+        "h": 10
+      },
+      "label": "Depolama Rafı"
+    },
+    {
+      "id": "storage-rack-04",
+      "type": "storage-rack",
+      "roomId": "room-29",
+      "rect": {
+        "x": 1869,
+        "y": 859.86,
+        "w": 70,
+        "h": 10
+      },
+      "label": "Depolama Rafı"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyscureCorp - 3B Sanal Ofis Yerleşim Taslağı</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="top-stripe" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-brand">
+      <div class="brand-kicker">
+        <span class="brand-name">SYSCURECORP</span>
+        <span class="brand-rule" aria-hidden="true"></span>
+        <span class="brand-sub">OFİS VE FİZİKSEL YERLEŞİM</span>
+      </div>
+      <h1 class="brand-title">3B Sanal Ofis Yerleşim Taslağı</h1>
+    </div>
+
+    <div class="topbar-right">
+      <span class="stage-badge" id="stageBadge">SYSCURECORP — AŞAMA 3 / ÖLÇEKSİZ ŞEMATİK 3B TASLAK</span>
+      <div class="stats-strip" id="statsStrip" aria-label="Özet sayılar">
+        <div class="stat-item"><strong id="statPeople">44</strong><span>Çalışan</span></div>
+        <div class="stat-item"><strong id="statUnits">24</strong><span>Birim</span></div>
+        <div class="stat-item"><strong id="statRooms">29</strong><span>Oda</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="viewport-wrap" id="viewportWrap">
+      <canvas id="sceneCanvas" aria-label="SyscureCorp 3B sanal ofis görünümü"></canvas>
+
+      <div class="floating-controls" id="floatingControls">
+        <section class="control-card" aria-label="Kamera açıları">
+          <div class="card-title">Kamera Açıları</div>
+          <div class="preset-grid" id="presetButtons">
+            <button type="button" class="preset-btn is-active" data-preset="overview">Genel Perspektif</button>
+            <button type="button" class="preset-btn" data-preset="bt">BT ve Sistem Odası</button>
+            <button type="button" class="preset-btn" data-preset="entrance">Giriş ve Ortak Alanlar</button>
+            <button type="button" class="preset-btn" data-preset="exec">Yönetici Koridoru</button>
+            <button type="button" class="preset-btn" data-preset="top">Üstten Görünüm</button>
+          </div>
+        </section>
+
+        <section class="control-card" aria-label="Katmanlar">
+          <div class="card-title">Katmanlar</div>
+          <label class="layer-toggle">
+            <input type="checkbox" id="layerShell" checked />
+            <span>Kabuk ve Odalar</span>
+          </label>
+          <label class="layer-toggle">
+            <input type="checkbox" id="layerFurniture" checked />
+            <span>Mobilya ve İsimli Masalar</span>
+          </label>
+          <label class="layer-toggle">
+            <input type="checkbox" id="layerLabels" checked />
+            <span>Etiketler</span>
+          </label>
+          <label class="layer-toggle is-disabled" title="Aşama 4–6 BT kurulumundan sonra eklenecektir.">
+            <input type="checkbox" id="layerIt" disabled />
+            <span>BT ve Ağ Katmanı (Aşama 4–6 sonrası)</span>
+          </label>
+        </section>
+      </div>
+
+      <div class="legend-bar" id="legendBar" aria-label="Mahremiyet ve alan göstergesi">
+        <span class="legend-item"><i class="swatch swatch-open"></i>Açık çalışma alanı</span>
+        <span class="legend-item"><i class="swatch swatch-semi"></i>Yarı açık / Yönetici &amp; Toplantı</span>
+        <span class="legend-item"><i class="swatch swatch-closed"></i>Kapalı / Mahremiyet odası</span>
+        <span class="legend-item"><i class="swatch swatch-restricted"></i>Kısıtlı teknik hacim (Sistem odası)</span>
+        <span class="legend-note" id="scaleNote">Ölçeksiz şematik taslak (2000:909)</span>
+      </div>
+
+      <div class="hover-tooltip" id="hoverTooltip" hidden></div>
+
+      <div class="load-overlay" id="loadOverlay">
+        <div class="load-box">
+          <div class="load-spinner" aria-hidden="true"></div>
+          <p id="loadMessage">3B ofis sahnesi yükleniyor…</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="inspector" id="inspectorPanel" aria-label="Arama ve ayrıntı paneli">
+      <div class="inspector-section">
+        <label class="search-label" for="searchInput">Kişi, Birim veya Oda Ara</label>
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Örn. Cem Aydın, DEP-011, Sistem odası…"
+            autocomplete="off"
+          />
+        </div>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+
+      <div class="inspector-section inspector-detail" id="detailContent">
+        <div class="empty-state">
+          <h2>Seçim Yapılmadı</h2>
+          <p>
+            Bir <strong>çalışma masasına</strong> veya <strong>odaya</strong> tıklayarak personel/birim bilgilerini
+            görüntüleyebilir ve ilgili Markdown dosyasına geçebilirsiniz.
+          </p>
+          <p class="hint-controls">
+            <strong>Gezinme:</strong> Sol tuş ile döndür · Sağ tuş ile kaydır · Tekerlek ile yakınlaş.
+          </p>
+        </div>
+      </div>
+
+      <div class="inspector-footer">
+        <a href="../Ofis%20Yerle%C5%9Fimi.md" class="footer-link">Ofis Yerleşimi Belgesi</a>
+        <a href="../Tek%20Katl%C4%B1%20Ofis%20Plan%C4%B1.svg" class="footer-link">2B Şematik Plan (SVG)</a>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>
