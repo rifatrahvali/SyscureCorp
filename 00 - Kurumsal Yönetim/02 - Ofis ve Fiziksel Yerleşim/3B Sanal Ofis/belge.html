@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyscureCorp - Belge Görüntüleyici</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="doc-body">
+  <div class="top-stripe" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-kicker">
+        <span class="brand-name">SYSCURECORP</span>
+        <span class="brand-rule" aria-hidden="true"></span>
+        <span class="brand-sub">KURUMSAL BELGE GÖRÜNTÜLEYİCİ</span>
+      </div>
+      <div class="doc-breadcrumb" id="docBreadcrumb">Belge yükleniyor…</div>
+    </div>
+
+    <div class="topbar-right">
+      <a href="./index.html" class="doc-back-btn">← 3B Sanal Ofise Dön</a>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <article class="doc-article" id="docArticle">
+      <p class="doc-loading">Belge yükleniyor…</p>
+    </article>
+  </main>
+
+  <script type="module">
+    import { resolveDocRequest, renderMarkdown, escapeHtml } from './markdown.js';
+
+    const articleEl = document.getElementById('docArticle');
+    const breadcrumbEl = document.getElementById('docBreadcrumb');
+
+    function showError(title, detail) {
+      breadcrumbEl.textContent = 'Belge açılamadı';
+      articleEl.innerHTML = `
+        <div class="doc-error-card">
+          <h1>${escapeHtml(title)}</h1>
+          <p>${escapeHtml(detail)}</p>
+          <div class="doc-hint-box">
+            <strong>Doğru çalıştırma yolu:</strong> Yerel HTTP sunucusunu <code>SyscureCorp</code> depo kök dizininden başlatın
+            (ör. <code>python3 -m http.server 8000</code>) ve tarayıcıda
+            <code>00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html</code> adresini açın.
+          </div>
+          <p><a href="./index.html" class="doc-back-btn">← 3B Sanal Ofise Dön</a></p>
+        </div>
+      `;
+    }
+
+    async function loadDoc() {
+      const params = new URLSearchParams(window.location.search);
+      const rawDoc = params.get('doc') || '';
+      const resolved = resolveDocRequest(rawDoc);
+
+      if (!resolved) {
+        showError(
+          'Geçersiz veya eksik belge yolu',
+          'Yalnızca SyscureCorp deposu içindeki göreli Markdown (.md) belgeleri görüntülenebilir.'
+        );
+        return;
+      }
+
+      breadcrumbEl.textContent = resolved.repoPath;
+
+      try {
+        const res = await fetch(resolved.fetchUrl);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const mdText = await res.text();
+        articleEl.innerHTML = renderMarkdown(mdText, { currentDoc: resolved.viewerRelPath });
+
+        const h1 = articleEl.querySelector('h1');
+        if (h1 && h1.textContent.trim()) {
+          document.title = `${h1.textContent.trim()} - SyscureCorp`;
+        }
+
+        if (resolved.hash) {
+          const target = document.getElementById(resolved.hash);
+          if (target) target.scrollIntoView();
+        }
+      } catch (err) {
+        showError(
+          'Belge okunamadı',
+          `“${resolved.repoPath}” dosyası getirilemedi (${err.message}).`
+        );
+      }
+    }
+
+    loadDoc();
+  </script>
+</body>
+</html>

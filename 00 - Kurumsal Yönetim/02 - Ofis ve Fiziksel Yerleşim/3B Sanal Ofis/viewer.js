@@ -1,5 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import {
+  escapeHtml,
+  extractDocSummary,
+  resolveDocRequest,
+  toDocViewerHref,
+} from './markdown.js';
 
 const SCENE_URL = './ofis-sahnesi.json';
 
@@ -101,6 +107,8 @@ let deskMeshById = new Map();
 let selectedEntry = null;
 let hoveredEntry = null;
 let cameraAnim = null;
+let activeDetailSeq = 0;
+const docCache = new Map();
 
 function setupLights() {
   const hemi = new THREE.HemisphereLight(0xfffdf7, 0xd4cec0, 0.98);
@@ -1009,15 +1017,73 @@ function selectRoom(roomId, focusCamera = false) {
   }
 }
 
-function escapeHtml(str) {
-  return String(str)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
+async function fetchDocSummary(href) {
+  if (docCache.has(href)) return docCache.get(href);
+  const resolved = resolveDocRequest(href);
+  if (!resolved) {
+    return { ok: false, error: 'Geçersiz belge yolu.' };
+  }
+  try {
+    const res = await fetch(resolved.fetchUrl);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const mdText = await res.text();
+    const summary = extractDocSummary(mdText, resolved.viewerRelPath);
+    const result = { ok: true, summary };
+    docCache.set(href, result);
+    return result;
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
+function renderSummaryMarkup(result) {
+  if (!result.ok) {
+    return `
+      <div class="summary-error">
+        <strong>Belge özeti yüklenemedi</strong> (${escapeHtml(result.error)}).
+        Yerel HTTP sunucusunu <code>SyscureCorp</code> depo kök dizininden başlatırsanız
+        (<code>python3 -m http.server 8000</code>) canlı özetler burada görünür.
+      </div>
+    `;
+  }
+
+  const { metadata, blocks } = result.summary;
+  const metaHtml =
+    metadata.length > 0
+      ? `<div class="summary-meta">${metadata
+          .map((m) => `<div><strong>${escapeHtml(m.label)}:</strong> ${m.valueHtml}</div>`)
+          .join('')}</div>`
+      : '';
+
+  const blocksHtml = blocks
+    .map(
+      (b) => `
+      <div class="summary-block">
+        <h3>${escapeHtml(b.heading)}</h3>
+        ${b.leadHtml ? `<p>${b.leadHtml}</p>` : ''}
+        ${
+          b.bullets.length > 0
+            ? `<ul class="summary-list">${b.bullets.map((item) => `<li>${item}</li>`).join('')}</ul>`
+            : ''
+        }
+      </div>`
+    )
+    .join('');
+
+  return `${metaHtml}${blocksHtml || '<p class="summary-loading">Özetlenecek ek bölüm bulunamadı.</p>'}`;
+}
+
+async function populateLiveSummary(href, seq) {
+  const container = document.getElementById('liveSummary');
+  if (!container) return;
+  const result = await fetchDocSummary(href);
+  if (seq !== activeDetailSeq) return;
+  container.innerHTML = renderSummaryMarkup(result);
 }
 
 function renderDeskDetail(desk, room) {
+  activeDetailSeq += 1;
+  const seq = activeDetailSeq;
   const unitObj = room?.units?.find((u) => u.code === desk.unitCode);
   const privacy = room?.privacy || 'open';
   const privacyText = PRIVACY_LABELS[privacy] || privacy;
@@ -1039,35 +1105,44 @@ function renderDeskDetail(desk, room) {
     </div>
 
     <div class="action-links">
-      <a class="doc-link" href="${escapeHtml(desk.href)}">
-        <span>Personel Profilini Aç (.md)</span>
-        <span>→</span>
+      <a class="doc-link" href="${escapeHtml(toDocViewerHref(desk.href))}" target="_blank" rel="noopener">
+        <span>Personel Profilini Yeni Sekmede Aç</span>
+        <span>↗</span>
       </a>
       ${
         unitObj
-          ? `<a class="doc-link is-secondary" href="${escapeHtml(unitObj.href)}">
-              <span>${escapeHtml(unitObj.code)} Birim Kartını Aç (.md)</span>
-              <span>→</span>
+          ? `<a class="doc-link is-secondary" href="${escapeHtml(toDocViewerHref(unitObj.href))}" target="_blank" rel="noopener">
+              <span>${escapeHtml(unitObj.code)} Birim Kartını Yeni Sekmede Aç</span>
+              <span>↗</span>
             </a>`
           : ''
       }
     </div>
+
+    <div class="live-summary" id="liveSummary">
+      <div class="summary-loading">Personel profili özeti yükleniyor…</div>
+    </div>
   `;
+
+  populateLiveSummary(desk.href, seq);
 }
 
 function renderRoomDetail(room) {
+  activeDetailSeq += 1;
+  const seq = activeDetailSeq;
   const desks = desksByRoomId.get(room.id) || [];
   const privacy = room.privacy || 'open';
   const privacyText = PRIVACY_LABELS[privacy] || privacy;
   const doorsCount = (room.doors || []).length;
   const winCount = (room.windows || []).length;
+  const units = room.units || [];
 
-  const unitsHtml = (room.units || [])
+  const unitsHtml = units
     .map(
       (u) => `
-      <a class="doc-link is-secondary" href="${escapeHtml(u.href)}">
+      <a class="doc-link is-secondary" href="${escapeHtml(toDocViewerHref(u.href))}" target="_blank" rel="noopener">
         <span>${escapeHtml(u.code)} - ${escapeHtml(u.name)}</span>
-        <span>→</span>
+        <span>↗</span>
       </a>`
     )
     .join('');
@@ -1092,7 +1167,14 @@ function renderRoomDetail(room) {
   const techNote =
     privacy === 'restricted'
       ? `<div class="note-box">
-          <strong>Teknik hacim sınırları:</strong> Penceresiz, koridordan ayrı kapılı alan. Sürekli personel masası bulunmaz; kabinler şematiktir. Donanım ve ağ ayrıntısı Aşama 4–6 sonrasında eklenecektir.
+          <strong>Teknik hacim sınırları:</strong> Penceresiz, koridordan ayrı kapılı alan. Sürekli personel masası bulunmaz; kabinler şematiktir. Donanım ve ağ ayrıntısı Aşama 4-6 sonrasında eklenecektir.
+        </div>`
+      : '';
+
+  const summaryStub =
+    units.length > 0
+      ? `<div class="live-summary" id="liveSummary">
+          <div class="summary-loading">${escapeHtml(units[0].code)} birim özeti yükleniyor…</div>
         </div>`
       : '';
 
@@ -1109,6 +1191,7 @@ function renderRoomDetail(room) {
     </div>
 
     ${unitsHtml ? `<div class="action-links">${unitsHtml}</div>` : ''}
+    ${summaryStub}
     ${desksHtml}
     ${techNote}
   `;
@@ -1118,6 +1201,10 @@ function renderRoomDetail(room) {
       selectDesk(btn.getAttribute('data-select-desk'), true);
     });
   });
+
+  if (units.length > 0) {
+    populateLiveSummary(units[0].href, seq);
+  }
 }
 
 function animateCameraTo(targetPos, targetLookAt, instant = false) {

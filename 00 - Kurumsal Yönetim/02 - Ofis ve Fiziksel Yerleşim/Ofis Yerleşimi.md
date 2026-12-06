@@ -15,7 +15,7 @@ Yerleşim, [Organizasyon Şeması](<../01 - Şirket ve Organizasyon/01 - Organiz
 
 ## 3B sanal ofis yerleşim taslağı
 
-Aşama 3 - Çıktı 1 kapsamında, onaylanan kat planındaki oda geometrisi, mahremiyet seviyeleri, 44 isimli masa ve ortak/servis donatıları [ofis-sahnesi.json](<3B Sanal Ofis/ofis-sahnesi.json>) sahne verisine aktarılmış ve etkileşimli [3B Sanal Ofis Görüntüleyici](<3B Sanal Ofis/index.html>) hazırlanmıştır. Görüntüleyici `3B Sanal Ofis` dizininde yerel bir HTTP sunucusuyla (ör. `python3 -m http.server`) tamamen çevrimdışı çalışır; sahnedeki masa ve birim odaları seçilerek ilgili personel profiline veya birim kartına geçilebilir.
+Aşama 3 - Çıktı 1 kapsamında, onaylanan kat planındaki oda geometrisi, mahremiyet seviyeleri, 44 isimli masa ve ortak/servis donatıları [ofis-sahnesi.json](<3B Sanal Ofis/ofis-sahnesi.json>) sahne verisine aktarılmış ve etkileşimli [3B Sanal Ofis Görüntüleyici](<3B Sanal Ofis/index.html>) hazırlanmıştır. Görüntüleyiciyi canlı yan panel özetleri ve yerleşik Markdown okuyucu (`belge.html`) ile birlikte tamamen çevrimdışı kullanmak için yerel HTTP sunucusu depo kök dizininden (`SyscureCorp`) `python3 -m http.server 8000` komutuyla başlatılmalı ve tarayıcıda `00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html` yolu açılmalıdır; sahnedeki masa ve birim odaları seçilerek ilgili personel profiline veya birim kartına doğrudan geçilebilir.
 
 Bu çıktı yalnız şematik yerleşim doğrulaması içindir: odalar, duvar/cam mahremiyet ayrımı, 44 isimli masa, ortak/servis mobilyaları ve penceresiz sistem odasındaki şematik kabin yer tutucuları gösterilir. BT cihaz, sunucu donanımı ve ağ katmanı Aşama 4-6 kurulumlarının ardından Çıktı 2'de modele işlenecektir.
 
