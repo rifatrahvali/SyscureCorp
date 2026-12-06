@@ -6,6 +6,7 @@ import {
   resolveDocRequest,
   toDocViewerHref,
 } from './markdown.js';
+import { IT_LAYER_DEFS, createItLayersController } from './it-layers.js';
 
 const SCENE_URL = './ofis-sahnesi.json';
 
@@ -112,6 +113,7 @@ let selectedEntry = null;
 let hoveredEntry = null;
 let cameraAnim = null;
 let activeDetailSeq = 0;
+let itLayersCtrl = null;
 let navMode = 'rotate';
 let spacePanActive = false;
 let lastFrameTime = performance.now();
@@ -1594,6 +1596,149 @@ function setupControls() {
   }
 }
 
+function renderItLayerDetail(layerId) {
+  if (!itLayersCtrl) return;
+  const info = itLayersCtrl.getLayerInfo(layerId);
+  if (!info) return;
+
+  activeDetailSeq += 1;
+  clearSelection();
+
+  const { def, targetRack, servedRooms, extras } = info;
+  const unitsHtml = def.responsibleUnits
+    .map(
+      (u) => `
+      <a class="doc-link is-secondary" href="${escapeHtml(toDocViewerHref(u.href))}" target="_blank" rel="noopener">
+        <span>${escapeHtml(u.code)} - ${escapeHtml(u.name)}</span>
+        <span>↗</span>
+      </a>`
+    )
+    .join('');
+
+  const extrasLines = [];
+  if (extras.wifiAps.length > 0) extrasLines.push(`${extras.wifiAps.length} koridor Wi-Fi AP noktası`);
+  if (extras.sharedPrinters.length > 0) extrasLines.push('Ortak yazıcı / MFP noktası');
+  if (extras.rackBridge) extrasLines.push('Kabin 1 ↔ Kabin 2 replikasyon/izleme köprüsü');
+
+  const roomsHtml = servedRooms
+    .map(
+      (r) => `
+      <button type="button" class="sub-item-btn" data-it-room="${escapeHtml(r.id)}">
+        <span>${escapeHtml(r.name)}${r.isHighlight ? ' (CAD/BIM omurga)' : ''}</span>
+        <span>${r.deskCount > 0 ? `${r.deskCount} masa` : r.category}</span>
+      </button>`
+    )
+    .join('');
+
+  detailContent.innerHTML = `
+    <span class="detail-kicker" style="color:${escapeHtml(def.color)}">BT HİZMET KATMANI · Y=${def.elevation}</span>
+    <h2 class="detail-title">${escapeHtml(def.name)}</h2>
+    <div class="it-preview-badge">
+      <i class="it-dot" style="background:${escapeHtml(def.color)}"></i>
+      <span>Şematik Tasarım Önizlemesi - Henüz kurulu değil</span>
+    </div>
+
+    <div class="detail-meta">
+      <div class="meta-row">
+        <strong>Hedef Kabin</strong>
+        Sistem odası - ${escapeHtml(targetRack.label)}
+      </div>
+      <div class="meta-row">
+        <strong>Kapsam</strong>
+        ${servedRooms.length} oda${extrasLines.length ? ` · ${escapeHtml(extrasLines.join(' · '))}` : ''}
+      </div>
+    </div>
+
+    <div class="summary-block">
+      <h3>Katman Açıklaması</h3>
+      <p>${escapeHtml(def.description)}</p>
+    </div>
+
+    <div class="sub-list-title">Sorumlu Birimler</div>
+    <div class="action-links">${unitsHtml}</div>
+
+    <div class="sub-list-title">Bağlı Odalar (${servedRooms.length})</div>
+    <div class="sub-list">${roomsHtml}</div>
+  `;
+
+  detailContent.querySelectorAll('[data-it-room]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectRoom(btn.getAttribute('data-it-room'), true);
+    });
+  });
+}
+
+function setupItLayerControls() {
+  const listEl = document.getElementById('itLayerList');
+  const toggleAllBtn = document.getElementById('toggleAllItBtn');
+  if (!listEl || !itLayersCtrl) return;
+
+  listEl.innerHTML = IT_LAYER_DEFS.map(
+    (def) => `
+    <div class="it-layer-row">
+      <label class="it-layer-toggle" title="${escapeHtml(def.name)}">
+        <input type="checkbox" class="it-layer-checkbox" data-it-layer="${escapeHtml(def.id)}" />
+        <i class="it-dot" style="background:${escapeHtml(def.color)}"></i>
+        <span class="it-layer-name">${escapeHtml(def.shortName)}</span>
+      </label>
+      <button type="button" class="it-info-btn" data-it-info="${escapeHtml(def.id)}" title="${escapeHtml(def.name)} ayrıntısı">i</button>
+    </div>`
+  ).join('');
+
+  const checkboxes = Array.from(listEl.querySelectorAll('.it-layer-checkbox'));
+
+  const syncToggleAllBtn = () => {
+    if (!toggleAllBtn) return;
+    const allOn = checkboxes.length > 0 && checkboxes.every((cb) => cb.checked);
+    toggleAllBtn.textContent = allOn ? 'Kapat' : 'Tümü';
+  };
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const id = cb.getAttribute('data-it-layer');
+      itLayersCtrl.setLayerVisible(id, cb.checked);
+      syncToggleAllBtn();
+      if (cb.checked) {
+        renderItLayerDetail(id);
+      }
+    });
+  });
+
+  listEl.querySelectorAll('[data-it-info]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      renderItLayerDetail(btn.getAttribute('data-it-info'));
+    });
+  });
+
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      const allOn = checkboxes.every((cb) => cb.checked);
+      const next = !allOn;
+      checkboxes.forEach((cb) => {
+        cb.checked = next;
+        itLayersCtrl.setLayerVisible(cb.getAttribute('data-it-layer'), next);
+      });
+      syncToggleAllBtn();
+      if (next && IT_LAYER_DEFS[0]) {
+        renderItLayerDetail(IT_LAYER_DEFS[0].id);
+      }
+    });
+  }
+
+  const itParam = params.get('it');
+  if (itParam) {
+    const wanted = itParam === 'all' ? new Set(IT_LAYER_DEFS.map((d) => d.id)) : new Set(itParam.split(','));
+    checkboxes.forEach((cb) => {
+      const id = cb.getAttribute('data-it-layer');
+      if (wanted.has(id)) {
+        cb.checked = true;
+        itLayersCtrl.setLayerVisible(id, true);
+      }
+    });
+    syncToggleAllBtn();
+  }
+}
+
 function handleResize() {
   const w = viewportWrap.clientWidth || 1280;
   const h = viewportWrap.clientHeight || 720;
@@ -1615,6 +1760,10 @@ function animate(now) {
     if (t >= 1) cameraAnim = null;
   } else {
     applyKeyboardMovement(dt);
+  }
+
+  if (itLayersCtrl) {
+    itLayersCtrl.update(dt);
   }
 
   controls.update();
@@ -1654,6 +1803,10 @@ async function init() {
     buildWallsAndOpenings(sceneData.rooms, sceneData.corridors, footprint);
     buildDesks(sceneData.desks, footprint);
     buildFixtures(sceneData.fixtures, footprint);
+
+    itLayersCtrl = createItLayersController(THREE, sceneData);
+    scene.add(itLayersCtrl.rootGroup);
+    setupItLayerControls();
 
     const initialPreset = params.get('preset') || 'overview';
     applyPreset(initialPreset, true);

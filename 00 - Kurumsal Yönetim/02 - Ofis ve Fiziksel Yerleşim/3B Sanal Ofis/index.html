@@ -79,10 +79,17 @@
             <input type="checkbox" id="layerLabels" checked />
             <span>Etiketler</span>
           </label>
-          <label class="layer-toggle is-disabled" title="Aşama 4–6 BT kurulumundan sonra eklenecektir.">
-            <input type="checkbox" id="layerIt" disabled />
-            <span>BT ve Ağ Katmanı (Aşama 4–6 sonrası)</span>
-          </label>
+
+          <details class="it-layers-box" id="itLayersBox" open>
+            <summary class="it-layers-summary">
+              <span>BT Hizmet Katmanları (Taslak)</span>
+            </summary>
+            <div class="it-layers-toolbar">
+              <span class="it-draft-note">Şematik önizleme</span>
+              <button type="button" class="mini-reset-btn" id="toggleAllItBtn">Tümü</button>
+            </div>
+            <div class="it-layer-list" id="itLayerList"></div>
+          </details>
         </section>
       </div>
 

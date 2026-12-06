@@ -270,6 +270,137 @@ body {
   color: var(--ink-muted);
 }
 
+/* BT Service Layers sub-section */
+.it-layers-box {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.it-layers-summary {
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.it-layers-summary::-webkit-details-marker {
+  display: none;
+}
+
+.it-layers-summary::after {
+  content: '▾';
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.it-layers-box:not([open]) .it-layers-summary::after {
+  content: '▸';
+}
+
+.it-layers-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 5px;
+}
+
+.it-draft-note {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--terracotta);
+}
+
+.it-layer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.it-layer-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.it-layer-toggle {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 2px 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.it-layer-toggle input {
+  accent-color: var(--teal-dark);
+  margin: 0;
+  cursor: pointer;
+}
+
+.it-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  border: 1px solid rgba(30, 51, 50, 0.25);
+}
+
+.it-layer-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.it-info-btn {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink-muted);
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+.it-info-btn:hover {
+  border-color: var(--teal-dark);
+  color: var(--teal-dark);
+  background: var(--work-tint);
+}
+
+.it-preview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f9efeb;
+  border: 1px solid #e2c5b8;
+  color: #8b3c22;
+  margin-bottom: 10px;
+}
+
 .preset-grid {
   display: flex;
   flex-direction: column;

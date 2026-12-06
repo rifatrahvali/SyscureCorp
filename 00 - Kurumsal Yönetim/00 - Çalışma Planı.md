@@ -10,13 +10,13 @@ Bu plan, tanımlı şirket modeli üzerinde BT altyapısı kurma ve 3B portföy 
 
 ## Şimdiki hedef
 
-Üretilen 3B sanal ofis yerleşim taslağının (Aşama 3 - Çıktı 1) kullanıcı tarafından görsel olarak onaylanması ve ardından Aşama 4 (BT kuruluş tasarımı) hazırlığına geçilmesi.
+Aşama 4 (BT kuruluş tasarımı) kapsamında BT hizmet kapsamını ve öncelik sırasını (#7) ile temel teknik ilkeleri (#8) belirlemek.
 
 ## Durum
 
 - **Hazır:** Şirket profili, organizasyon şeması, birim kataloğu, birim belgeleri ve personel dosyaları (kullanıcı incelemesiyle onaylandı).
-- **Tamamlanan:** Aşama 2 için isimli kat planı hazırlandı ve kullanıcı tarafından onaylandı. Aşama 3 - Çıktı 1 kapsamında [ofis yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) esas alınarak etkileşimli 3B sanal ofis taslağı, sahne verisi ve perspektif görselleri üretildi.
-- **Sıradaki:** Üretilen 3B sanal ofis taslağının (Çıktı 1) kullanıcı görsel onayı; onay sonrası Aşama 4 (BT kuruluş tasarımı).
+- **Tamamlanan:** Aşama 2 isimli kat planı ile Aşama 3 - Çıktı 1 kapsamında üretilen etkileşimli 3B sanal ofis yerleşim taslağı, yan panel özetleri, yerleşik Markdown okuyucu ve perspektif görselleri ([Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>)) 06.12.2026 tarihinde kullanıcı tarafından onaylandı.
+- **Sıradaki:** Aşama 4 (BT kuruluş tasarımı); Aşama 3 - Çıktı 2 (cihaz ve altyapı portföy katmanı) kurulum sonrası aynı 3B modele işlenecektir.
 
 ## Sabit kararlar
 
@@ -24,6 +24,7 @@ Bu plan, tanımlı şirket modeli üzerinde BT altyapısı kurma ve 3B portföy 
 - Oda düzeni, mahremiyet için ayrılan odalar ve altı BT uzmanının bitişik sistem odasıyla yerleşimi 06.12.2026 tarihinde kullanıcı tarafından onaylandı. Çizim ölçeksizdir.
 - Aşama 3 çıktı biçimi ve aracı 06.12.2026 tarihinde kullanıcı tarafından etkileşimli WebGL (Three.js tabanlı yerel görüntüleyici, JSON sahne verisi ve Chrome PNG görselleri) olarak seçildi.
 - Aşama 3 - Çıktı 1 ayrıntı düzeyi 06.12.2026 tarihinde şematik oda hacimleri, mahremiyet ayrımı, 44 isimli masa, ortak/servis mobilyaları ve sistem odasında yalnız şematik kabin yer tutucuları olarak onaylandı; BT cihaz ve ağ katmanı Aşama 4-6 sonrasında Çıktı 2'ye eklenecektir.
+- Aşama 3 - Çıktı 1 görsel doğrulama kapısı 06.12.2026 tarihinde kullanıcı tarafından onaylandı.
 
 - BT direktör ve uzman rollerini kullanıcı yürütür; BT kararları kullanıcı tarafından tamamlanır.
 - BT dışındaki şirket işleri tanımlı şirket modelinde ilgili roller tarafından temsil edilir; gerçek operasyon yürütülmez.
@@ -47,8 +48,8 @@ Bu plan, tanımlı şirket modeli üzerinde BT altyapısı kurma ve 3B portföy 
 | --- | --- | --- | --- |
 | 1 | Kurumsal temel | Şirket, birimler, kadro ve personel tanımları | Tamamlandı |
 | 2 | Ofis ve fiziksel yerleşim | Oda, masa ve teknik hacim taslağı | Tamamlandı; kullanıcı onayladı |
-| 3 | 3B sanal ofis ve portföy | Yerleşimin görsel doğrulaması; kurulum sonrası portföy | Çıktı 1 hazır; kullanıcı görsel onayı bekleniyor |
-| 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Bekliyor |
+| 3 | 3B sanal ofis ve portföy | Yerleşimin görsel doğrulaması; kurulum sonrası portföy | Çıktı 1 kullanıcı tarafından onaylandı; Çıktı 2 kurulum sonrası |
+| 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Sıradaki |
 | 5 | Tek hizmetle deneme | Seçilen hizmetin uçtan uca denenmesi | Bekliyor |
 | 6 | Aşamalı kurulum | Hizmetlerin sırayla kurulması, testi ve açılışı | Bekliyor |
 | 7 | Bakım ve iyileştirme | İzleme ve bakım | Bekliyor |
@@ -68,7 +69,7 @@ Aşama 1 sonunda kapatılanlar: personel dosyası adlandırma, görev tanımın�
 
 Aşama 2 sonunda kapatılanlar: oda tipleri ve komşulukları, mahremiyet için ayrılan odalar, masa yerleşimi ve BT çalışma alanı ile ayrı sistem odasının kullanıcı onayı. Bina ölçüleri verilmedi; 3B taslakta şematik ölçüler kullanılacak.
 
-Aşama 3 (Çıktı 1) kapsamında kapatılanlar: 3B ayrıntı düzeyi kararı (#5 - şematik Çıktı 1 kapsamı; cihaz ve altyapı katmanı Aşama 4-6 sonrasında Çıktı 2'ye işlenecektir) ve 3B aracı/biçimi seçimi (#6 - etkileşimli Three.js WebGL görüntüleyici, JSON sahne verisi ve PNG görseller).
+Aşama 3 (Çıktı 1) kapsamında kapatılanlar: 3B ayrıntı düzeyi kararı (#5 - şematik Çıktı 1 kapsamı; cihaz ve altyapı katmanı Aşama 4-6 sonrasında Çıktı 2'ye işlenecektir), 3B aracı/biçimi seçimi (#6 - etkileşimli Three.js WebGL görüntüleyici, JSON sahne verisi ve PNG görseller) ve Aşama 3 - Çıktı 1 kullanıcı görsel onayı (06.12.2026).
 
 | # | Konu | Açık nokta | Sonraki adım |
 | --- | --- | --- | --- |
