@@ -52,6 +52,7 @@ Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - B
 - **Tarih / Ajan:** 07.12.2026 - Gemini (Antigravity swarm) tek birleşik 3B Sanal Ofis ve Ağ Mühendisliği Stüdyosu donduruldu (`f12d884`).
 - **Tamamlanan alt görev:** Tek birleşik 3B Sanal Ofis ve Ağ Mühendisliği Stüdyosu (44px tek satır üst bar, sol `Görünüm` çekmecesi, 4 sekmeli sağ panel, cache-busting `?v=20261207b` ve null-safe başlangıç) doğrulandı ve temiz yerel kayıt noktası `f12d884` olarak sabitlendi; Aşama 4 boyunca yeni UI/simülatör geliştirmesi donduruldu.
 - **Son doğrulanan durum:** Yerel kayıt noktası `f12d884` üzerinde `network-engine.js`, `build-studio.js` ve `viewer.js` doğrulandı (`70/70` DOM ID eşleşmesi, `guided-demo` 7/8 -> 8/8 aşama); [Çalışma Planı](<00 - Çalışma Planı.md>) kapsam dondurma ve Modül 1B hedefine göre güncellendi.
+- **Çalışma düzeni güncellemesi (07.12.2026, Codex)** - Çok ajanlı görevlerde dosya sorumluluğu, bağımsız doğrulama ve devir notunun sahipliği [ajan talimatlarında](<../AGENTS.md>) tanımlandı.
 - **İlk devam adımı:** Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), [P041 Merve Kılıç](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) kapsamında IPv4, Subnetting ve VLAN kararları verilip `01 - Ağ ve İletişim Tasarımı.md` belgesi oluşturulur. Ortak devir yöntemi [ajan talimatlarında](<../AGENTS.md>) yer alır.
 
 ## Aşamalar
