@@ -10,7 +10,7 @@ Bu plan, tanımlı şirket modeli üzerinde BT altyapısı kurma ve 3B portföy 
 
 ## Şimdiki hedef
 
-Aşama 4 (BT kuruluş tasarımı) Tur 1 kapsamında ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), [P041 Merve Kılıç](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) Network 101 temelinden başlayarak her oturumda tek küçük konu işlemek ve pratik uygulamaları sadeleştirilmiş etkileşimli 3B Ağ Mühendisliği Stüdyosu (`network-engine.js`, `build-studio.js`) ile `Deney Kılavuzları/` eşliğinde yürütmek.
+Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), [P041 Merve Kılıç](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) kapsamında IPv4, Subnetting ve VLAN kararlarını verip `01 - Ağ ve İletişim Tasarımı.md` belgesini oluşturmak.
 
 ## Durum
 
@@ -29,6 +29,7 @@ Aşama 4 (BT kuruluş tasarımı) Tur 1 kapsamında ([DEP-013 - Ağ ve İletişi
 - Aşama 4 çalışması alttan üste 6 departman sırasıyla "Öğren -> Tasarla -> Dene" yöntemini izler; kullanıcı ayrı deney ortamını araştırırken depo içinde deney kılavuzları hazırlanır.
 - BT hizmet kapsamı ve öncelik sırası (#7) 06.12.2026 tarihinde 5 katmanlı yapı olarak onaylandı ([00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>)); Aşama 5 ilk deneme (pilot) adayı Katman 1 çekirdeğidir ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>) temel ağ, VLAN, DNS ve DHCP).
 - 07.12.2026 tarihinde etkileşimli **3B Ağ Mühendisliği Stüdyosu** ([3B Sanal Ofis Görüntüleyici](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>), `network-engine.js`, `build-studio.js`) sadeleştirilmiş ve rehberli kullanıcı arayüzüyle geri getirildi: ikincil araçlar açılır `Menü` çekmecesine alındı, sağ panelde aktif adım kartı öne çıkarıldı, gruplu mühendislik uyarıları varsayılan olarak daraltıldı ve 3 slotlu masa yerleşimi, VoIP zincirleme (Voice VLAN 50), kablosuz DECT (45m / 7W PoE), 1U kabin hizalama ve sanal Cisco IOS-XE CLI korundu.
+- 07.12.2026 kapsam dondurma kararı: Tek birleşik 3B Sanal Ofis ve Ağ Mühendisliği Stüdyosu (`f12d884`) yardımcı tasarım/öğrenme aracı olarak **dondurulmuştur**; Aşama 4 boyunca yeni UI/simülatör geliştirmesi yapılmaz, odak doğrudan BT öğrenme rehberleri, teknik karar belgeleri (#8, #9) ve deney kılavuzlarındadır.
 
 - BT direktör ve uzman rollerini kullanıcı yürütür; BT kararları kullanıcı tarafından tamamlanır.
 - BT dışındaki şirket işleri tanımlı şirket modelinde ilgili roller tarafından temsil edilir; gerçek operasyon yürütülmez.
@@ -48,10 +49,10 @@ Aşama 4 (BT kuruluş tasarımı) Tur 1 kapsamında ([DEP-013 - Ağ ve İletişi
 
 ## Aktif devir notu
 
-- **Tarih / Ajan:** 07.12.2026 - Gemini (Antigravity swarm) sadeleştirilmiş 3B Ağ Mühendisliği Stüdyosu geri getirme ve arayüz temizliği tamamlandı.
-- **Tamamlanan alt görev:** Kullanıcının 07.12.2026 tarihli yönlendirmesiyle etkileşimli 3B Ağ Mühendisliği Stüdyosu (`network-engine.js` ve `build-studio.js`) sadeleştirilmiş ve karmaşasız arayüzle geri getirildi; ikincil araçlar açılır `Menü` içine taşındı, uyarılar varsayılan olarak daraltıldı, dikey kompakt `#orbitHud` korundu ve motorun tüm doğrulanmış özellikleri (19 donanım modeli, 3 slotlu masa, VoIP zincirleme + Voice VLAN 50, kablosuz DECT 45m / 7W PoE, `/28` DHCP tükenme ve Stage 6-8 doğrulama düzeltmeleri, gruplu Network 101 uyarıları, 5 arıza senaryosu ve sanal Cisco CLI) Node testleriyle doğrulandı.
-- **Son doğrulanan durum:** `network-engine.js` tam birim testlerinden geçti (`0` hata, 7/8 başlangıç -> paket testi sonrası 8/8 aşama); [Çalışma Planı](<00 - Çalışma Planı.md>) ve [00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) belgeleri sadeleştirilmiş stüdyo akışına göre güncellendi.
-- **İlk devam adımı:** Aşama 4 Tur 1 ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), [P041 Merve Kılıç](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) kapsamında rehberli Network 101 derslerine (Fiziksel kablolama, Patch Panel ve Switch temelleri -> IP/Subnet/VLAN) ve sadeleştirilmiş 3B Stüdyo pratiklerine devam edilir. Ortak devir yöntemi [ajan talimatlarında](<../AGENTS.md>) yer alır.
+- **Tarih / Ajan:** 07.12.2026 - Gemini (Antigravity swarm) tek birleşik 3B Sanal Ofis ve Ağ Mühendisliği Stüdyosu donduruldu (`f12d884`).
+- **Tamamlanan alt görev:** Tek birleşik 3B Sanal Ofis ve Ağ Mühendisliği Stüdyosu (44px tek satır üst bar, sol `Görünüm` çekmecesi, 4 sekmeli sağ panel, cache-busting `?v=20261207b` ve null-safe başlangıç) doğrulandı ve temiz yerel kayıt noktası `f12d884` olarak sabitlendi; Aşama 4 boyunca yeni UI/simülatör geliştirmesi donduruldu.
+- **Son doğrulanan durum:** Yerel kayıt noktası `f12d884` üzerinde `network-engine.js`, `build-studio.js` ve `viewer.js` doğrulandı (`70/70` DOM ID eşleşmesi, `guided-demo` 7/8 -> 8/8 aşama); [Çalışma Planı](<00 - Çalışma Planı.md>) kapsam dondurma ve Modül 1B hedefine göre güncellendi.
+- **İlk devam adımı:** Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), [P041 Merve Kılıç](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) kapsamında IPv4, Subnetting ve VLAN kararları verilip `01 - Ağ ve İletişim Tasarımı.md` belgesi oluşturulur. Ortak devir yöntemi [ajan talimatlarında](<../AGENTS.md>) yer alır.
 
 ## Aşamalar
 
