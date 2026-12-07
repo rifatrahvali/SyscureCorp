@@ -106,22 +106,22 @@ export const GUIDED_STEP_META = [
   {
     stageId: 3,
     groupId: 'switching',
-    defaultTool: 'sw-c9200l-48p',
-    focusRoomId: 'room-06',
+    defaultTool: 'ap-c9120',
+    focusRoomId: 'room-23',
     tab: 'guide',
-    ctaLabel: 'PoE+ Switch Seç & Kabin 1\'e Git →',
-    goalTr: 'Kabin 1\'e PoE+ Erişim Switch\'i takın ve Patch Panel / VoIP / AP / DECT cihazlarına güç verin.',
-    whyTr: 'IEEE 802.3af/at PoE sayesinde IP telefonlar, Wi-Fi AP\'ler ve DECT baz istasyonları tek Ethernet kablosundan beslenir.',
+    ctaLabel: 'Wi-Fi 6 AP Seç & Toplantıya Git →',
+    goalTr: 'PoE+ Switch ile Wi-Fi AP ve VoIP cihazlarını besleyin; kritik alanlarda >= %85 kablosuz kapsama sağlayın.',
+    whyTr: 'IEEE 802.3af/at PoE sayesinde AP ve telefonlar tek Ethernet kablosundan güç alır; duvar zayıflatmasına göre AP konumu seçilir.',
   },
   {
     stageId: 4,
     groupId: 'switching',
-    defaultTool: 'ap-c9120',
-    focusRoomId: 'room-23',
+    defaultTool: 'core-c9500-16x',
+    focusRoomId: 'room-06',
     tab: 'guide',
-    ctaLabel: 'Wi-Fi 6 AP Seç & Koridora Odaklan →',
-    goalTr: 'Koridor ve toplantı alanlarına Wi-Fi 6 AP yerleştirip tüm ofiste kablosuz kapsama sağlayın.',
-    whyTr: 'AP yerleşiminde duvar zayıflatması (dBm) kritik rol oynar; 5 GHz bandında -75 dBm üzeri sağlıklı kapsama hedeflenir.',
+    ctaLabel: 'C9500 Core Seç & Kabin 1\'e Git →',
+    goalTr: 'Kabin 1\'e L3 Core Switch kurup Access Switch(ler)i bağlayın; RSTP/LACP ile döngü fırtınasını önleyin.',
+    whyTr: 'Katman 3 Collapsed Core mimarisi VLAN\'lar arası yönlendirmeyi üstlenir; RSTP ve LACP yedekli linklerde yayın fırtınasını engeller.',
   },
   {
     stageId: 5,
@@ -488,7 +488,7 @@ export function createBuildStudio(THREE, sceneData, options = {}) {
       studioPickables.push(slotHit);
     } else if (node.roomId === 'room-06' && isRackMountableModel(model)) {
       const rackHit = new THREE.Mesh(
-        new THREE.BoxGeometry(26, 8.2, 43),
+        new THREE.BoxGeometry(28, 9.6, 47),
         new THREE.MeshBasicMaterial({ visible: false })
       );
       rackHit.position.set(0, 0, 0);
@@ -1168,6 +1168,55 @@ export function createBuildStudio(THREE, sceneData, options = {}) {
       let clickedUid = studioPick === 'node' ? studioId : null;
       if (!clickedUid && pickType === 'desk' && deskId) {
         clickedUid = state.nodes.find((n) => n.deskId === deskId)?.uid || null;
+      }
+      if (!clickedUid && resolvedRoomId === 'room-06') {
+        const roomRackNodes = state.nodes.filter(
+          (n) => n.roomId === 'room-06' && isRackMountableModel(HARDWARE_CATALOG[n.modelId])
+        );
+        if (roomRackNodes.length > 0) {
+          let nearCabIndex = -1;
+          let bestDist = Infinity;
+          rackCabinets.forEach((cab, idx) => {
+            const d = Math.hypot((svgX ?? cab.x) - cab.x, (svgY ?? cab.y) - cab.y);
+            if (d <= 45 && d < bestDist) {
+              bestDist = d;
+              nearCabIndex = idx;
+            }
+          });
+          const cabNodes =
+            nearCabIndex >= 0
+              ? roomRackNodes.filter((n) => (n.rackIndex ?? 0) === nearCabIndex)
+              : [];
+          const candidates = cabNodes.length > 0 ? cabNodes : roomRackNodes;
+
+          if (uiState.pendingWireFromUid) {
+            const srcNode = state.nodes.find((n) => n.uid === uiState.pendingWireFromUid);
+            const srcCat = srcNode ? HARDWARE_CATALOG[srcNode.modelId]?.category : null;
+            if (srcCat === 'endpoint') {
+              const target =
+                candidates.find((n) => HARDWARE_CATALOG[n.modelId]?.category === 'passive') ||
+                candidates.find((n) => HARDWARE_CATALOG[n.modelId]?.category === 'switch') ||
+                roomRackNodes.find((n) => HARDWARE_CATALOG[n.modelId]?.category === 'passive') ||
+                roomRackNodes.find((n) => HARDWARE_CATALOG[n.modelId]?.category === 'switch');
+              if (target) clickedUid = target.uid;
+            } else if (srcCat === 'passive' || srcCat === 'switch') {
+              const target =
+                candidates.find(
+                  (n) =>
+                    n.uid !== uiState.pendingWireFromUid &&
+                    ['switch', 'core', 'passive'].includes(HARDWARE_CATALOG[n.modelId]?.category)
+                ) ||
+                roomRackNodes.find(
+                  (n) =>
+                    n.uid !== uiState.pendingWireFromUid &&
+                    ['switch', 'core', 'passive'].includes(HARDWARE_CATALOG[n.modelId]?.category)
+                );
+              if (target) clickedUid = target.uid;
+            }
+          } else if (candidates.length === 1) {
+            clickedUid = candidates[0].uid;
+          }
+        }
       }
       if (!clickedUid) {
         if (uiState.pendingWireFromUid) {

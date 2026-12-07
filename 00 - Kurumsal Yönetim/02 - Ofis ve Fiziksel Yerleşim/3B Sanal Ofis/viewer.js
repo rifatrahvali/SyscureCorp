@@ -809,8 +809,21 @@ function buildFixtures(fixtures, footprint) {
   const benchMat = new THREE.MeshStandardMaterial({ color: 0x3b635e, roughness: 0.78 });
   const lightMat = new THREE.MeshStandardMaterial({ color: PALETTE.fixtureLight, roughness: 0.45 });
   const metalMat = new THREE.MeshStandardMaterial({ color: PALETTE.metal, roughness: 0.4, metalness: 0.35 });
-  const rackMat = new THREE.MeshStandardMaterial({ color: PALETTE.rackBody, roughness: 0.5, metalness: 0.25 });
-  const rackFrontMat = new THREE.MeshStandardMaterial({ color: PALETTE.rackPanel, roughness: 0.45 });
+  const rackMat = new THREE.MeshStandardMaterial({
+    color: PALETTE.rackBody,
+    roughness: 0.45,
+    metalness: 0.25,
+    transparent: true,
+    opacity: 0.22,
+    depthWrite: false,
+  });
+  const rackFrontMat = new THREE.MeshStandardMaterial({
+    color: PALETTE.rackPanel,
+    roughness: 0.35,
+    transparent: true,
+    opacity: 0.14,
+    depthWrite: false,
+  });
   const rackAccentMat = new THREE.MeshStandardMaterial({ color: PALETTE.terracotta, roughness: 0.4 });
   const sampleMat = new THREE.MeshStandardMaterial({ color: 0xb0664b, roughness: 0.65 });
 
@@ -839,6 +852,13 @@ function buildFixtures(fixtures, footprint) {
       const topAccent = new THREE.Mesh(new THREE.BoxGeometry(w + 0.6, 3, h + 0.6), rackAccentMat);
       topAccent.position.y = rackH - 3;
       g.add(topAccent);
+
+      const rackEdges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(body.geometry),
+        new THREE.LineBasicMaterial({ color: 0x3b6360, transparent: true, opacity: 0.65 })
+      );
+      rackEdges.position.y = rackH / 2;
+      g.add(rackEdges);
 
       furnitureGroup.add(g);
 
@@ -1370,15 +1390,22 @@ function setupPicking() {
     if (studioCtrl && studioCtrl.studioPickables.length > 0) {
       const sHits = raycaster.intersectObjects(studioCtrl.studioPickables, false);
       if (sHits.length > 0) {
-        const h = sHits[0];
-        return {
-          pickType: 'studio-obj',
-          studioPick: h.object.userData.studioPick,
-          studioId: h.object.userData.id,
-          roomId: h.object.userData.roomId || null,
-          label: h.object.userData.label,
-          point: h.point,
-        };
+        const activeTool = studioCtrl.uiState.activeTool || '';
+        const h = activeTool.startsWith('cable-')
+          ? sHits.find((x) => x.object.userData?.studioPick === 'node') || null
+          : activeTool !== 'erase'
+            ? sHits.find((x) => x.object.userData?.studioPick === 'node') || sHits[0]
+            : sHits[0];
+        if (h) {
+          return {
+            pickType: 'studio-obj',
+            studioPick: h.object.userData.studioPick,
+            studioId: h.object.userData.id,
+            roomId: h.object.userData.roomId || null,
+            label: h.object.userData.label,
+            point: h.point,
+          };
+        }
       }
     }
     const hits = raycaster.intersectObjects(pickables, false);
@@ -1456,7 +1483,20 @@ function setupPicking() {
         if (hit.pickType === 'desk') targetLabel = `${hit.desk.code} - ${hit.desk.name}`;
         else if (hit.pickType === 'room') targetLabel = hit.room.name;
         else if (hit.pickType === 'studio-obj') targetLabel = hit.label;
-        hoverTooltip.innerHTML = `<strong>${escapeHtml(targetLabel)}</strong><small>${toolId === 'select' ? 'Bilgi veya ayar için tıkla' : `Araç: ${escapeHtml(toolLabel)}`}</small>`;
+
+        const pendingFromUid = studioCtrl.uiState.pendingWireFromUid;
+        if (toolId.startsWith('cable-') && hit.pickType === 'studio-obj' && hit.studioPick === 'node') {
+          hoverTooltip.classList.add('is-valid');
+          if (!pendingFromUid) {
+            hoverTooltip.innerHTML = `<strong>${escapeHtml(hit.label)}</strong><small>${escapeHtml(toolLabel)} başlangıcı için tıkla</small>`;
+          } else if (hit.studioId !== pendingFromUid) {
+            hoverTooltip.innerHTML = `<strong>Hedef: ${escapeHtml(hit.label)}</strong><small>${escapeHtml(toolLabel)} ile bağlamak için tıkla</small>`;
+          } else {
+            hoverTooltip.innerHTML = `<strong>${escapeHtml(hit.label)}</strong><small>Seçili kaynak cihaz (Hedef seçin)</small>`;
+          }
+        } else {
+          hoverTooltip.innerHTML = `<strong>${escapeHtml(targetLabel)}</strong><small>${toolId === 'select' ? 'Bilgi veya ayar için tıkla' : `Araç: ${escapeHtml(toolLabel)}`}</small>`;
+        }
       }
     }
 
@@ -2087,15 +2127,37 @@ function renderStudioGuideTab(bodyEl, st, ui, ev) {
   const meta = GUIDED_STEP_META[stepIdx] || GUIDED_STEP_META[0];
   const pct = Math.round((ev.metrics.completedStages / Math.max(1, ev.metrics.totalStages)) * 100);
 
+  const checks = stage.checks || [];
+  const nextPendingCheck = checks.find((chk) => !chk.ok) || null;
+  const activeAction = nextPendingCheck?.action
+    ? nextPendingCheck.action
+    : stage.completed && stepIdx < ev.stages.length - 1
+      ? { nextStep: true, labelTr: 'Sonraki Adıma Geç →' }
+      : {
+          groupId: meta.groupId,
+          toolId: meta.defaultTool,
+          focusRoomId: meta.focusRoomId,
+          tab: meta.tab,
+          labelTr: meta.ctaLabel,
+        };
+
   // 1. Active Guided Step Card FIRST (always immediately visible!)
-  const checksHtml = (stage.checks || [])
-    .map(
-      (chk) => `
-      <div class="guide-check-row ${chk.ok ? 'is-ok' : ''}">
-        <span class="guide-check-dot">${chk.ok ? '✓' : '·'}</span>
-        <span>${escapeHtml(chk.label)}</span>
-      </div>`
-    )
+  const checksHtml = checks
+    .map((chk) => {
+      const isNext = chk === nextPendingCheck;
+      const hintHtml =
+        !chk.ok && chk.hintTr
+          ? `<div class="guide-check-hint">${escapeHtml(chk.hintTr)}</div>`
+          : '';
+      return `
+      <div class="guide-check-row ${chk.ok ? 'is-ok' : ''} ${isNext ? 'is-next' : ''}">
+        <span class="guide-check-dot">${chk.ok ? '✓' : isNext ? '→' : '·'}</span>
+        <div class="guide-check-content">
+          <div class="guide-check-label">${escapeHtml(chk.label)}</div>
+          ${hintHtml}
+        </div>
+      </div>`;
+    })
     .join('');
 
   const activeStepHtml = `
@@ -2113,7 +2175,7 @@ function renderStudioGuideTab(bodyEl, st, ui, ev) {
       <h3 class="guide-step-title">${escapeHtml(stage.title)}</h3>
       <p class="guide-step-goal">${escapeHtml(meta.goalTr)}</p>
       <div class="guide-checklist">${checksHtml}</div>
-      <button type="button" class="guide-cta-btn" id="btnGuideAction">${escapeHtml(meta.ctaLabel)}</button>
+      <button type="button" class="guide-cta-btn" id="btnGuideAction">${escapeHtml(activeAction.labelTr)}</button>
     </section>
   `;
 
@@ -2202,17 +2264,22 @@ function renderStudioGuideTab(bodyEl, st, ui, ev) {
     renderStudioUI();
   });
   document.getElementById('btnGuideAction')?.addEventListener('click', () => {
-    if (meta.groupId) studioCtrl.setActiveGroup(meta.groupId);
-    if (meta.defaultTool) studioCtrl.setActiveTool(meta.defaultTool);
-    if (meta.focusRoomId) {
-      studioCtrl.uiState.selectedRoomId = meta.focusRoomId;
-      focusRoomById(meta.focusRoomId);
+    if (activeAction.nextStep) {
+      studioCtrl.nextGuidedStep(ev);
+      renderStudioUI();
+      return;
     }
-    if (meta.tab === 'packet' || meta.tab === 'cli') {
-      toolsSubTab = meta.tab;
+    if (activeAction.groupId) studioCtrl.setActiveGroup(activeAction.groupId);
+    if (activeAction.toolId) studioCtrl.setActiveTool(activeAction.toolId);
+    if (activeAction.focusRoomId) {
+      studioCtrl.uiState.selectedRoomId = activeAction.focusRoomId;
+      focusRoomById(activeAction.focusRoomId);
+    }
+    if (activeAction.tab === 'packet' || activeAction.tab === 'cli') {
+      toolsSubTab = activeAction.tab;
       studioCtrl.setActiveTab('tools');
-    } else if (meta.tab && meta.tab !== 'guide') {
-      studioCtrl.setActiveTab(meta.tab);
+    } else if (activeAction.tab && activeAction.tab !== 'guide') {
+      studioCtrl.setActiveTab(activeAction.tab);
     }
     renderStudioUI();
   });
@@ -2591,7 +2658,7 @@ function renderStudioUI() {
 
   const badge = document.getElementById('studioProgressBadge');
   if (badge) {
-    badge.textContent = `Adım ${ev.metrics.completedStages}/${ev.metrics.totalStages}`;
+    badge.textContent = `${ev.metrics.completedStages}/${ev.metrics.totalStages} Tamam`;
     badge.classList.toggle('is-complete', ev.metrics.completedStages === ev.metrics.totalStages);
   }
 

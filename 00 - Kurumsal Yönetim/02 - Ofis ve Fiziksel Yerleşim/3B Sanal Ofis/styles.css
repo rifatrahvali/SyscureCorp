@@ -1862,15 +1862,20 @@ body.hud-clean .studio-controls-toggle {
 
 .guide-check-row {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 7px;
   font-size: 11px;
-  line-height: 1.3;
+  line-height: 1.35;
   color: var(--ink);
-  padding: 4px 7px;
-  border-radius: 5px;
+  padding: 5px 8px;
+  border-radius: 6px;
   background: #fbf9f3;
   border: 1px solid #ece7da;
+}
+
+.guide-check-row.is-next {
+  background: #fffbeb;
+  border-color: #f59e0b;
 }
 
 .guide-check-row.is-ok {
@@ -1881,8 +1886,9 @@ body.hud-clean .studio-controls-toggle {
 
 .guide-check-dot {
   flex: 0 0 auto;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -1893,9 +1899,34 @@ body.hud-clean .studio-controls-toggle {
   color: var(--ink-muted);
 }
 
+.guide-check-row.is-next .guide-check-dot {
+  background: #d97706;
+  color: #ffffff;
+}
+
 .guide-check-row.is-ok .guide-check-dot {
   background: #16a34a;
   color: #ffffff;
+}
+
+.guide-check-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.guide-check-label {
+  font-weight: 600;
+}
+
+.guide-check-hint {
+  margin-top: 3px;
+  font-size: 10.5px;
+  line-height: 1.38;
+  color: #7c5810;
+}
+
+.guide-check-row:not(.is-next):not(.is-ok) .guide-check-hint {
+  color: var(--ink-muted);
 }
 
 .guide-cta-btn,
