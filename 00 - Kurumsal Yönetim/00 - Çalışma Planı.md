@@ -10,12 +10,12 @@ Bu plan, tanımlı şirket modeli üzerinde BT altyapısı kurma ve 3B portföy 
 
 ## Şimdiki hedef
 
-Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), [P041 Merve Kılıç](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) kapsamında IPv4, Subnetting ve VLAN kararlarını verip `01 - Ağ ve İletişim Tasarımı.md` belgesini oluşturmak.
+Birleşik 3B stüdyonun görünüm ve ayar düzenlemesinden sonra Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), [P041 Merve Kılıç](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) kapsamında IPv4, Subnetting ve VLAN kararlarını verip `01 - Ağ ve İletişim Tasarımı.md` belgesini oluşturmak.
 
 ## Durum
 
 - **Hazır:** Şirket profili, organizasyon şeması, birim kataloğu, birim belgeleri ve personel dosyaları (kullanıcı incelemesiyle onaylandı).
-- **Tamamlanan:** Aşama 2 isimli kat planı ve Aşama 3 - Çıktı 1 sade 3B sanal ofis haritası ile yerleşik belge okuyucu ([Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>)) kullanıcı tarafından onaylandı. Aşama 4 kapsamında #7 BT hizmet kapsamı ve öncelik sırası ([00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>)), 3B görüntüleyicide 5 renkli BT hizmet katmanı tasarım önizlemesi, sadeleştirilmiş etkileşimli 3B Ağ Mühendisliği Stüdyosu ve Tur 1 - Modül 1A öğrenme rehberi ([01 - Ağ Departmanı ve Temel Kavramlar](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/Öğrenme Rehberleri/01 - Ağ Departmanı ve Temel Kavramlar.md>)) tamamlandı.
+- **Tamamlanan:** Aşama 2 isimli kat planı ve Aşama 3 - Çıktı 1 sade 3B sanal ofis haritası ile yerleşik belge okuyucu ([Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>)) kullanıcı tarafından onaylandı. Aşama 4 kapsamında #7 BT hizmet kapsamı ve öncelik sırası ([00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>)), 3B görüntüleyicide 5 renkli BT hizmet katmanı tasarım önizlemesi, 3B Ağ Mühendisliği Stüdyosunun görünüm ve ayar düzenlemesi ve Tur 1 - Modül 1A öğrenme rehberi ([01 - Ağ Departmanı ve Temel Kavramlar](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/Öğrenme Rehberleri/01 - Ağ Departmanı ve Temel Kavramlar.md>)) tamamlandı.
 - **Sıradaki:** Aşama 4 Tur 1 kapsamında adım adım Network 101 dersleri (Fiziksel kablolama, Patch Panel ve Switch temelleri -> IP, Subnetting ve VLAN) ile sadeleştirilmiş 3B Ağ Mühendisliği Stüdyosu ve harici lab deney kılavuzları. Aşama 3 - Çıktı 2 (cihaz ve altyapı portföy katmanı) kurulum sonrası aynı 3B modele işlenecektir.
 
 ## Sabit kararlar
@@ -28,8 +28,9 @@ Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - B
 - Aşama 4 tasarım belgeleri `70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/` altında tutulur; alt klasörler `Öğrenme Rehberleri/` ve `Deney Kılavuzları/` olarak ayrılır. `Öğrenme Rehberleri/` belgeleri temel anlatım, açıklayıcı SVG görselleri ve ileri düzey başvuru için "Derin teknik ek" bölümünü birlikte içerir.
 - Aşama 4 çalışması alttan üste 6 departman sırasıyla "Öğren -> Tasarla -> Dene" yöntemini izler; kullanıcı ayrı deney ortamını araştırırken depo içinde deney kılavuzları hazırlanır.
 - BT hizmet kapsamı ve öncelik sırası (#7) 06.12.2026 tarihinde 5 katmanlı yapı olarak onaylandı ([00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>)); Aşama 5 ilk deneme (pilot) adayı Katman 1 çekirdeğidir ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>) temel ağ, VLAN, DNS ve DHCP).
-- 07.12.2026 tarihinde etkileşimli **3B Ağ Mühendisliği Stüdyosu** ([3B Sanal Ofis Görüntüleyici](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>), `network-engine.js`, `build-studio.js`) sadeleştirilmiş ve rehberli kullanıcı arayüzüyle geri getirildi: ikincil araçlar açılır `Menü` çekmecesine alındı, sağ panelde aktif adım kartı öne çıkarıldı, gruplu mühendislik uyarıları varsayılan olarak daraltıldı ve 3 slotlu masa yerleşimi, VoIP zincirleme (Voice VLAN 50), kablosuz DECT (45m / 7W PoE), 1U kabin hizalama ve sanal Cisco IOS-XE CLI korundu.
-- 07.12.2026 kapsam dondurma kararı: Tek birleşik 3B Sanal Ofis ve Ağ Mühendisliği Stüdyosu (`f12d884`) yardımcı tasarım/öğrenme aracı olarak **dondurulmuştur**; Aşama 4 boyunca yeni UI/simülatör geliştirmesi yapılmaz, odak doğrudan BT öğrenme rehberleri, teknik karar belgeleri (#8, #9) ve deney kılavuzlarındadır.
+- 07.12.2026 tarihinde etkileşimli **3B Ağ Mühendisliği Stüdyosu** ([3B Sanal Ofis Görüntüleyici](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>), `network-engine.js`, `build-studio.js`) rehberli kullanıcı arayüzüyle geri getirildi. Aktif adım kartı öne çıkarıldı, gruplu mühendislik uyarıları varsayılan olarak daraltıldı ve 3 slotlu masa yerleşimi, VoIP zincirleme (Voice VLAN 50), kablosuz DECT (45m / 7W PoE), 1U kabin hizalama ve sanal Cisco IOS-XE CLI korundu.
+- 07.12.2026 tarihinde kullanıcı, `f12d884` sürümünde dondurulan [3B Sanal Ofis ve Ağ Mühendisliği Stüdyosu](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>) için görünüm ve ayar kontrollerinde arayüz geliştirmesi istedi. Simülasyon kapsamı aynı kayıt noktasına dayanır. Güncel kullanım düzeni [BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) belgesindedir.
+- 07.12.2026 tarihinde Görünüm panelindeki yinelenen kamera işlemleri sadeleştirildi. "Genel Perspektif" ve "Üstten Görünüm" adlandırılmış kamera açılarında tutuldu; alt sırada yalnız döndürme ve yakınlaştırma kontrolleri bırakıldı.
 
 - BT direktör ve uzman rollerini kullanıcı yürütür; BT kararları kullanıcı tarafından tamamlanır.
 - BT dışındaki şirket işleri tanımlı şirket modelinde ilgili roller tarafından temsil edilir; gerçek operasyon yürütülmez.
@@ -49,10 +50,10 @@ Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - B
 
 ## Aktif devir notu
 
-- **Tarih / Ajan:** 07.12.2026 - Gemini (Antigravity swarm) tek birleşik 3B Sanal Ofis ve Ağ Mühendisliği Stüdyosu donduruldu (`f12d884`).
-- **Tamamlanan alt görev:** Tek birleşik 3B Sanal Ofis ve Ağ Mühendisliği Stüdyosu (44px tek satır üst bar, sol `Görünüm` çekmecesi, 4 sekmeli sağ panel, cache-busting `?v=20261207b` ve null-safe başlangıç) doğrulandı ve temiz yerel kayıt noktası `f12d884` olarak sabitlendi; Aşama 4 boyunca yeni UI/simülatör geliştirmesi donduruldu.
-- **Son doğrulanan durum:** Yerel kayıt noktası `f12d884` üzerinde `network-engine.js`, `build-studio.js` ve `viewer.js` doğrulandı (`70/70` DOM ID eşleşmesi, `guided-demo` 7/8 -> 8/8 aşama); [Çalışma Planı](<00 - Çalışma Planı.md>) kapsam dondurma ve Modül 1B hedefine göre güncellendi.
-- **Çalışma düzeni güncellemesi (07.12.2026, Codex)** - Çok ajanlı görevlerde dosya sorumluluğu, bağımsız doğrulama ve devir notunun sahipliği [ajan talimatlarında](<../AGENTS.md>) tanımlandı.
+- **Tarih / Ajan:** 07.12.2026 - Codex.
+- **Tamamlanan alt görev:** Görünüm panelindeki yinelenen üstten görünüm ve genel perspektif kontrolleri kaldırıldı. Kamera açıları adlandırılmış düğmelerde, döndürme ve yakınlaştırma alt sırada tutuldu.
+- **Son doğrulanan sonuç:** Chrome üzerinde 1440 × 900 ve 390 × 844 boyutlarında beş adlandırılmış kamera açısı, dört alt kontrol, katman etiketi ve menü görünümü doğrulandı. JavaScript sözdizimi ve değişiklik biçimi denetimleri geçti.
+- **Bekleyen kontrol:** Bu alt görevin planlanan kontrolleri tamamlandı.
 - **İlk devam adımı:** Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), [P041 Merve Kılıç](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) kapsamında IPv4, Subnetting ve VLAN kararları verilip `01 - Ağ ve İletişim Tasarımı.md` belgesi oluşturulur. Ortak devir yöntemi [ajan talimatlarında](<../AGENTS.md>) yer alır.
 
 ## Aşamalar
@@ -62,7 +63,7 @@ Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - B
 | 1 | Kurumsal temel | Şirket, birimler, kadro ve personel tanımları | Tamamlandı |
 | 2 | Ofis ve fiziksel yerleşim | Oda, masa ve teknik hacim taslağı | Tamamlandı; kullanıcı onayladı |
 | 3 | 3B sanal ofis ve portföy | Yerleşimin görsel doğrulaması; kurulum sonrası portföy | Çıktı 1 kullanıcı tarafından onaylandı; Çıktı 2 kurulum sonrası |
-| 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Devam ediyor - #7 tamamlandı; Tur 1 (DEP-013 - Ağ ve İletişim Altyapısı) sıradaki |
+| 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Devam ediyor - #7 ve Modül 1A tamamlandı. Tur 1 için sıradaki teknik çalışma Modül 1B. |
 | 5 | Tek hizmetle deneme | Seçilen hizmetin uçtan uca denenmesi | Bekliyor |
 | 6 | Aşamalı kurulum | Hizmetlerin sırayla kurulması, testi ve açılışı | Bekliyor |
 | 7 | Bakım ve iyileştirme | İzleme ve bakım | Bekliyor |
@@ -83,6 +84,8 @@ Aşama 1 sonunda kapatılanlar: personel dosyası adlandırma, görev tanımın�
 Aşama 2 sonunda kapatılanlar: oda tipleri ve komşulukları, mahremiyet için ayrılan odalar, masa yerleşimi ve BT çalışma alanı ile ayrı sistem odasının kullanıcı onayı. Bina ölçüleri verilmedi; 3B taslakta şematik ölçüler kullanılacak.
 
 Aşama 3 (Çıktı 1) kapsamında kapatılanlar: 3B ayrıntı düzeyi kararı (#5 - şematik Çıktı 1 kapsamı; cihaz ve altyapı katmanı Aşama 4-6 sonrasında Çıktı 2'ye işlenecektir), 3B aracı/biçimi seçimi (#6 - etkileşimli Three.js WebGL görüntüleyici, JSON sahne verisi ve PNG görseller) ve Aşama 3 - Çıktı 1 kullanıcı görsel onayı (06.12.2026).
+
+07.12.2026 tarihli görünüm ve ayar düzenlemesi tamamlandı. Sıradaki açık teknik karar, #8 kapsamında ofisin IPv4 alt ağları ve VLAN bölümlemesidir.
 
 Aşama 4 kapsamında kapatılanlar: BT hizmet kapsamı ve öncelik sırası (#7 - 5 katmanlı hizmet kapsamı, 3B tasarım önizlemesi katmanları, departman sırası ve Aşama 5 ilk deneme adayı 06.12.2026 tarihinde onaylandı).
 

@@ -123,13 +123,14 @@ let activeDetailSeq = 0;
 let itLayersCtrl = null;
 let studioCtrl = null;
 let studioFloorPlane = null;
-let topViewActive = false;
 let navMode = 'rotate';
 let spacePanActive = false;
 let altOrbitActive = false;
 let studioControlsOpen = false;
-let studioMenuOpen = false;
 let studioDockCollapsed = false;
+let studioDockTopScroll = 0;
+let studioDockToolsScroll = 0;
+let lastRenderedStudioTab = null;
 let toolsSubTab = 'packet';
 let lastFrameTime = performance.now();
 const pressedKeys = new Set();
@@ -1269,8 +1270,6 @@ function applyPreset(name, instant = false) {
   if (!sceneData) return;
   const presets = getPresets(sceneData.meta.footprint);
   const preset = presets[name] || presets.overview;
-  topViewActive = name === 'top';
-  updateHudTopToggle();
   document.querySelectorAll('.preset-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.preset === name);
   });
@@ -1550,8 +1549,6 @@ function orbitYawBy(deg) {
   const offset = camera.position.clone().sub(target);
   const rad = THREE.MathUtils.degToRad(deg);
   offset.applyAxisAngle(WORLD_UP, rad);
-  topViewActive = false;
-  updateHudTopToggle();
   animateCameraTo(target.clone().add(offset), target);
 }
 
@@ -1563,30 +1560,9 @@ function zoomByFactor(factor) {
   animateCameraTo(target.clone().add(offset), target);
 }
 
-function updateHudTopToggle() {
-  const btn = document.getElementById('hudTopToggle');
-  if (btn) {
-    btn.textContent = topViewActive ? '3B' : '2B';
-    btn.classList.toggle('is-active', topViewActive);
-  }
-}
-
-function toggleTopView() {
-  topViewActive = !topViewActive;
-  const target = controls.target.clone();
-  if (topViewActive) {
-    animateCameraTo(new THREE.Vector3(target.x, 1550, target.z + 24), target);
-  } else {
-    animateCameraTo(new THREE.Vector3(target.x + 190, 420, target.z + 440), target);
-  }
-  updateHudTopToggle();
-}
-
 function focusWorldSvgPoint(svgX, svgY) {
   if (!sceneData) return;
   const pos = toWorld(svgX, svgY, sceneData.meta.footprint);
-  topViewActive = false;
-  updateHudTopToggle();
   animateCameraTo(new THREE.Vector3(pos.x + 150, 290, pos.z + 290), new THREE.Vector3(pos.x, 22, pos.z));
 }
 
@@ -1616,12 +1592,6 @@ function setupKeyboardAndPointerModes() {
   document.getElementById('hudRotateRight')?.addEventListener('click', () => orbitYawBy(-45));
   document.getElementById('hudZoomIn')?.addEventListener('click', () => zoomByFactor(0.76));
   document.getElementById('hudZoomOut')?.addEventListener('click', () => zoomByFactor(1.32));
-  document.getElementById('hudTopToggle')?.addEventListener('click', () => toggleTopView());
-  document.getElementById('hudResetView')?.addEventListener('click', () => {
-    topViewActive = false;
-    updateHudTopToggle();
-    applyPreset('overview');
-  });
 
   const controlsToggleBtn = document.getElementById('studioControlsToggle');
   const floatingControlsEl = document.getElementById('floatingControls');
@@ -1683,10 +1653,6 @@ function setupKeyboardAndPointerModes() {
     }
 
     if (ev.code === 'Escape') {
-      if (studioMenuOpen) {
-        setStudioMenuOpen(false);
-        return;
-      }
       if (studioCtrl?.cancelPendingWire()) {
         renderStudioUI();
         return;
@@ -1999,21 +1965,30 @@ function setDeskLabelsMode(isStudio) {
   }
 }
 
-function setStudioMenuOpen(open) {
-  studioMenuOpen = Boolean(open);
-  const pop = document.getElementById('studioMenuPopover');
-  const btn = document.getElementById('studioMenuBtn');
-  if (pop) pop.hidden = !studioMenuOpen;
-  if (btn) {
-    btn.classList.toggle('is-open', studioMenuOpen);
-    btn.setAttribute('aria-expanded', studioMenuOpen ? 'true' : 'false');
-  }
-}
-
 function renderStudioDock(st, ui, ev) {
   const dockEl = document.getElementById('studioDock');
   const wireBannerEl = document.getElementById('studioWireBanner');
   if (!dockEl || !studioCtrl) return;
+
+  const focused = dockEl.contains(document.activeElement) ? document.activeElement : null;
+  const focusId = focused?.id;
+  const focusData = focused && Array.from(focused.attributes).find((attr) => attr.name.startsWith('data-'));
+  if (!dockEl.classList.contains('is-collapsed')) {
+    studioDockTopScroll = dockEl.querySelector('.dock-top-row')?.scrollLeft || 0;
+    studioDockToolsScroll = dockEl.querySelector('.dock-tools-row')?.scrollLeft || 0;
+  }
+  const restoreDockState = () => {
+    const topRow = dockEl.querySelector('.dock-top-row');
+    const toolsRow = dockEl.querySelector('.dock-tools-row');
+    if (topRow && !studioDockCollapsed) topRow.scrollLeft = studioDockTopScroll;
+    if (toolsRow) toolsRow.scrollLeft = studioDockToolsScroll;
+    if (focused) {
+      const replacement = focusId
+        ? document.getElementById(focusId)
+        : focusData && dockEl.querySelector(`[${focusData.name}="${CSS.escape(focusData.value)}"]`);
+      replacement?.focus({ preventScroll: true });
+    }
+  };
 
   if (wireBannerEl) {
     if (ui.pendingWireFromUid) {
@@ -2029,13 +2004,14 @@ function renderStudioDock(st, ui, ev) {
   if (studioDockCollapsed) {
     dockEl.innerHTML = `
       <div class="dock-top-row">
-        <button type="button" class="dock-collapse-btn" id="dockCollapseBtn" title="Araç çubuğunu aç">▴ Araçlar</button>
+        <button type="button" class="dock-collapse-btn" id="dockCollapseBtn" title="Araç çubuğunu aç" aria-expanded="false">▴ Araçlar</button>
       </div>
     `;
     document.getElementById('dockCollapseBtn')?.addEventListener('click', () => {
       studioDockCollapsed = false;
       renderStudioUI();
     });
+    restoreDockState();
     return;
   }
 
@@ -2062,6 +2038,7 @@ function renderStudioDock(st, ui, ev) {
 
   dockEl.innerHTML = `
     <div class="dock-top-row">
+      <button type="button" class="dock-collapse-btn" id="dockCollapseBtn" title="Araç çubuğunu gizle" aria-expanded="true">▾</button>
       <button type="button" class="palette-tool-chip ${ui.activeTool === 'select' ? 'is-active' : ''}" data-studio-tool="select">
         <i class="it-dot" style="background:#234c49"></i><span>Seç</span>
       </button>
@@ -2075,7 +2052,6 @@ function renderStudioDock(st, ui, ev) {
         <input type="checkbox" id="studioApplyRoomCb" ${ui.applyToRoom ? 'checked' : ''} />
         <span>Tüm Oda</span>
       </label>
-      <button type="button" class="dock-collapse-btn" id="dockCollapseBtn" title="Araç çubuğunu gizle">▾</button>
     </div>
     <div class="dock-tools-row">${toolsHtml}</div>
   `;
@@ -2102,6 +2078,7 @@ function renderStudioDock(st, ui, ev) {
     studioDockCollapsed = true;
     renderStudioUI();
   });
+  restoreDockState();
 }
 
 function renderStudioGuideTab(bodyEl, st, ui, ev) {
@@ -2650,25 +2627,49 @@ function renderStudioUI() {
   renderStudioDock(st, ui, ev);
 
   document.querySelectorAll('#studioTabs [data-studio-tab]').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.studioTab === ui.activeTab);
+    const selected = btn.dataset.studioTab === ui.activeTab;
+    btn.classList.toggle('is-active', selected);
+    btn.setAttribute('aria-selected', String(selected));
+    btn.tabIndex = selected ? 0 : -1;
   });
 
   const bodyEl = document.getElementById('studioTabBody');
   const roomPane = document.getElementById('roomTabPane');
-  if (!bodyEl) return;
+  const tabPane = document.getElementById('studioTabPane');
+  const settings = document.getElementById('studioSettings');
+  if (!bodyEl || !tabPane) return;
+  if (settings) settings.hidden = ui.activeTab !== 'config';
+  const tabChanged = lastRenderedStudioTab !== ui.activeTab;
+  lastRenderedStudioTab = ui.activeTab;
+  tabPane.setAttribute('aria-labelledby', `studioTab-${ui.activeTab}`);
+  if (tabChanged) {
+    tabPane.scrollTop = 0;
+    if (roomPane) roomPane.scrollTop = 0;
+  }
 
   if (ui.activeTab === 'room') {
-    bodyEl.hidden = true;
+    tabPane.hidden = true;
     if (roomPane) roomPane.hidden = false;
     renderRoomAdvisorSlot(st, ui, ev);
     return;
   }
 
-  bodyEl.hidden = false;
+  tabPane.hidden = false;
   if (roomPane) roomPane.hidden = true;
+  const focused = bodyEl.contains(document.activeElement) ? document.activeElement : null;
+  const focusId = focused?.id;
+  const focusData = focused && Array.from(focused.attributes).find((attr) => attr.name.startsWith('data-'));
+  const scrollTop = tabPane.scrollTop;
   if (ui.activeTab === 'guide') renderStudioGuideTab(bodyEl, st, ui, ev);
   else if (ui.activeTab === 'config') renderStudioConfigTab(bodyEl, st, ui, ev);
   else if (ui.activeTab === 'tools') renderStudioToolsTab(bodyEl, st, ui, ev);
+  tabPane.scrollTop = scrollTop;
+  if (focused) {
+    const replacement = focusId
+      ? document.getElementById(focusId)
+      : focusData && bodyEl.querySelector(`[${focusData.name}="${CSS.escape(focusData.value)}"]`);
+    replacement?.focus({ preventScroll: true });
+  }
 }
 
 function renderRoomAdvisorSlot(st, ui, ev) {
@@ -2784,19 +2785,13 @@ function renderStudioToolsTab(bodyEl, st, ui, ev) {
 }
 
 function setupStudioControls() {
-  document.getElementById('studioMenuBtn')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setStudioMenuOpen(!studioMenuOpen);
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!studioMenuOpen) return;
-    const pop = document.getElementById('studioMenuPopover');
-    const btn = document.getElementById('studioMenuBtn');
-    if (pop && !pop.contains(e.target) && btn && !btn.contains(e.target)) {
-      setStudioMenuOpen(false);
-    }
-  });
+  const dock = document.getElementById('studioDock');
+  const viewport = document.getElementById('viewportWrap');
+  if (dock && viewport) {
+    const updateDockHeight = () => viewport.style.setProperty('--dock-height', `${dock.offsetHeight}px`);
+    new ResizeObserver(updateDockHeight).observe(dock);
+    updateDockHeight();
+  }
 
   document.querySelectorAll('.scale-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -2822,17 +2817,30 @@ function setupStudioControls() {
     });
   });
 
+  document.getElementById('studioTabs')?.addEventListener('keydown', (event) => {
+    const tabs = Array.from(document.querySelectorAll('#studioTabs [data-studio-tab]'));
+    const index = tabs.indexOf(document.activeElement);
+    if (index < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    let next = index;
+    if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabs.length - 1;
+    tabs[next].click();
+    tabs[next].focus();
+  });
+
   document.getElementById('studioDemoBtn')?.addEventListener('click', () => {
     if (!studioCtrl) return;
     studioCtrl.loadPreset('guided-demo');
-    setStudioMenuOpen(false);
     renderStudioUI();
   });
 
   document.getElementById('studioResetBtn')?.addEventListener('click', () => {
     if (!studioCtrl) return;
     studioCtrl.loadPreset('empty');
-    setStudioMenuOpen(false);
     renderStudioUI();
   });
 
@@ -2845,7 +2853,6 @@ function setupStudioControls() {
     a.download = 'syscurecorp-ag-tasarimi.json';
     a.click();
     URL.revokeObjectURL(url);
-    setStudioMenuOpen(false);
   });
 }
 

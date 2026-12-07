@@ -187,22 +187,20 @@ body.mode-studio .floating-controls.is-open {
   left: 14px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-width: 245px;
-  max-height: calc(100% - 76px);
+  gap: 0;
+  width: min(245px, calc(100% - 28px));
+  max-height: max(40px, calc(100% - 76px - var(--dock-height, 0px)));
   overflow-y: auto;
   z-index: 10;
-  pointer-events: none;
+  padding: 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
 }
 
 .control-card {
-  pointer-events: auto;
-  background: var(--bg-panel);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 10px 12px;
-  box-shadow: var(--shadow);
+  padding: 0 0 10px;
 }
 
 .card-title {
@@ -1242,23 +1240,17 @@ body.hud-clean .studio-controls-toggle {
   color: #ffffff;
 }
 
-/* ---- Compact Vertical Bottom-Left Orbit & Zoom HUD ---- */
+/* ---- Camera controls inside the view panel ---- */
 .orbit-hud {
-  position: absolute;
-  left: 14px;
-  bottom: 16px;
-  z-index: 15;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  width: 42px;
+  justify-content: space-between;
+  width: 100%;
   gap: 3px;
-  padding: 5px 4px;
-  border-radius: 12px;
+  padding: 3px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   background: rgba(251, 249, 243, 0.94);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 14px rgba(31, 41, 40, 0.1);
 }
 
 .hud-btn {
@@ -1291,17 +1283,11 @@ body.hud-clean .studio-controls-toggle {
   color: var(--teal-dark);
 }
 
-.hud-btn.is-active {
-  background: var(--teal-dark);
-  border-color: var(--teal-dark);
-  color: #ffffff;
-}
-
 .hud-sep {
-  width: 22px;
-  height: 1px;
+  width: 1px;
+  height: 20px;
   background: var(--border);
-  margin: 1px 0;
+  margin: 0 1px;
 }
 
 /* ---- Floating Bottom-Center CAD Tool Dock ---- */
@@ -1361,6 +1347,7 @@ body.hud-clean .studio-controls-toggle {
 }
 
 .dock-collapse-btn {
+  order: 1;
   appearance: none;
   flex: 0 0 auto;
   border: 1px solid var(--border);
@@ -1602,61 +1589,34 @@ body.hud-clean .studio-controls-toggle {
   color: #166534;
 }
 
-.studio-menu-btn {
-  appearance: none;
-  padding: 4px 8px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: #ffffff;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 10.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.studio-menu-btn:hover,
-.studio-menu-btn.is-open {
-  background: var(--teal-dark);
-  border-color: var(--teal-dark);
-  color: #ffffff;
-}
-
-.studio-menu-popover {
-  position: absolute;
-  top: calc(100% + 4px);
-  right: 10px;
-  left: 10px;
-  z-index: 25;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: #ffffff;
-  box-shadow: 0 10px 26px rgba(31, 41, 40, 0.16);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.studio-menu-popover[hidden] {
-  display: none;
-}
-
 .studio-menu-stats {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 5px 8px;
-  border-radius: 5px;
-  background: #fbf9f3;
-  border: 1px solid #ece7da;
+  margin-top: 6px;
   font-size: 10.5px;
   color: var(--ink-muted);
 }
 
 .studio-menu-stats strong {
   color: var(--ink);
+}
+
+.studio-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.studio-settings[hidden],
+#studioTabPane[hidden] {
+  display: none;
 }
 
 .studio-menu-row {
@@ -2255,17 +2215,34 @@ body.hud-clean .legend-bar {
 }
 
 @media (max-width: 960px) {
+  .dock-collapse-btn {
+    order: -1;
+  }
+
   body {
     overflow: auto;
   }
 
-  .workspace {
-    grid-template-columns: 1fr;
-    grid-template-rows: 62vh auto;
+  .workspace,
+  body.mode-studio .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(220px, 52vh) minmax(280px, 1fr);
+    min-height: calc(100vh - 50px);
+  }
+
+  body.mode-studio .inspector {
+    min-height: 280px;
   }
 
   .inspector {
     border-left: 0;
     border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-height: 500px) {
+  .studio-dock {
+    max-height: 45%;
+    overflow-y: auto;
   }
 }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SyscureCorp - 3B Sanal Ofis</title>
-  <link rel="stylesheet" href="./styles.css?v=20261207b" />
+  <link rel="stylesheet" href="./styles.css?v=20261207d" />
   <script type="importmap">
     {
       "imports": {
@@ -39,7 +39,7 @@
     <div class="viewport-wrap" id="viewportWrap">
       <canvas id="sceneCanvas" aria-label="SyscureCorp 3B sanal ofis görünümü"></canvas>
 
-      <button type="button" class="studio-controls-toggle" id="studioControlsToggle" aria-expanded="false" title="Kamera, etiket ve BT katmanlarını aç/kapat">☰ Görünüm</button>
+      <button type="button" class="studio-controls-toggle" id="studioControlsToggle" aria-expanded="false" aria-controls="floatingControls" title="Kamera, etiket ve BT katmanlarını aç/kapat">☰ Görünüm</button>
 
       <div class="floating-controls" id="floatingControls">
         <section class="control-card" aria-label="Kamera açıları">
@@ -71,20 +71,17 @@
             <div class="it-layer-list" id="itLayerList"></div>
           </details>
         </section>
+
+        <div class="orbit-hud" id="orbitHud" role="toolbar" aria-label="Döndürme ve yakınlaştırma">
+          <button type="button" class="hud-btn hud-icon" id="hudRotateLeft" title="Sola 45° döndür" aria-label="Sola 45° döndür">⟲</button>
+          <button type="button" class="hud-btn hud-icon" id="hudRotateRight" title="Sağa 45° döndür" aria-label="Sağa 45° döndür">⟳</button>
+          <span class="hud-sep" aria-hidden="true"></span>
+          <button type="button" class="hud-btn hud-icon" id="hudZoomIn" title="Yakınlaş" aria-label="Yakınlaş">＋</button>
+          <button type="button" class="hud-btn hud-icon" id="hudZoomOut" title="Uzaklaş" aria-label="Uzaklaş">－</button>
+        </div>
       </div>
 
       <div class="hover-tooltip" id="hoverTooltip" hidden></div>
-
-      <div class="orbit-hud" id="orbitHud" role="toolbar" aria-label="Hızlı kamera kontrolleri">
-        <button type="button" class="hud-btn hud-icon" id="hudRotateLeft" title="Sola 45° döndür">⟲</button>
-        <button type="button" class="hud-btn hud-icon" id="hudRotateRight" title="Sağa 45° döndür">⟳</button>
-        <span class="hud-sep" aria-hidden="true"></span>
-        <button type="button" class="hud-btn hud-icon" id="hudZoomIn" title="Yakınlaş">＋</button>
-        <button type="button" class="hud-btn hud-icon" id="hudZoomOut" title="Uzaklaş">－</button>
-        <span class="hud-sep" aria-hidden="true"></span>
-        <button type="button" class="hud-btn" id="hudTopToggle" title="2B Üstten / 3B Açı geçişi">2B</button>
-        <button type="button" class="hud-btn hud-icon" id="hudResetView" title="Görünümü sıfırla (R)">↺</button>
-      </div>
 
       <div class="studio-wire-banner" id="studioWireBanner" hidden></div>
       <div class="studio-dock" id="studioDock"></div>
@@ -104,12 +101,23 @@
             <h2>Ağ &amp; Ofis</h2>
             <div class="studio-header-right">
               <span class="studio-progress-pill" id="studioProgressBadge">Adım 0/8</span>
-              <button type="button" class="studio-menu-btn" id="studioMenuBtn" aria-expanded="false" aria-controls="studioMenuPopover">⚙ Menü</button>
             </div>
           </div>
 
-          <div class="studio-menu-popover" id="studioMenuPopover" hidden>
-            <div class="studio-menu-stats" id="studioMetrics"></div>
+          <div class="studio-menu-stats" id="studioMetrics" aria-label="Ağ ölçümleri"></div>
+
+          <div id="studioNotice" class="studio-notice" hidden></div>
+        </div>
+
+        <div class="studio-level-tabs studio-tabs-4" id="studioTabs" role="tablist" aria-label="Stüdyo sekmeleri">
+          <button type="button" class="studio-tab is-active" role="tab" id="studioTab-guide" aria-selected="true" aria-controls="studioTabPane" tabindex="0" data-studio-tab="guide">Rehber</button>
+          <button type="button" class="studio-tab" role="tab" id="studioTab-room" aria-selected="false" aria-controls="roomTabPane" tabindex="-1" data-studio-tab="room">Oda</button>
+          <button type="button" class="studio-tab" role="tab" id="studioTab-config" aria-selected="false" aria-controls="studioTabPane" tabindex="-1" data-studio-tab="config">Ayar</button>
+          <button type="button" class="studio-tab" role="tab" id="studioTab-tools" aria-selected="false" aria-controls="studioTabPane" tabindex="-1" data-studio-tab="tools">Paket/CLI</button>
+        </div>
+
+        <div class="inspector-section inspector-detail studio-scroll" id="studioTabPane" role="tabpanel" aria-labelledby="studioTab-guide" tabindex="0">
+          <div class="studio-settings" id="studioSettings" hidden>
             <div class="studio-menu-row">
               <button type="button" class="studio-action-btn is-accent" id="studioDemoBtn">Örnek Ağ</button>
               <button type="button" class="studio-action-btn is-danger" id="studioResetBtn">Boş Bina</button>
@@ -132,20 +140,10 @@
               <button type="button" class="studio-action-btn" id="studioExportBtn">JSON İndir</button>
             </div>
           </div>
-
-          <div id="studioNotice" class="studio-notice" hidden></div>
+          <div id="studioTabBody"></div>
         </div>
 
-        <div class="studio-level-tabs studio-tabs-4" id="studioTabs" role="tablist" aria-label="Stüdyo sekmeleri">
-          <button type="button" class="studio-tab is-active" data-studio-tab="guide">Rehber</button>
-          <button type="button" class="studio-tab" data-studio-tab="room">Oda</button>
-          <button type="button" class="studio-tab" data-studio-tab="config">Ayar</button>
-          <button type="button" class="studio-tab" data-studio-tab="tools">Paket/CLI</button>
-        </div>
-
-        <div class="inspector-section inspector-detail studio-scroll" id="studioTabBody"></div>
-
-        <div class="inspector-section inspector-detail studio-scroll room-tab-pane" id="roomTabPane" hidden>
+        <div class="inspector-section inspector-detail studio-scroll room-tab-pane" id="roomTabPane" role="tabpanel" aria-labelledby="studioTab-room" tabindex="0" hidden>
           <div class="room-search-block">
             <label class="search-label" for="searchInput">Kişi, Birim veya Oda Ara</label>
             <div class="search-box">
@@ -178,6 +176,6 @@
     </aside>
   </main>
 
-  <script type="module" src="./viewer.js?v=20261207b"></script>
+  <script type="module" src="./viewer.js?v=20261207d"></script>
 </body>
 </html>
