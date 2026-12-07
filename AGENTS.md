@@ -32,3 +32,9 @@ Bir araçtan diğerine (ör. Codex ↔ Gemini) geçildiğinde bağlamın eksiksi
 2. **Sohbette karar bırakma:** Alınan her karar, yeni açık konu veya kapanan madde mutlaka ilgili yetkili belgeye ve [Çalışma Planı](<00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) belgesine işlenir.
 3. **Çalışma Planını güncel tut:** Görev bitiminde (veya büyük bir adımdan sonra) [Çalışma Planı](<00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) içindeki `Son güncelleme`, `Şimdiki hedef`, `Durum`, `Aşamalar` ve `Açık konular` bölümlerini güncelle.
 4. **Bağlantı doğrulaması:** Dosya adı, yolu veya çapraz referans değiştirildiyse tüm Markdown bağlantılarının geçerli olduğunu doğrula.
+
+### Kota kesintisinde devam
+
+- İşi yürüten ajan, anlamlı bir adım bittiğinde [Çalışma Planı](<00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) içindeki **Aktif devir notu** bölümünü günceller. Burada tarih, işi yürüten ajan, mevcut alt görev, son doğrulanan sonuç, bekleyen kontrol ve ilk devam adımı yer alır. Sıradaki ajan aynı notu günceller.
+- Yeni ajan, başlangıç belgelerini okuduktan sonra aynı çalışma klasöründe `git status --short --branch --untracked-files=all`, `git log -1 --oneline` ve `git diff HEAD` ile kayıtlı durumu karşılaştırır. Git'in henüz izlemediği görev dosyalarını ayrıca açar. Kota aniden dolmuşsa son devir notu ile diskteki iş arasındaki farkı belirleyip mevcut değişiklikleri koruyarak devam eder.
+- Kullanıcının belirlediği ajan aktif işi yürütür. İncelemeye devredildiğinde, inceleyen ajan kontrollerini güncel dosyalarda tekrarlar. Önceki bulguları düzeltilmiş veya hâlâ geçerli saymadan önce doğrular.

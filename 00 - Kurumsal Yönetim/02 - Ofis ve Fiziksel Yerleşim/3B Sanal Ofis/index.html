@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SyscureCorp - 3B Sanal Ofis Yerleşim Taslağı</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <title>SyscureCorp - 3B Sanal Ofis</title>
+  <link rel="stylesheet" href="./styles.css?v=20261207b" />
   <script type="importmap">
     {
       "imports": {
@@ -14,25 +14,23 @@
     }
   </script>
 </head>
-<body>
+<body class="mode-studio">
   <div class="top-stripe" aria-hidden="true"></div>
 
   <header class="topbar" id="topbar">
     <div class="topbar-brand">
-      <div class="brand-kicker">
-        <span class="brand-name">SYSCURECORP</span>
-        <span class="brand-rule" aria-hidden="true"></span>
-        <span class="brand-sub">OFİS VE FİZİKSEL YERLEŞİM</span>
-      </div>
-      <h1 class="brand-title">3B Sanal Ofis Yerleşim Taslağı</h1>
+      <span class="brand-name">SYSCURECORP</span>
+      <span class="brand-sep" aria-hidden="true">·</span>
+      <h1 class="brand-title">3B Sanal Ofis</h1>
     </div>
 
     <div class="topbar-right">
-      <span class="stage-badge" id="stageBadge">SYSCURECORP — AŞAMA 3 / ÖLÇEKSİZ ŞEMATİK 3B TASLAK</span>
-      <div class="stats-strip" id="statsStrip" aria-label="Özet sayılar">
-        <div class="stat-item"><strong id="statPeople">44</strong><span>Çalışan</span></div>
-        <div class="stat-item"><strong id="statUnits">24</strong><span>Birim</span></div>
-        <div class="stat-item"><strong id="statRooms">29</strong><span>Oda</span></div>
+      <div class="stats-inline" id="statsStrip" aria-label="Özet sayılar">
+        <span><strong id="statPeople">44</strong> Çalışan</span>
+        <span class="stats-dot" aria-hidden="true">·</span>
+        <span><strong id="statUnits">24</strong> Birim</span>
+        <span class="stats-dot" aria-hidden="true">·</span>
+        <span><strong id="statRooms">29</strong> Oda</span>
       </div>
     </div>
   </header>
@@ -41,19 +39,9 @@
     <div class="viewport-wrap" id="viewportWrap">
       <canvas id="sceneCanvas" aria-label="SyscureCorp 3B sanal ofis görünümü"></canvas>
 
-      <div class="floating-controls" id="floatingControls">
-        <section class="control-card" aria-label="Gezinme modu">
-          <div class="card-title-row">
-            <span class="card-title">Gezinme Modu</span>
-            <button type="button" class="mini-reset-btn" id="resetViewBtn" title="Görünümü sıfırla (R)">Sıfırla</button>
-          </div>
-          <div class="mode-segment" id="navModeButtons" role="group" aria-label="Fare veya trackpad modu">
-            <button type="button" class="mode-btn is-active" data-nav-mode="rotate">Döndür</button>
-            <button type="button" class="mode-btn" data-nav-mode="pan">Kaydır</button>
-          </div>
-          <div class="nav-micro-hint">Space: Geçici kaydır · WASD/Ok: Yürü · Çift tık: Odaklan</div>
-        </section>
+      <button type="button" class="studio-controls-toggle" id="studioControlsToggle" aria-expanded="false" title="Kamera, etiket ve BT katmanlarını aç/kapat">☰ Görünüm</button>
 
+      <div class="floating-controls" id="floatingControls">
         <section class="control-card" aria-label="Kamera açıları">
           <div class="card-title">Kamera Açıları</div>
           <div class="preset-grid" id="presetButtons">
@@ -65,24 +53,16 @@
           </div>
         </section>
 
-        <section class="control-card" aria-label="Katmanlar">
+        <section class="control-card" aria-label="Görünüm ve BT katmanları">
           <div class="card-title">Katmanlar</div>
-          <label class="layer-toggle">
-            <input type="checkbox" id="layerShell" checked />
-            <span>Kabuk ve Odalar</span>
-          </label>
-          <label class="layer-toggle">
-            <input type="checkbox" id="layerFurniture" checked />
-            <span>Mobilya ve İsimli Masalar</span>
-          </label>
           <label class="layer-toggle">
             <input type="checkbox" id="layerLabels" checked />
             <span>Etiketler</span>
           </label>
 
-          <details class="it-layers-box" id="itLayersBox" open>
+          <details class="it-layers-box" id="itLayersBox">
             <summary class="it-layers-summary">
-              <span>BT Hizmet Katmanları (Taslak)</span>
+              <span>BT Katmanları (Taslak)</span>
             </summary>
             <div class="it-layers-toolbar">
               <span class="it-draft-note">Şematik önizleme</span>
@@ -93,15 +73,21 @@
         </section>
       </div>
 
-      <div class="legend-bar" id="legendBar" aria-label="Mahremiyet ve alan göstergesi">
-        <span class="legend-item"><i class="swatch swatch-open"></i>Açık çalışma alanı</span>
-        <span class="legend-item"><i class="swatch swatch-semi"></i>Yarı açık / Yönetici &amp; Toplantı</span>
-        <span class="legend-item"><i class="swatch swatch-closed"></i>Kapalı / Mahremiyet odası</span>
-        <span class="legend-item"><i class="swatch swatch-restricted"></i>Kısıtlı teknik hacim (Sistem odası)</span>
-        <span class="legend-note" id="scaleNote">Ölçeksiz şematik taslak (2000:909)</span>
+      <div class="hover-tooltip" id="hoverTooltip" hidden></div>
+
+      <div class="orbit-hud" id="orbitHud" role="toolbar" aria-label="Hızlı kamera kontrolleri">
+        <button type="button" class="hud-btn hud-icon" id="hudRotateLeft" title="Sola 45° döndür">⟲</button>
+        <button type="button" class="hud-btn hud-icon" id="hudRotateRight" title="Sağa 45° döndür">⟳</button>
+        <span class="hud-sep" aria-hidden="true"></span>
+        <button type="button" class="hud-btn hud-icon" id="hudZoomIn" title="Yakınlaş">＋</button>
+        <button type="button" class="hud-btn hud-icon" id="hudZoomOut" title="Uzaklaş">－</button>
+        <span class="hud-sep" aria-hidden="true"></span>
+        <button type="button" class="hud-btn" id="hudTopToggle" title="2B Üstten / 3B Açı geçişi">2B</button>
+        <button type="button" class="hud-btn hud-icon" id="hudResetView" title="Görünümü sıfırla (R)">↺</button>
       </div>
 
-      <div class="hover-tooltip" id="hoverTooltip" hidden></div>
+      <div class="studio-wire-banner" id="studioWireBanner" hidden></div>
+      <div class="studio-dock" id="studioDock"></div>
 
       <div class="load-overlay" id="loadOverlay">
         <div class="load-box">
@@ -111,30 +97,76 @@
       </div>
     </div>
 
-    <aside class="inspector" id="inspectorPanel" aria-label="Arama ve ayrıntı paneli">
-      <div class="inspector-section">
-        <label class="search-label" for="searchInput">Kişi, Birim veya Oda Ara</label>
-        <div class="search-box">
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Örn. Cem Aydın, DEP-011, Sistem odası…"
-            autocomplete="off"
-          />
-        </div>
-        <div class="search-results" id="searchResults" hidden></div>
-      </div>
+    <aside class="inspector" id="inspectorPanel" aria-label="Ağ ve ofis paneli">
+      <div id="studioInspector" class="studio-inspector">
+        <div class="studio-compact-header">
+          <div class="studio-title-row">
+            <h2>Ağ &amp; Ofis</h2>
+            <div class="studio-header-right">
+              <span class="studio-progress-pill" id="studioProgressBadge">Adım 0/8</span>
+              <button type="button" class="studio-menu-btn" id="studioMenuBtn" aria-expanded="false" aria-controls="studioMenuPopover">⚙ Menü</button>
+            </div>
+          </div>
 
-      <div class="inspector-section inspector-detail" id="detailContent">
-        <div class="empty-state">
-          <h2>Seçim Yapılmadı</h2>
-          <p>
-            Bir <strong>çalışma masasına</strong> veya <strong>odaya</strong> tıklayarak personel/birim bilgilerini
-            görüntüleyebilir ve ilgili Markdown dosyasına geçebilirsiniz.
-          </p>
-          <p class="hint-controls">
-            <strong>Gezinme:</strong> Döndür/Kaydır modu (veya Space) · İki parmakla yakınlaş · WASD / Ok tuşları ile yürü · Q/E ile dön · Çift tıkla odaya/masaya odaklan · R ile sıfırla.
-          </p>
+          <div class="studio-menu-popover" id="studioMenuPopover" hidden>
+            <div class="studio-menu-stats" id="studioMetrics"></div>
+            <div class="studio-menu-row">
+              <button type="button" class="studio-action-btn is-accent" id="studioDemoBtn">Örnek Ağ</button>
+              <button type="button" class="studio-action-btn is-danger" id="studioResetBtn">Boş Bina</button>
+            </div>
+            <div class="studio-menu-group">
+              <span class="studio-menu-label">Ölçek</span>
+              <div class="studio-scale-row" role="group" aria-label="Bina ölçeği">
+                <button type="button" class="scale-btn is-active" data-scale="standard">44m×20m</button>
+                <button type="button" class="scale-btn" data-scale="campus">85m×39m</button>
+              </div>
+            </div>
+            <div class="studio-menu-group">
+              <span class="studio-menu-label">Wi-Fi</span>
+              <div class="studio-rf-row" role="group" aria-label="Wi-Fi frekans bandı">
+                <button type="button" class="rf-btn is-active" data-rf-band="5ghz">5 GHz</button>
+                <button type="button" class="rf-btn" data-rf-band="24ghz">2.4 GHz</button>
+              </div>
+            </div>
+            <div class="studio-menu-row">
+              <button type="button" class="studio-action-btn" id="studioExportBtn">JSON İndir</button>
+            </div>
+          </div>
+
+          <div id="studioNotice" class="studio-notice" hidden></div>
+        </div>
+
+        <div class="studio-level-tabs studio-tabs-4" id="studioTabs" role="tablist" aria-label="Stüdyo sekmeleri">
+          <button type="button" class="studio-tab is-active" data-studio-tab="guide">Rehber</button>
+          <button type="button" class="studio-tab" data-studio-tab="room">Oda</button>
+          <button type="button" class="studio-tab" data-studio-tab="config">Ayar</button>
+          <button type="button" class="studio-tab" data-studio-tab="tools">Paket/CLI</button>
+        </div>
+
+        <div class="inspector-section inspector-detail studio-scroll" id="studioTabBody"></div>
+
+        <div class="inspector-section inspector-detail studio-scroll room-tab-pane" id="roomTabPane" hidden>
+          <div class="room-search-block">
+            <label class="search-label" for="searchInput">Kişi, Birim veya Oda Ara</label>
+            <div class="search-box">
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Örn. Cem Aydın, DEP-011, Sistem odası…"
+                autocomplete="off"
+              />
+            </div>
+            <div class="search-results" id="searchResults" hidden></div>
+          </div>
+          <div id="detailContent" class="room-detail-live">
+            <div class="empty-state">
+              <h2>Oda veya Masa Seçin</h2>
+              <p>
+                <strong>Seç</strong> aracıyla bir masaya veya odaya tıklayarak personel/birim profilini ve Markdown belgesini görüntüleyin.
+              </p>
+            </div>
+          </div>
+          <div id="roomAdvisorSlot"></div>
         </div>
       </div>
 
@@ -146,6 +178,6 @@
     </aside>
   </main>
 
-  <script type="module" src="./viewer.js"></script>
+  <script type="module" src="./viewer.js?v=20261207b"></script>
 </body>
 </html>

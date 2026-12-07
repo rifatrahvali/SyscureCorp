@@ -1,6 +1,6 @@
 # 00 - BT Hizmet Kapsamı ve Öncelik Sırası
 
-**Son güncelleme:** 06.12.2026
+**Son güncelleme:** 07.12.2026
 **Üst birim:** [DIR-007 - Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 Bu belge, Aşama 4 kapsamındaki BT hizmet kapsamını (#7), 5 katmanlı öncelik sırasını, departman bazlı öğrenme ve tasarım sırasını, klasör yapısını ve Aşama 5 ilk deneme adayını tanımlayan tek kaynaktır.
@@ -39,6 +39,14 @@ Aşama 4 boyunca 6 BT departmanı alttan üste **"Öğren -> Tasarla -> Dene"** 
 ### Yayınlanan rehberler
 
 - [01 - Ağ Departmanı ve Temel Kavramlar](<Öğrenme Rehberleri/01 - Ağ Departmanı ve Temel Kavramlar.md>) ([DEP-013 - Ağ ve İletişim Altyapısı](<../03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), Modül 1A tamamlandı)
+
+## Öğrenme ve Uygulama Yöntemi
+
+07.12.2026 tarihinde güncellenen yaklaşım, sadeleştirilmiş etkileşimli **3B Ağ Mühendisliği Stüdyosu** ile yazılı rehberleri ve harici lab kılavuzlarını birlikte kullanır:
+
+- **3B Sanal Ofis ve Sadeleştirilmiş Ağ Mühendisliği Stüdyosu:** [3B Sanal Ofis Görüntüleyici](<../../00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>) içinde hem sade ofis haritası, yerleşik Markdown belge okuyucu (`belge.html`) ve 5 katmanlı BT hizmet önizlemesi hem de karmaşasız rehberli 3B Ağ Mühendisliği Stüdyosu (`network-engine.js`, `build-studio.js`) yer alır. İkincil araçlar açılır `Menü` çekmecesinde toplanır, uyarılar varsayılan olarak daraltılır ve aktif adım kartı rehberlik eder; 3 slotlu masa yerleşimi, 1U kabin hizalama, VoIP zincirleme (Voice VLAN 50), kablosuz DECT (45m / 7W PoE), VLSM/DHCP, ACL paket testi ve sanal Cisco IOS-XE CLI tarayıcıda canlı denenebilir. Kurulum sonrası gerçek cihaz envanteri Aşama 3 - Çıktı 2 kapsamında aynı 3B modele işlenir.
+- **Adım Adım Öğrenme Rehberleri:** `Öğrenme Rehberleri/` altında her departman turu için Network 101 temelinden Cisco referanslı kurumsal mimariye (CCNA/CCNP ve ANSI/TIA-568 ilkeleri) uzanan sade anlatım, açıklayıcı SVG diyagramları ve "Derin teknik ek" bölümleri hazırlanır.
+- **Harici Lab Uygulaması (`Deney Kılavuzları/`):** İleri düzey cihaz yapılandırması ve gerçek ekipman/sanallaştırma pratikleri kullanıcının seçeceği harici lab ortamında (ör. Cisco Packet Tracer veya VM laboratuvarı) `Deney Kılavuzları/` belgeleri eşliğinde yürütülür.
 
 ## Aşama 5 ilk deneme (pilot) adayı
 

@@ -5,8 +5,16 @@ import {
   extractDocSummary,
   resolveDocRequest,
   toDocViewerHref,
-} from './markdown.js';
-import { IT_LAYER_DEFS, createItLayersController } from './it-layers.js';
+} from './markdown.js?v=20261207b';
+import { IT_LAYER_DEFS, createItLayersController } from './it-layers.js?v=20261207b';
+import {
+  HARDWARE_CATALOG,
+  FAULT_SCENARIOS,
+  PALETTE_GROUPS,
+  GUIDED_STEP_META,
+  getRoomEngineeringProfile,
+  createBuildStudio,
+} from './build-studio.js?v=20261207b';
 
 const SCENE_URL = './ofis-sahnesi.json';
 
@@ -60,8 +68,6 @@ const detailContent = document.getElementById('detailContent');
 const searchInput = document.getElementById('searchInput');
 const searchResults = document.getElementById('searchResults');
 
-const layerShellInput = document.getElementById('layerShell');
-const layerFurnitureInput = document.getElementById('layerFurniture');
 const layerLabelsInput = document.getElementById('layerLabels');
 
 const renderer = new THREE.WebGLRenderer({
@@ -83,12 +89,13 @@ scene.fog = new THREE.Fog(PALETTE.bg, 2600, 5200);
 const camera = new THREE.PerspectiveCamera(36, 1, 10, 8000);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.dampingFactor = 0.08;
+controls.dampingFactor = 0.06;
 controls.screenSpacePanning = false;
-controls.rotateSpeed = 0.65;
+controls.rotateSpeed = 0.52;
 controls.panSpeed = 0.85;
-controls.zoomSpeed = 0.85;
+controls.zoomSpeed = 0.72;
 controls.maxPolarAngle = Math.PI * 0.46;
+controls.minPolarAngle = 0.08;
 controls.minDistance = 120;
 controls.maxDistance = 2600;
 
@@ -114,8 +121,16 @@ let hoveredEntry = null;
 let cameraAnim = null;
 let activeDetailSeq = 0;
 let itLayersCtrl = null;
+let studioCtrl = null;
+let studioFloorPlane = null;
+let topViewActive = false;
 let navMode = 'rotate';
 let spacePanActive = false;
+let altOrbitActive = false;
+let studioControlsOpen = false;
+let studioMenuOpen = false;
+let studioDockCollapsed = false;
+let toolsSubTab = 'packet';
 let lastFrameTime = performance.now();
 const pressedKeys = new Set();
 const docCache = new Map();
@@ -778,6 +793,10 @@ function buildDesks(desks, footprint) {
       14.5
     );
     sprite.position.set(pos.x, 38, pos.z - 2);
+    sprite.userData = {
+      origPos: sprite.position.clone(),
+      origScale: sprite.scale.clone(),
+    };
     deskLabelsGroup.add(sprite);
   }
 }
@@ -833,6 +852,11 @@ function buildFixtures(fixtures, footprint) {
         13
       );
       tag.position.set(pos.x, rackH + 13, pos.z);
+      tag.userData = {
+        isRackLabel: true,
+        origPos: tag.position.clone(),
+        origScale: tag.scale.clone(),
+      };
       deskLabelsGroup.add(tag);
       continue;
     }
@@ -1245,6 +1269,8 @@ function applyPreset(name, instant = false) {
   if (!sceneData) return;
   const presets = getPresets(sceneData.meta.footprint);
   const preset = presets[name] || presets.overview;
+  topViewActive = name === 'top';
+  updateHudTopToggle();
   document.querySelectorAll('.preset-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.preset === name);
   });
@@ -1309,16 +1335,23 @@ function setupSearch() {
         const id = btn.getAttribute('data-id');
         if (kind === 'desk') {
           selectDesk(id, true);
+          const d = sceneData?.desks.find((x) => x.id === id);
+          if (d && studioCtrl) studioCtrl.uiState.selectedRoomId = d.roomId;
         } else {
           selectRoom(id, true);
+          if (studioCtrl) studioCtrl.uiState.selectedRoomId = id;
+        }
+        if (studioCtrl) {
+          studioCtrl.setActiveTab('room');
+          renderStudioUI();
         }
         searchResults.hidden = true;
       });
     });
   };
 
-  searchInput.addEventListener('input', () => buildResults(searchInput.value));
-  searchInput.addEventListener('focus', () => {
+  searchInput?.addEventListener('input', () => buildResults(searchInput.value));
+  searchInput?.addEventListener('focus', () => {
     if (searchInput.value.trim()) buildResults(searchInput.value);
   });
 }
@@ -1335,15 +1368,35 @@ function setupPicking() {
 
   const findHit = () => {
     raycaster.setFromCamera(pointer, camera);
+    if (studioCtrl && studioCtrl.studioPickables.length > 0) {
+      const sHits = raycaster.intersectObjects(studioCtrl.studioPickables, false);
+      if (sHits.length > 0) {
+        const h = sHits[0];
+        return {
+          pickType: 'studio-obj',
+          studioPick: h.object.userData.studioPick,
+          studioId: h.object.userData.id,
+          roomId: h.object.userData.roomId || null,
+          label: h.object.userData.label,
+          point: h.point,
+        };
+      }
+    }
     const hits = raycaster.intersectObjects(pickables, false);
     for (const h of hits) {
       if (h.object.userData?.pickType === 'desk' && furnitureGroup.visible) {
-        return h.object.userData;
+        return { ...h.object.userData, point: h.point };
       }
     }
     for (const h of hits) {
       if (h.object.userData?.pickType === 'room' && shellGroup.visible) {
-        return h.object.userData;
+        return { ...h.object.userData, point: h.point };
+      }
+    }
+    if (studioFloorPlane) {
+      const fHits = raycaster.intersectObject(studioFloorPlane, false);
+      if (fHits.length > 0) {
+        return { pickType: 'floor', point: fHits[0].point };
       }
     }
     return null;
@@ -1351,6 +1404,10 @@ function setupPicking() {
 
   renderer.domElement.addEventListener('pointerdown', (ev) => {
     downPos = { x: ev.clientX, y: ev.clientY };
+    if (ev.altKey !== altOrbitActive) {
+      altOrbitActive = ev.altKey;
+      applyEffectivePointerMode();
+    }
   });
 
   renderer.domElement.addEventListener('pointermove', (ev) => {
@@ -1360,15 +1417,48 @@ function setupPicking() {
 
     if (!hit) {
       hoverTooltip.hidden = true;
+      hoverTooltip.classList.remove('is-valid', 'is-invalid');
+      if (studioCtrl) studioCtrl.clearGhostPreview();
       renderer.domElement.style.cursor = spacePanActive || navMode === 'pan' ? 'move' : 'grab';
       return;
     }
 
-    renderer.domElement.style.cursor = 'pointer';
-    if (hit.pickType === 'desk') {
-      hoverTooltip.innerHTML = `<strong>${escapeHtml(hit.desk.code)} - ${escapeHtml(hit.desk.name)}</strong><small>${escapeHtml(hit.desk.unitCode)} - ${escapeHtml(hit.desk.unitName)}</small>`;
-    } else {
-      hoverTooltip.innerHTML = `<strong>${escapeHtml(hit.room.name)}</strong><small>${escapeHtml(hit.room.category)}</small>`;
+    hoverTooltip.classList.remove('is-valid', 'is-invalid');
+    if (studioCtrl && sceneData) {
+      const fp = sceneData.meta.footprint;
+      const svgX = hit.point.x + fp.width / 2;
+      const svgY = hit.point.z + fp.height / 2;
+      const ghost = studioCtrl.updateGhostPreview({
+        pickType: hit.pickType,
+        deskId: hit.desk?.id || null,
+        roomId: hit.room?.id || hit.desk?.roomId || hit.roomId || null,
+        svgX,
+        svgY,
+      });
+
+      if (ghost.show) {
+        hoverTooltip.classList.add(ghost.valid ? 'is-valid' : 'is-invalid');
+        renderer.domElement.style.cursor = ghost.valid ? 'crosshair' : 'not-allowed';
+        hoverTooltip.innerHTML = ghost.valid
+          ? `<strong>${escapeHtml(ghost.labelTr)}</strong>`
+          : `<strong>Yerleştirilemez</strong><small>${escapeHtml(ghost.reasonTr)}</small>`;
+      } else {
+        renderer.domElement.style.cursor = studioCtrl.uiState.activeTool === 'select' ? 'pointer' : 'crosshair';
+        const toolId = studioCtrl.uiState.activeTool;
+        let toolLabel = toolId === 'select' ? 'Seç' : toolId === 'erase' ? 'Sil' : toolId;
+        for (const grp of PALETTE_GROUPS) {
+          const found = grp.tools.find((t) => t.id === toolId);
+          if (found) {
+            toolLabel = found.label;
+            break;
+          }
+        }
+        let targetLabel = 'Koridor / Zemin';
+        if (hit.pickType === 'desk') targetLabel = `${hit.desk.code} - ${hit.desk.name}`;
+        else if (hit.pickType === 'room') targetLabel = hit.room.name;
+        else if (hit.pickType === 'studio-obj') targetLabel = hit.label;
+        hoverTooltip.innerHTML = `<strong>${escapeHtml(targetLabel)}</strong><small>${toolId === 'select' ? 'Bilgi veya ayar için tıkla' : `Araç: ${escapeHtml(toolLabel)}`}</small>`;
+      }
     }
 
     const left = Math.min(ev.clientX - rect.left + 14, rect.width - 260);
@@ -1380,42 +1470,130 @@ function setupPicking() {
 
   renderer.domElement.addEventListener('pointerleave', () => {
     hoverTooltip.hidden = true;
+    hoverTooltip.classList.remove('is-valid', 'is-invalid');
     hoveredEntry = null;
+    if (studioCtrl) studioCtrl.clearGhostPreview();
   });
 
   renderer.domElement.addEventListener('pointerup', (ev) => {
+    if (ev.button !== 0) return;
     const moved = Math.hypot(ev.clientX - downPos.x, ev.clientY - downPos.y);
-    if (moved > 5) return;
+    if (moved > 6) return;
     updatePointer(ev);
     const hit = findHit();
-    if (!hit) return;
-    if (hit.pickType === 'desk') {
-      selectDesk(hit.desk.id, false);
-    } else if (hit.pickType === 'room') {
-      selectRoom(hit.room.id, false);
+    if (!hit || !studioCtrl || !sceneData) return;
+
+    const fp = sceneData.meta.footprint;
+    const svgX = hit.point.x + fp.width / 2;
+    const svgY = hit.point.z + fp.height / 2;
+    const activeTool = studioCtrl.uiState.activeTool;
+
+    studioCtrl.handleSceneClick({
+      pickType: hit.pickType,
+      deskId: hit.desk?.id || null,
+      roomId: hit.room?.id || hit.desk?.roomId || hit.roomId || null,
+      studioPick: hit.studioPick || null,
+      studioId: hit.studioId || null,
+      svgX,
+      svgY,
+    });
+
+    if (activeTool === 'select') {
+      if (hit.studioPick === 'node' || hit.studioPick === 'link') {
+        studioCtrl.setActiveTab('config');
+      } else if (hit.pickType === 'desk' && hit.desk) {
+        selectDesk(hit.desk.id, false);
+        studioCtrl.setActiveTab('room');
+      } else if (hit.pickType === 'room' && hit.room) {
+        selectRoom(hit.room.id, false);
+        studioCtrl.setActiveTab('room');
+      }
     }
+    renderStudioUI();
   });
 
   renderer.domElement.addEventListener('dblclick', (ev) => {
     updatePointer(ev);
     const hit = findHit();
-    if (!hit) return;
-    if (hit.pickType === 'desk') {
+    if (!hit || !sceneData) return;
+    if (hit.pickType === 'desk' && hit.desk) {
       selectDesk(hit.desk.id, true);
-    } else if (hit.pickType === 'room') {
+      if (studioCtrl) {
+        studioCtrl.uiState.selectedRoomId = hit.desk.roomId;
+        renderStudioUI();
+      }
+    } else if (hit.pickType === 'room' && hit.room) {
       selectRoom(hit.room.id, true);
+      if (studioCtrl) {
+        studioCtrl.uiState.selectedRoomId = hit.room.id;
+        renderStudioUI();
+      }
+    } else if (hit.point) {
+      const fp = sceneData.meta.footprint;
+      focusWorldSvgPoint(hit.point.x + fp.width / 2, hit.point.z + fp.height / 2);
     }
   });
 }
 
 function applyEffectivePointerMode() {
-  const panPrimary = navMode === 'pan' || spacePanActive;
+  const panPrimary = !altOrbitActive && (navMode === 'pan' || spacePanActive);
   controls.mouseButtons.LEFT = panPrimary ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
   controls.mouseButtons.RIGHT = panPrimary ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN;
   controls.touches.ONE = panPrimary ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
   if (!hoveredEntry) {
     renderer.domElement.style.cursor = panPrimary ? 'move' : 'grab';
   }
+}
+
+function orbitYawBy(deg) {
+  const target = controls.target.clone();
+  const offset = camera.position.clone().sub(target);
+  const rad = THREE.MathUtils.degToRad(deg);
+  offset.applyAxisAngle(WORLD_UP, rad);
+  topViewActive = false;
+  updateHudTopToggle();
+  animateCameraTo(target.clone().add(offset), target);
+}
+
+function zoomByFactor(factor) {
+  const target = controls.target.clone();
+  const offset = camera.position.clone().sub(target);
+  const nextLen = THREE.MathUtils.clamp(offset.length() * factor, controls.minDistance, controls.maxDistance);
+  offset.setLength(nextLen);
+  animateCameraTo(target.clone().add(offset), target);
+}
+
+function updateHudTopToggle() {
+  const btn = document.getElementById('hudTopToggle');
+  if (btn) {
+    btn.textContent = topViewActive ? '3B' : '2B';
+    btn.classList.toggle('is-active', topViewActive);
+  }
+}
+
+function toggleTopView() {
+  topViewActive = !topViewActive;
+  const target = controls.target.clone();
+  if (topViewActive) {
+    animateCameraTo(new THREE.Vector3(target.x, 1550, target.z + 24), target);
+  } else {
+    animateCameraTo(new THREE.Vector3(target.x + 190, 420, target.z + 440), target);
+  }
+  updateHudTopToggle();
+}
+
+function focusWorldSvgPoint(svgX, svgY) {
+  if (!sceneData) return;
+  const pos = toWorld(svgX, svgY, sceneData.meta.footprint);
+  topViewActive = false;
+  updateHudTopToggle();
+  animateCameraTo(new THREE.Vector3(pos.x + 150, 290, pos.z + 290), new THREE.Vector3(pos.x, 22, pos.z));
+}
+
+function focusRoomById(roomId) {
+  const room = roomById.get(roomId);
+  if (!room || !sceneData) return;
+  focusWorldSvgPoint(room.rect.x + room.rect.w / 2, room.rect.y + room.rect.h / 2);
 }
 
 function setNavMode(mode) {
@@ -1434,13 +1612,26 @@ function isTypingTarget(target) {
 }
 
 function setupKeyboardAndPointerModes() {
-  document.querySelectorAll('.mode-btn').forEach((btn) => {
-    btn.addEventListener('click', () => setNavMode(btn.dataset.navMode));
+  document.getElementById('hudRotateLeft')?.addEventListener('click', () => orbitYawBy(45));
+  document.getElementById('hudRotateRight')?.addEventListener('click', () => orbitYawBy(-45));
+  document.getElementById('hudZoomIn')?.addEventListener('click', () => zoomByFactor(0.76));
+  document.getElementById('hudZoomOut')?.addEventListener('click', () => zoomByFactor(1.32));
+  document.getElementById('hudTopToggle')?.addEventListener('click', () => toggleTopView());
+  document.getElementById('hudResetView')?.addEventListener('click', () => {
+    topViewActive = false;
+    updateHudTopToggle();
+    applyPreset('overview');
   });
 
-  const resetBtn = document.getElementById('resetViewBtn');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => applyPreset('overview'));
+  const controlsToggleBtn = document.getElementById('studioControlsToggle');
+  const floatingControlsEl = document.getElementById('floatingControls');
+  if (controlsToggleBtn && floatingControlsEl) {
+    controlsToggleBtn.addEventListener('click', () => {
+      studioControlsOpen = !studioControlsOpen;
+      floatingControlsEl.classList.toggle('is-open', studioControlsOpen);
+      controlsToggleBtn.classList.toggle('is-open', studioControlsOpen);
+      controlsToggleBtn.setAttribute('aria-expanded', studioControlsOpen ? 'true' : 'false');
+    });
   }
 
   controls.addEventListener('start', () => {
@@ -1469,6 +1660,12 @@ function setupKeyboardAndPointerModes() {
   ]);
 
   window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Alt' && !altOrbitActive) {
+      altOrbitActive = true;
+      applyEffectivePointerMode();
+      return;
+    }
+
     if (ev.metaKey || ev.ctrlKey || ev.altKey || isTypingTarget(ev.target)) {
       return;
     }
@@ -1485,6 +1682,17 @@ function setupKeyboardAndPointerModes() {
       return;
     }
 
+    if (ev.code === 'Escape') {
+      if (studioMenuOpen) {
+        setStudioMenuOpen(false);
+        return;
+      }
+      if (studioCtrl?.cancelPendingWire()) {
+        renderStudioUI();
+        return;
+      }
+    }
+
     if (ev.code === 'KeyR' && !ev.repeat) {
       applyPreset('overview');
       return;
@@ -1498,6 +1706,10 @@ function setupKeyboardAndPointerModes() {
   });
 
   window.addEventListener('keyup', (ev) => {
+    if (ev.key === 'Alt' && altOrbitActive) {
+      altOrbitActive = false;
+      applyEffectivePointerMode();
+    }
     if (ev.code === 'Space' && spacePanActive) {
       spacePanActive = false;
       applyEffectivePointerMode();
@@ -1507,8 +1719,9 @@ function setupKeyboardAndPointerModes() {
 
   window.addEventListener('blur', () => {
     pressedKeys.clear();
-    if (spacePanActive) {
+    if (spacePanActive || altOrbitActive) {
       spacePanActive = false;
+      altOrbitActive = false;
       applyEffectivePointerMode();
     }
   });
@@ -1577,20 +1790,14 @@ function setupControls() {
     btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
   });
 
-  layerShellInput.addEventListener('change', () => {
-    shellGroup.visible = layerShellInput.checked;
-  });
-  layerFurnitureInput.addEventListener('change', () => {
-    furnitureGroup.visible = layerFurnitureInput.checked;
-  });
-  layerLabelsInput.addEventListener('change', () => {
+  layerLabelsInput?.addEventListener('change', () => {
     labelsGroup.visible = layerLabelsInput.checked;
   });
 
   const labelMode = params.get('labels');
   if (labelMode === 'none') {
     labelsGroup.visible = false;
-    layerLabelsInput.checked = false;
+    if (layerLabelsInput) layerLabelsInput.checked = false;
   } else if (labelMode === 'rooms') {
     deskLabelsGroup.visible = false;
   }
@@ -1598,6 +1805,10 @@ function setupControls() {
 
 function renderItLayerDetail(layerId) {
   if (!itLayersCtrl) return;
+  if (studioCtrl) {
+    studioCtrl.setActiveTab('room');
+    renderStudioUI();
+  }
   const info = itLayersCtrl.getLayerInfo(layerId);
   if (!info) return;
 
@@ -1764,6 +1975,880 @@ function handleResize() {
   renderer.setSize(w, h, false);
 }
 
+function setDeskLabelsMode(isStudio) {
+  for (const sprite of deskLabelsGroup.children) {
+    const u = sprite.userData;
+    if (!u || !u.origPos || !u.origScale) continue;
+    if (u.isRackLabel) {
+      if (isStudio) {
+        sprite.position.set(u.origPos.x, u.origPos.y + 18, u.origPos.z);
+        sprite.scale.copy(u.origScale).multiplyScalar(0.72);
+      } else {
+        sprite.position.copy(u.origPos);
+        sprite.scale.copy(u.origScale);
+      }
+      continue;
+    }
+    if (isStudio) {
+      sprite.position.set(u.origPos.x, 12, u.origPos.z + 22);
+      sprite.scale.copy(u.origScale).multiplyScalar(0.62);
+    } else {
+      sprite.position.copy(u.origPos);
+      sprite.scale.copy(u.origScale);
+    }
+  }
+}
+
+function setStudioMenuOpen(open) {
+  studioMenuOpen = Boolean(open);
+  const pop = document.getElementById('studioMenuPopover');
+  const btn = document.getElementById('studioMenuBtn');
+  if (pop) pop.hidden = !studioMenuOpen;
+  if (btn) {
+    btn.classList.toggle('is-open', studioMenuOpen);
+    btn.setAttribute('aria-expanded', studioMenuOpen ? 'true' : 'false');
+  }
+}
+
+function renderStudioDock(st, ui, ev) {
+  const dockEl = document.getElementById('studioDock');
+  const wireBannerEl = document.getElementById('studioWireBanner');
+  if (!dockEl || !studioCtrl) return;
+
+  if (wireBannerEl) {
+    if (ui.pendingWireFromUid) {
+      const src = st.nodes.find((n) => n.uid === ui.pendingWireFromUid);
+      wireBannerEl.textContent = `Kaynak: ${src?.label || ui.pendingWireFromUid} -> Hedef cihaza tıkla (İptal: Esc)`;
+      wireBannerEl.hidden = false;
+    } else {
+      wireBannerEl.hidden = true;
+    }
+  }
+
+  dockEl.classList.toggle('is-collapsed', studioDockCollapsed);
+  if (studioDockCollapsed) {
+    dockEl.innerHTML = `
+      <div class="dock-top-row">
+        <button type="button" class="dock-collapse-btn" id="dockCollapseBtn" title="Araç çubuğunu aç">▴ Araçlar</button>
+      </div>
+    `;
+    document.getElementById('dockCollapseBtn')?.addEventListener('click', () => {
+      studioDockCollapsed = false;
+      renderStudioUI();
+    });
+    return;
+  }
+
+  const stepIdx = studioCtrl.getEffectiveGuidedStepIndex(ev);
+  const stepMeta = GUIDED_STEP_META[stepIdx] || GUIDED_STEP_META[0];
+  const recommendedGroupId = stepMeta?.groupId || null;
+
+  const activeGrp = PALETTE_GROUPS.find((g) => g.id === ui.activeGroup) || PALETTE_GROUPS[0];
+  const groupsHtml = PALETTE_GROUPS.map((g) => {
+    const isAct = g.id === activeGrp.id && ui.activeTool !== 'select' && ui.activeTool !== 'erase';
+    const isRec = g.id === recommendedGroupId;
+    return `<button type="button" class="palette-group-btn ${isAct ? 'is-active' : ''} ${isRec ? 'is-recommended' : ''}" data-pal-group="${escapeHtml(g.id)}" title="${isRec ? 'Aktif adım için önerilen kategori' : ''}">${escapeHtml(g.label)}</button>`;
+  }).join('');
+
+  const toolsHtml = activeGrp.tools
+    .map(
+      (t) => `
+      <button type="button" class="palette-tool-chip ${ui.activeTool === t.id ? 'is-active' : ''}" data-studio-tool="${escapeHtml(t.id)}">
+        <i class="it-dot" style="background:${escapeHtml(t.color)}"></i>
+        <span>${escapeHtml(t.label)}</span>${t.badge ? `<span class="tool-badge">${escapeHtml(t.badge)}</span>` : ''}
+      </button>`
+    )
+    .join('');
+
+  dockEl.innerHTML = `
+    <div class="dock-top-row">
+      <button type="button" class="palette-tool-chip ${ui.activeTool === 'select' ? 'is-active' : ''}" data-studio-tool="select">
+        <i class="it-dot" style="background:#234c49"></i><span>Seç</span>
+      </button>
+      <button type="button" class="palette-tool-chip ${ui.activeTool === 'erase' ? 'is-active' : ''}" data-studio-tool="erase">
+        <i class="it-dot" style="background:#dc2626"></i><span>Sil</span>
+      </button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      ${groupsHtml}
+      <span class="dock-sep" aria-hidden="true"></span>
+      <label class="dock-toggle-pill" title="Uç cihazı odadaki tüm masalara yerleştir">
+        <input type="checkbox" id="studioApplyRoomCb" ${ui.applyToRoom ? 'checked' : ''} />
+        <span>Tüm Oda</span>
+      </label>
+      <button type="button" class="dock-collapse-btn" id="dockCollapseBtn" title="Araç çubuğunu gizle">▾</button>
+    </div>
+    <div class="dock-tools-row">${toolsHtml}</div>
+  `;
+
+  dockEl.querySelectorAll('[data-pal-group]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      studioCtrl.setActiveGroup(btn.dataset.palGroup);
+      renderStudioUI();
+    });
+  });
+
+  dockEl.querySelectorAll('[data-studio-tool]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      studioCtrl.setActiveTool(btn.dataset.studioTool);
+      renderStudioUI();
+    });
+  });
+
+  document.getElementById('studioApplyRoomCb')?.addEventListener('change', (e) => {
+    studioCtrl.setApplyToRoom(e.target.checked);
+  });
+
+  document.getElementById('dockCollapseBtn')?.addEventListener('click', () => {
+    studioDockCollapsed = true;
+    renderStudioUI();
+  });
+}
+
+function renderStudioGuideTab(bodyEl, st, ui, ev) {
+  const stepIdx = studioCtrl.getEffectiveGuidedStepIndex(ev);
+  const stage = ev.stages[stepIdx] || ev.stages[0];
+  const meta = GUIDED_STEP_META[stepIdx] || GUIDED_STEP_META[0];
+  const pct = Math.round((ev.metrics.completedStages / Math.max(1, ev.metrics.totalStages)) * 100);
+
+  // 1. Active Guided Step Card FIRST (always immediately visible!)
+  const checksHtml = (stage.checks || [])
+    .map(
+      (chk) => `
+      <div class="guide-check-row ${chk.ok ? 'is-ok' : ''}">
+        <span class="guide-check-dot">${chk.ok ? '✓' : '·'}</span>
+        <span>${escapeHtml(chk.label)}</span>
+      </div>`
+    )
+    .join('');
+
+  const activeStepHtml = `
+    <section class="guide-step-card ${stage.completed ? 'is-done' : ''}" aria-label="Aktif rehber adımı">
+      <div class="guide-step-head">
+        <span class="guide-step-badge">${stage.completed ? '✓ ' : ''}ADIM ${stepIdx + 1} / ${ev.stages.length}</span>
+        <div class="guide-stepper-btns">
+          <button type="button" class="guide-nav-btn" id="btnGuidePrev" ${stepIdx <= 0 ? 'disabled' : ''}>‹ Önceki</button>
+          <button type="button" class="guide-nav-btn" id="btnGuideNext" ${stepIdx >= ev.stages.length - 1 ? 'disabled' : ''}>Sonraki ›</button>
+        </div>
+      </div>
+      <div class="guide-progress-track" title="Genel ilerleme: %${pct}">
+        <div class="guide-progress-fill" style="width:${pct}%"></div>
+      </div>
+      <h3 class="guide-step-title">${escapeHtml(stage.title)}</h3>
+      <p class="guide-step-goal">${escapeHtml(meta.goalTr)}</p>
+      <div class="guide-checklist">${checksHtml}</div>
+      <button type="button" class="guide-cta-btn" id="btnGuideAction">${escapeHtml(meta.ctaLabel)}</button>
+    </section>
+  `;
+
+  // 2. Grouped Alerts Pill BELOW Active Step Card & CLOSED by default
+  const errCount = ev.alerts.filter((a) => a.severity === 'error').length;
+  const warnCount = ev.alerts.length - errCount;
+  const alertsPillHtml =
+    ev.alerts.length === 0
+      ? `<div class="alerts-pill-details is-ok"><div class="alerts-pill-summary"><span>✓ Sistem Sağlıklı · Uyarı Yok</span></div></div>`
+      : `<details class="alerts-pill-details ${errCount === 0 ? 'is-warn' : ''}">
+           <summary class="alerts-pill-summary">
+             <span>⚠ ${errCount > 0 ? `${errCount} Hata` : ''}${errCount > 0 && warnCount > 0 ? ' · ' : ''}${warnCount > 0 ? `${warnCount} Uyarı` : ''} — Gör</span>
+             <span>▾</span>
+           </summary>
+           <div class="alerts-pill-body">
+             ${ev.alerts
+               .slice(0, 6)
+               .map((a, idx) => {
+                 const countBadge = (a.count || 1) > 1 ? `<span class="alert-count-badge">×${a.count}</span>` : '';
+                 const whyLine = a.detailTr || a.fixTr || '';
+                 const actBtn = a.suggestedAction
+                   ? `<button type="button" class="alert-action-btn" data-alert-action="${idx}">${escapeHtml(a.suggestedAction.labelTr || 'Çözmek İçin Aracı Seç ->')}</button>`
+                   : '';
+                 return `
+               <div class="alert-pill ${a.severity === 'warn' || a.severity === 'info' ? 'is-warn' : ''}" data-alert-node="${escapeHtml(a.nodeUid || '')}">
+                 <div style="width:100%">
+                   <div class="alert-head-row">
+                     <strong>${escapeHtml(a.titleTr)}</strong>
+                     ${countBadge}
+                   </div>
+                   <span class="alert-why-line">${escapeHtml(whyLine)}</span>
+                   ${actBtn}
+                 </div>
+               </div>`;
+               })
+               .join('')}
+           </div>
+         </details>`;
+
+  // 3. Collapsed Accordions (closed by default)
+  const activeModel = HARDWARE_CATALOG[ui.activeTool];
+  const whyAccordionHtml = `
+    <details class="guide-accordion">
+      <summary>Neden? (Cisco Kısa Bilgi)</summary>
+      <div class="guide-accordion-body">
+        <p>${escapeHtml(meta.whyTr)}</p>
+        ${
+          activeModel
+            ? `<p style="margin-top:6px;padding-top:6px;border-top:1px solid #efeae0">
+                 <strong>Seçili Araç: ${escapeHtml(activeModel.name)}</strong><br/>
+                 ${escapeHtml(activeModel.summaryTr)}
+               </p>`
+            : ''
+        }
+      </div>
+    </details>
+  `;
+
+  const allStagesAccordionHtml = `
+    <details class="guide-accordion">
+      <summary>Tüm 8 Adım (${ev.metrics.completedStages}/${ev.metrics.totalStages})</summary>
+      <div class="guide-accordion-body">
+        <div class="quest-list">
+          ${ev.stages
+            .map(
+              (s, idx) => `
+            <div class="quest-item ${s.completed ? 'is-done' : ''} ${idx === stepIdx ? 'is-current' : ''}" data-jump-step="${idx}">
+              <span>${s.completed ? '✓' : `${s.id}.`}</span>
+              <strong>${escapeHtml(s.title)}</strong>
+            </div>`
+            )
+            .join('')}
+        </div>
+      </div>
+    </details>
+  `;
+
+  bodyEl.innerHTML = `${activeStepHtml}${alertsPillHtml}${whyAccordionHtml}${allStagesAccordionHtml}`;
+
+  document.getElementById('btnGuidePrev')?.addEventListener('click', () => {
+    studioCtrl.prevGuidedStep(ev);
+    renderStudioUI();
+  });
+  document.getElementById('btnGuideNext')?.addEventListener('click', () => {
+    studioCtrl.nextGuidedStep(ev);
+    renderStudioUI();
+  });
+  document.getElementById('btnGuideAction')?.addEventListener('click', () => {
+    if (meta.groupId) studioCtrl.setActiveGroup(meta.groupId);
+    if (meta.defaultTool) studioCtrl.setActiveTool(meta.defaultTool);
+    if (meta.focusRoomId) {
+      studioCtrl.uiState.selectedRoomId = meta.focusRoomId;
+      focusRoomById(meta.focusRoomId);
+    }
+    if (meta.tab === 'packet' || meta.tab === 'cli') {
+      toolsSubTab = meta.tab;
+      studioCtrl.setActiveTab('tools');
+    } else if (meta.tab && meta.tab !== 'guide') {
+      studioCtrl.setActiveTab(meta.tab);
+    }
+    renderStudioUI();
+  });
+  bodyEl.querySelectorAll('[data-jump-step]').forEach((el) => {
+    el.addEventListener('click', () => {
+      studioCtrl.setGuidedStep(Number(el.dataset.jumpStep));
+      renderStudioUI();
+    });
+  });
+
+  bodyEl.querySelectorAll('[data-alert-action]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = Number(btn.getAttribute('data-alert-action'));
+      const act = ev.alerts[idx]?.suggestedAction;
+      if (!act) return;
+      const dockMap = { switch: 'switching', switching: 'switching', cable: 'cabling', cabling: 'cabling', endpoint: 'endpoints', endpoints: 'endpoints', security: 'security' };
+      if (act.dockTab && dockMap[act.dockTab]) studioCtrl.setActiveGroup(dockMap[act.dockTab]);
+      if (act.toolId) studioCtrl.setActiveTool(act.toolId);
+      if (act.targetRoomId) {
+        studioCtrl.uiState.selectedRoomId = act.targetRoomId;
+        focusRoomById(act.targetRoomId);
+      }
+      if (act.studioTab) studioCtrl.setActiveTab(act.studioTab);
+      renderStudioUI();
+    });
+  });
+
+  bodyEl.querySelectorAll('[data-alert-node]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const uid = el.getAttribute('data-alert-node');
+      if (!uid) return;
+      const n = st.nodes.find((x) => x.uid === uid);
+      if (n) {
+        studioCtrl.selectNode(uid);
+        focusWorldSvgPoint(n.x, n.y);
+        renderStudioUI();
+      }
+    });
+  });
+}
+
+function renderStudioConfigTab(bodyEl, st, ui, ev) {
+  let selectionHtml = `<div class="studio-card"><h3>Seçili Cihaz / Kablo</h3><p>Düzenlemek için <strong>Seç</strong> aracıyla bir cihaza veya kabloya tıklayın.</p></div>`;
+
+  if (ui.selectedNodeUid) {
+    const node = st.nodes.find((n) => n.uid === ui.selectedNodeUid);
+    const ne = node ? ev.nodeEval[node.uid] : null;
+    if (node && ne) {
+      const isSw = ne.model.category === 'switch' || ne.model.category === 'core';
+      const isFw = ne.model.category === 'firewall';
+      const vlanOpts = ev.vlans
+        .map((v) => `<option value="${v.id}" ${v.id === node.vlanId ? 'selected' : ''}>VLAN ${v.id} - ${escapeHtml(v.name)}</option>`)
+        .join('');
+      selectionHtml = `
+        <div class="studio-card">
+          <h3>${escapeHtml(node.label || ne.model.name)}</h3>
+          <p><strong>Durum:</strong> ${escapeHtml(ne.statusTr)} ${ne.ip ? `· IP: <code>${escapeHtml(ne.ip)}</code>` : ''}</p>
+          ${ne.model.poeBudgetW > 0 ? `<p><strong>PoE:</strong> ${ne.poeUsedW}W / ${ne.poeBudgetW}W</p>` : ''}
+          <div class="studio-form-row">
+            <select id="cfgNodeVlan" class="studio-select">${vlanOpts}</select>
+          </div>
+          ${
+            isSw
+              ? `<div class="studio-form-row">
+                   <label style="font-size:11px"><input type="checkbox" id="cfgStp" ${node.config?.stpEnabled !== false ? 'checked' : ''}/> RSTP</label>
+                   <label style="font-size:11px"><input type="checkbox" id="cfgLacp" ${node.config?.lacpEnabled ? 'checked' : ''}/> LACP</label>
+                   ${ne.model.layer >= 3 ? `<label style="font-size:11px"><input type="checkbox" id="cfgSvis" ${node.config?.svisEnabled !== false ? 'checked' : ''}/> SVI/DHCP</label>` : ''}
+                 </div>`
+              : ''
+          }
+          ${
+            isFw
+              ? `<div class="studio-form-row">
+                   <label style="font-size:11px"><input type="checkbox" id="cfgNat" ${node.config?.natEnabled !== false ? 'checked' : ''}/> NAT / PAT</label>
+                 </div>`
+              : ''
+          }
+        </div>`;
+    }
+  } else if (ui.selectedLinkId) {
+    const link = st.links.find((l) => l.id === ui.selectedLinkId);
+    const le = link ? ev.linkEval[link.id] : null;
+    if (link && le) {
+      const vlanOpts = ev.vlans
+        .map((v) => `<option value="${v.id}" ${v.id === link.vlanId ? 'selected' : ''}>VLAN ${v.id} - ${escapeHtml(v.name)}</option>`)
+        .join('');
+      const voiceOpts = `<option value="">Voice VLAN Yok</option>` + ev.vlans
+        .map((v) => `<option value="${v.id}" ${v.id === link.voiceVlan ? 'selected' : ''}>Voice VLAN ${v.id}</option>`)
+        .join('');
+      selectionHtml = `
+        <div class="studio-card">
+          <h3>${escapeHtml(link.cableType.toUpperCase())} Kablo (${le.lengthM}m)</h3>
+          <div class="studio-form-row">
+            <select id="cfgLinkMode" class="studio-select">
+              <option value="access" ${link.mode !== 'trunk' ? 'selected' : ''}>Access Port</option>
+              <option value="trunk" ${link.mode === 'trunk' ? 'selected' : ''}>802.1Q Trunk</option>
+            </select>
+            ${link.mode !== 'trunk' ? `<select id="cfgLinkVlan" class="studio-select">${vlanOpts}</select>` : ''}
+          </div>
+          ${link.mode !== 'trunk' ? `<div class="studio-form-row"><select id="cfgLinkVoiceVlan" class="studio-select">${voiceOpts}</select></div>` : ''}
+          <button type="button" class="studio-action-btn is-danger" id="cfgLinkDelete">Kabloyu Sil</button>
+        </div>`;
+    }
+  }
+
+  const vlanRows = ev.vlans
+    .map(
+      (v) => `
+      <tr>
+        <td><strong>${v.id}</strong></td>
+        <td><input type="text" class="studio-input" style="padding:2px 4px;font-size:10px" data-vlan-subnet="${v.id}" value="${escapeHtml(v.subnet)}" /></td>
+        <td><input type="checkbox" data-vlan-dhcp="${v.id}" ${v.dhcp ? 'checked' : ''} /></td>
+      </tr>`
+    )
+    .join('');
+
+  const aclRows = st.acls
+    .map(
+      (r) => `
+      <tr>
+        <td><input type="checkbox" data-acl-en="${escapeHtml(r.id)}" ${r.enabled !== false ? 'checked' : ''} /></td>
+        <td>${escapeHtml(String(r.srcVlan))}->${escapeHtml(String(r.dstVlan))}</td>
+        <td><strong>${r.action === 'deny' ? 'DENY' : 'PERMIT'}</strong></td>
+        <td><button type="button" class="studio-action-btn is-danger" style="padding:2px 5px" data-acl-del="${escapeHtml(r.id)}">×</button></td>
+      </tr>`
+    )
+    .join('');
+
+  bodyEl.innerHTML = `
+    ${selectionHtml}
+    <div class="studio-card">
+      <h3>VLAN &amp; DHCP Alt Ağları</h3>
+      <table class="studio-table">
+        <thead><tr><th>ID</th><th>Subnet (CIDR)</th><th>DHCP</th></tr></thead>
+        <tbody>${vlanRows}</tbody>
+      </table>
+    </div>
+    <div class="studio-card">
+      <h3>Firewall ACL Kuralları</h3>
+      <table class="studio-table">
+        <thead><tr><th>Aktif</th><th>Yön</th><th>Kural</th><th></th></tr></thead>
+        <tbody>${aclRows}</tbody>
+      </table>
+      <div class="studio-form-row" style="margin-top:6px">
+        <select id="newAclSrc" class="studio-select">
+          <option value="99">VLAN 99 (Misafir)</option>
+          <option value="any">Any</option>
+          ${ev.vlans.map((v) => `<option value="${v.id}">VLAN ${v.id}</option>`).join('')}
+        </select>
+        <select id="newAclDst" class="studio-select">
+          <option value="30">VLAN 30 (Finans)</option>
+          <option value="wan">WAN (İnternet)</option>
+          <option value="any">Any</option>
+        </select>
+        <select id="newAclAct" class="studio-select">
+          <option value="deny">DENY</option>
+          <option value="permit">PERMIT</option>
+        </select>
+        <button type="button" class="studio-action-btn is-accent" id="btnAddAcl">+ Ekle</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('cfgNodeVlan')?.addEventListener('change', (e) => {
+    studioCtrl.updateNodeConfig(ui.selectedNodeUid, { vlanId: Number(e.target.value) });
+    renderStudioUI();
+  });
+  document.getElementById('cfgStp')?.addEventListener('change', (e) => {
+    studioCtrl.updateNodeConfig(ui.selectedNodeUid, { config: { stpEnabled: e.target.checked } });
+    renderStudioUI();
+  });
+  document.getElementById('cfgLacp')?.addEventListener('change', (e) => {
+    studioCtrl.updateNodeConfig(ui.selectedNodeUid, { config: { lacpEnabled: e.target.checked } });
+    renderStudioUI();
+  });
+  document.getElementById('cfgSvis')?.addEventListener('change', (e) => {
+    studioCtrl.updateNodeConfig(ui.selectedNodeUid, { config: { svisEnabled: e.target.checked } });
+    renderStudioUI();
+  });
+  document.getElementById('cfgNat')?.addEventListener('change', (e) => {
+    studioCtrl.updateNodeConfig(ui.selectedNodeUid, { config: { natEnabled: e.target.checked } });
+    renderStudioUI();
+  });
+  document.getElementById('cfgLinkMode')?.addEventListener('change', (e) => {
+    studioCtrl.updateLinkConfig(ui.selectedLinkId, { mode: e.target.value });
+    renderStudioUI();
+  });
+  document.getElementById('cfgLinkVlan')?.addEventListener('change', (e) => {
+    studioCtrl.updateLinkConfig(ui.selectedLinkId, { vlanId: Number(e.target.value) });
+    renderStudioUI();
+  });
+  document.getElementById('cfgLinkVoiceVlan')?.addEventListener('change', (e) => {
+    studioCtrl.updateLinkConfig(ui.selectedLinkId, { voiceVlan: e.target.value });
+    renderStudioUI();
+  });
+  document.getElementById('cfgLinkDelete')?.addEventListener('click', () => {
+    studioCtrl.removeLink(ui.selectedLinkId);
+    renderStudioUI();
+  });
+
+  bodyEl.querySelectorAll('[data-vlan-subnet]').forEach((inp) => {
+    inp.addEventListener('change', () => {
+      studioCtrl.updateVlan(Number(inp.dataset.vlanSubnet), { subnet: inp.value.trim() });
+      renderStudioUI();
+    });
+  });
+  bodyEl.querySelectorAll('[data-vlan-dhcp]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      studioCtrl.updateVlan(Number(cb.dataset.vlanDhcp), { dhcp: cb.checked });
+      renderStudioUI();
+    });
+  });
+  bodyEl.querySelectorAll('[data-acl-en]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      studioCtrl.updateAcl(cb.dataset.aclEn, { enabled: cb.checked });
+      renderStudioUI();
+    });
+  });
+  bodyEl.querySelectorAll('[data-acl-del]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      studioCtrl.removeAclRule(btn.dataset.aclDel);
+      renderStudioUI();
+    });
+  });
+  document.getElementById('btnAddAcl')?.addEventListener('click', () => {
+    studioCtrl.addAclRule({
+      name: 'Özel ACL',
+      srcVlan: document.getElementById('newAclSrc')?.value || '99',
+      dstVlan: document.getElementById('newAclDst')?.value || '30',
+      protocol: 'any',
+      action: document.getElementById('newAclAct')?.value || 'deny',
+    });
+    renderStudioUI();
+  });
+}
+
+function renderStudioPacketTab(bodyEl, st, ui, ev) {
+  const endpoints = st.nodes.filter((n) => HARDWARE_CATALOG[n.modelId]?.category === 'endpoint');
+  const srcOpts = endpoints
+    .map((n) => `<option value="${escapeHtml(n.uid)}">${escapeHtml(n.label || n.uid)} (${escapeHtml(ev.nodeEval[n.uid]?.ip || 'IP Yok')})</option>`)
+    .join('');
+  const dstOpts = `<option value="wan:8.8.8.8">İnternet (8.8.8.8 - WAN)</option><option value="svc:dns">İç DNS (VLAN 100)</option>${srcOpts}`;
+
+  const sim = ui.lastPacketResult;
+  const traceHtml = sim
+    ? `<div class="studio-card">
+         <h3 style="color:${sim.success ? '#0e9f6e' : '#dc2626'}">${sim.success ? '✓ TESLİM BAŞARILI' : '✕ PAKET DÜŞTÜ'}</h3>
+         <p>${escapeHtml(sim.summaryTr)}</p>
+         ${sim.fixHintTr ? `<p style="color:#991b1b"><strong>Çözüm:</strong> ${escapeHtml(sim.fixHintTr)}</p>` : ''}
+         ${sim.hops
+           .map(
+             (h) => `
+           <div class="hop-item ${h.ok ? '' : 'is-fail'}">
+             <strong>${h.step}. [${escapeHtml(h.layer)}] ${escapeHtml(h.titleTr)}</strong><br/>
+             <small>${escapeHtml(h.detailTr)}</small>
+           </div>`
+           )
+           .join('')}
+       </div>`
+    : '';
+
+  bodyEl.innerHTML = `
+    <div class="studio-card">
+      <h3>OSI L1-L7 Canlı Paket Testi</h3>
+      ${
+        endpoints.length === 0
+          ? `<p>Test için önce sahneye uç cihaz ekleyin veya <strong>⚙ Menü -> Örnek Ağ Yükle</strong> kullanın.</p>`
+          : `<div class="studio-form-row"><select id="pktSrcUid" class="studio-select">${srcOpts}</select></div>
+             <div class="studio-form-row"><select id="pktDstTarget" class="studio-select">${dstOpts}</select></div>
+             <div class="studio-form-row">
+               <select id="pktProtocol" class="studio-select">
+                 <option value="icmp">ICMP Ping</option>
+                 <option value="https">HTTPS (TCP 443)</option>
+                 <option value="dns">DNS (UDP 53)</option>
+               </select>
+               <button type="button" class="studio-btn-primary" id="btnFirePacket">Paketi Gönder ▶</button>
+             </div>`
+      }
+    </div>
+    ${traceHtml}
+  `;
+
+  if (sim) {
+    const s = document.getElementById('pktSrcUid');
+    const d = document.getElementById('pktDstTarget');
+    const p = document.getElementById('pktProtocol');
+    if (s && sim.srcUid) s.value = sim.srcUid;
+    if (d && sim.dstTarget) d.value = sim.dstTarget;
+    if (p && sim.protocol) p.value = sim.protocol;
+  }
+
+  document.getElementById('btnFirePacket')?.addEventListener('click', () => {
+    const srcUid = document.getElementById('pktSrcUid')?.value;
+    const dstTarget = document.getElementById('pktDstTarget')?.value || 'wan:8.8.8.8';
+    const protocol = document.getElementById('pktProtocol')?.value || 'icmp';
+    if (srcUid) {
+      studioCtrl.runPacketTest({ srcUid, dstTarget, protocol });
+      renderStudioUI();
+    }
+  });
+}
+
+function renderStudioCliTab(bodyEl, st, ui) {
+  const cliDevs = st.nodes.filter((n) => ['switch', 'core', 'firewall'].includes(HARDWARE_CATALOG[n.modelId]?.category));
+  const activeUid = ui.cliNodeUid && cliDevs.some((d) => d.uid === ui.cliNodeUid) ? ui.cliNodeUid : cliDevs[0]?.uid || '';
+  const devOpts = cliDevs
+    .map((n) => `<option value="${escapeHtml(n.uid)}" ${n.uid === activeUid ? 'selected' : ''}>${escapeHtml(n.label || n.uid)}</option>`)
+    .join('');
+
+  bodyEl.innerHTML = `
+    <div class="studio-card">
+      <h3>Cisco IOS-XE Sanal CLI</h3>
+      ${
+        cliDevs.length === 0
+          ? `<p>CLI kullanmak için Kabin 1'e bir Switch, Core veya Firewall takın.</p>`
+          : `<div class="studio-form-row"><select id="cliDeviceSelect" class="studio-select">${devOpts}</select></div>
+             <div class="studio-form-row">
+               <button type="button" class="studio-action-btn" data-cli-cmd="show vlan brief">vlan brief</button>
+               <button type="button" class="studio-action-btn" data-cli-cmd="show interfaces status">int status</button>
+               <button type="button" class="studio-action-btn" data-cli-cmd="show power inline">power inline</button>
+               <button type="button" class="studio-action-btn" data-cli-cmd="show running-config">run-cfg</button>
+             </div>
+             <div class="studio-form-row">
+               <input type="text" id="cliCustomInput" class="studio-input" placeholder="Komut yaz (ör. help)…" />
+               <button type="button" class="studio-action-btn is-accent" id="btnRunCli">Çalıştır</button>
+             </div>
+             <pre class="cli-terminal">${escapeHtml(ui.cliOutput || '# Komut seçin veya yazın.')}</pre>`
+      }
+    </div>
+    <div class="studio-card">
+      <h3>Arıza Avı Senaryoları</h3>
+      <div class="studio-form-row">
+        ${FAULT_SCENARIOS.map(
+          (f) => `<button type="button" class="studio-action-btn" data-fault-id="${escapeHtml(f.id)}">${escapeHtml(f.title)}</button>`
+        ).join('')}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('cliDeviceSelect')?.addEventListener('change', (e) => {
+    studioCtrl.execCli(e.target.value, 'show interfaces status');
+    renderStudioUI();
+  });
+  bodyEl.querySelectorAll('[data-cli-cmd]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const uid = document.getElementById('cliDeviceSelect')?.value || activeUid;
+      if (uid) {
+        studioCtrl.execCli(uid, btn.dataset.cliCmd);
+        renderStudioUI();
+      }
+    });
+  });
+  document.getElementById('btnRunCli')?.addEventListener('click', () => {
+    const uid = document.getElementById('cliDeviceSelect')?.value || activeUid;
+    const cmd = document.getElementById('cliCustomInput')?.value.trim();
+    if (uid && cmd) {
+      studioCtrl.execCli(uid, cmd);
+      renderStudioUI();
+    }
+  });
+  bodyEl.querySelectorAll('[data-fault-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      studioCtrl.injectFault(btn.dataset.faultId);
+      studioCtrl.setActiveTab('guide');
+      renderStudioUI();
+    });
+  });
+}
+
+function renderStudioUI() {
+  if (!studioCtrl) return;
+  const st = studioCtrl.getState();
+  const ui = studioCtrl.uiState;
+  const ev = studioCtrl.evaluate();
+
+  const badge = document.getElementById('studioProgressBadge');
+  if (badge) {
+    badge.textContent = `Adım ${ev.metrics.completedStages}/${ev.metrics.totalStages}`;
+    badge.classList.toggle('is-complete', ev.metrics.completedStages === ev.metrics.totalStages);
+  }
+
+  document.querySelectorAll('.scale-btn').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.scale === st.scaleMode);
+  });
+  document.querySelectorAll('.rf-btn').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.rfBand === st.rfBand);
+  });
+
+  const metricsEl = document.getElementById('studioMetrics');
+  if (metricsEl) {
+    const m = ev.metrics;
+    metricsEl.innerHTML = `
+      <span>Bakır: <strong>${m.maxCopperLengthM > 0 ? `${m.maxCopperLengthM}m` : '-'}</strong></span>
+      <span>Wi-Fi: <strong>%${m.wifiCoveragePct}</strong></span>
+      <span>Aktif: <strong>${m.activeIpCount}/${m.endpointCount}</strong></span>
+    `;
+  }
+
+  const noticeEl = document.getElementById('studioNotice');
+  if (noticeEl) {
+    const msg = ui.lastNotice?.text || '';
+    if (msg) {
+      noticeEl.textContent = msg;
+      noticeEl.className = `studio-notice ${ui.lastNotice?.type === 'error' ? 'is-error' : ui.lastNotice?.type === 'warn' ? 'is-warn' : ''}`;
+      noticeEl.hidden = false;
+    } else {
+      noticeEl.hidden = true;
+    }
+  }
+
+  renderStudioDock(st, ui, ev);
+
+  document.querySelectorAll('#studioTabs [data-studio-tab]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.studioTab === ui.activeTab);
+  });
+
+  const bodyEl = document.getElementById('studioTabBody');
+  const roomPane = document.getElementById('roomTabPane');
+  if (!bodyEl) return;
+
+  if (ui.activeTab === 'room') {
+    bodyEl.hidden = true;
+    if (roomPane) roomPane.hidden = false;
+    renderRoomAdvisorSlot(st, ui, ev);
+    return;
+  }
+
+  bodyEl.hidden = false;
+  if (roomPane) roomPane.hidden = true;
+  if (ui.activeTab === 'guide') renderStudioGuideTab(bodyEl, st, ui, ev);
+  else if (ui.activeTab === 'config') renderStudioConfigTab(bodyEl, st, ui, ev);
+  else if (ui.activeTab === 'tools') renderStudioToolsTab(bodyEl, st, ui, ev);
+}
+
+function renderRoomAdvisorSlot(st, ui, ev) {
+  const slot = document.getElementById('roomAdvisorSlot');
+  if (!slot || !sceneData) return;
+  const room = roomById.get(ui.selectedRoomId || 'room-01') || sceneData.rooms[0];
+  const rDesks = desksByRoomId.get(room.id) || [];
+  const profile = getRoomEngineeringProfile(room, rDesks);
+  const switchAndPatchTargets = st.nodes.filter((n) => {
+    const m = HARDWARE_CATALOG[n.modelId];
+    return m && (m.category === 'switch' || m.category === 'passive');
+  });
+  const targetOptionsHtml = switchAndPatchTargets
+    .map((n) => `<option value="${escapeHtml(n.uid)}">${escapeHtml(n.label || HARDWARE_CATALOG[n.modelId].name)}</option>`)
+    .join('');
+  const vlanOptionsHtml = ev.vlans
+    .map(
+      (v) =>
+        `<option value="${v.id}" ${v.id === profile.suggestedVlanId ? 'selected' : ''}>VLAN ${v.id} - ${escapeHtml(v.name)}</option>`
+    )
+    .join('');
+
+  slot.innerHTML = `
+    <details class="guide-accordion">
+      <summary>Oda Kurulum İşlemleri: ${escapeHtml(room.name)} (${profile.headcount})</summary>
+      <div class="guide-accordion-body">
+        <p><strong>Öneri:</strong> ${escapeHtml(HARDWARE_CATALOG[profile.recommendedEndpoint]?.name || profile.recommendedEndpoint)} · VLAN ${profile.suggestedVlanId}</p>
+        <div class="studio-form-row">
+          <button type="button" class="studio-action-btn" id="btnFocusSelectedRoom">Odaklan</button>
+          ${rDesks.length > 0 ? `<button type="button" class="studio-action-btn is-accent" id="btnEquipSuggestedRoom">Ana Cihaz Donat</button>` : ''}
+        </div>
+        <div class="studio-form-row">
+          ${rDesks.length > 0 ? `<button type="button" class="studio-action-btn" id="btnAddRoomVoip">+ VoIP Ekle</button>` : ''}
+          <button type="button" class="studio-action-btn" id="btnAddRoomDect">+ DECT Ekle</button>
+        </div>
+        ${
+          switchAndPatchTargets.length > 0
+            ? `<div class="studio-form-row" style="margin-top:6px">
+                 <select id="batchWiringMode" class="studio-select">
+                   <option value="dual-drop">Ayrı Hat (Dual-Drop)</option>
+                   <option value="voip-daisy-chain">VoIP Daisy-Chain (+Voice 50)</option>
+                 </select>
+                 <select id="batchCableType" class="studio-select">
+                   <option value="cat6">Cat6</option>
+                   <option value="cat6a" ${profile.recommendedEndpoint === 'ep-cad' ? 'selected' : ''}>Cat6A (10G)</option>
+                 </select>
+                 <select id="batchTargetUid" class="studio-select">${targetOptionsHtml}</select>
+                 <select id="batchVlanId" class="studio-select">${vlanOptionsHtml}</select>
+                 <button type="button" class="studio-btn-primary" id="btnBatchWireRoom">Odayı Kablola</button>
+               </div>`
+            : `<p style="color:#a45539"><em>Bağlamak için Kabin 1'e Patch Panel veya Switch takın.</em></p>`
+        }
+      </div>
+    </details>
+  `;
+
+  document.getElementById('btnFocusSelectedRoom')?.addEventListener('click', () => focusRoomById(room.id));
+  document.getElementById('btnEquipSuggestedRoom')?.addEventListener('click', () => {
+    const prevTool = ui.activeTool;
+    const prevRoom = ui.applyToRoom;
+    studioCtrl.setActiveTool(profile.recommendedEndpoint);
+    studioCtrl.setApplyToRoom(true);
+    studioCtrl.handleSceneClick({
+      pickType: 'room',
+      roomId: room.id,
+      svgX: room.rect.x + room.rect.w / 2,
+      svgY: room.rect.y + room.rect.h / 2,
+    });
+    studioCtrl.setActiveTool(prevTool);
+    studioCtrl.setApplyToRoom(prevRoom);
+    renderStudioUI();
+  });
+  document.getElementById('btnAddRoomVoip')?.addEventListener('click', () => {
+    studioCtrl.batchAddRoomVoice({ roomId: room.id, phoneModelId: 'ep-voip' });
+    renderStudioUI();
+  });
+  document.getElementById('btnAddRoomDect')?.addEventListener('click', () => {
+    studioCtrl.batchAddRoomVoice({ roomId: room.id, phoneModelId: 'ep-dect' });
+    renderStudioUI();
+  });
+  document.getElementById('btnBatchWireRoom')?.addEventListener('click', () => {
+    const cableType = document.getElementById('batchCableType')?.value || 'cat6';
+    const targetUid = document.getElementById('batchTargetUid')?.value;
+    const vlanId = document.getElementById('batchVlanId')?.value || profile.suggestedVlanId;
+    const wiringMode = document.getElementById('batchWiringMode')?.value || 'dual-drop';
+    if (targetUid) {
+      studioCtrl.batchWireRoom({ roomId: room.id, targetUid, cableType, vlanId, wiringMode, voiceVlan: 50 });
+      renderStudioUI();
+    }
+  });
+}
+
+function renderStudioToolsTab(bodyEl, st, ui, ev) {
+  bodyEl.innerHTML = `
+    <div class="tools-subtoggle" role="tablist">
+      <button type="button" class="tools-sub-btn ${toolsSubTab === 'packet' ? 'is-active' : ''}" data-tools-sub="packet">Paket Test</button>
+      <button type="button" class="tools-sub-btn ${toolsSubTab === 'cli' ? 'is-active' : ''}" data-tools-sub="cli">CLI &amp; Arıza</button>
+    </div>
+    <div id="toolsSubBody"></div>
+  `;
+
+  bodyEl.querySelectorAll('[data-tools-sub]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      toolsSubTab = btn.dataset.toolsSub;
+      renderStudioUI();
+    });
+  });
+
+  const subBody = document.getElementById('toolsSubBody');
+  if (!subBody) return;
+  if (toolsSubTab === 'cli') renderStudioCliTab(subBody, st, ui);
+  else renderStudioPacketTab(subBody, st, ui, ev);
+}
+
+function setupStudioControls() {
+  document.getElementById('studioMenuBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setStudioMenuOpen(!studioMenuOpen);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!studioMenuOpen) return;
+    const pop = document.getElementById('studioMenuPopover');
+    const btn = document.getElementById('studioMenuBtn');
+    if (pop && !pop.contains(e.target) && btn && !btn.contains(e.target)) {
+      setStudioMenuOpen(false);
+    }
+  });
+
+  document.querySelectorAll('.scale-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!studioCtrl) return;
+      studioCtrl.setScaleMode(btn.dataset.scale);
+      renderStudioUI();
+    });
+  });
+
+  document.querySelectorAll('.rf-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!studioCtrl) return;
+      studioCtrl.setRfBand(btn.dataset.rfBand);
+      renderStudioUI();
+    });
+  });
+
+  document.querySelectorAll('#studioTabs [data-studio-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!studioCtrl) return;
+      studioCtrl.setActiveTab(btn.dataset.studioTab);
+      renderStudioUI();
+    });
+  });
+
+  document.getElementById('studioDemoBtn')?.addEventListener('click', () => {
+    if (!studioCtrl) return;
+    studioCtrl.loadPreset('guided-demo');
+    setStudioMenuOpen(false);
+    renderStudioUI();
+  });
+
+  document.getElementById('studioResetBtn')?.addEventListener('click', () => {
+    if (!studioCtrl) return;
+    studioCtrl.loadPreset('empty');
+    setStudioMenuOpen(false);
+    renderStudioUI();
+  });
+
+  document.getElementById('studioExportBtn')?.addEventListener('click', () => {
+    if (!studioCtrl) return;
+    const blob = new Blob([studioCtrl.exportJson()], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'syscurecorp-ag-tasarimi.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    setStudioMenuOpen(false);
+  });
+}
+
 function animate(now) {
   requestAnimationFrame(animate);
   const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
@@ -1782,6 +2867,9 @@ function animate(now) {
   if (itLayersCtrl) {
     itLayersCtrl.update(dt);
   }
+  if (studioCtrl) {
+    studioCtrl.update(dt);
+  }
 
   controls.update();
   clampControlsTarget();
@@ -1789,15 +2877,15 @@ function animate(now) {
 }
 
 async function init() {
-  setupLights();
-  setupControls();
-  setupKeyboardAndPointerModes();
-  setupSearch();
-  setupPicking();
-  handleResize();
-  window.addEventListener('resize', handleResize);
-
   try {
+    setupLights();
+    setupControls();
+    setupKeyboardAndPointerModes();
+    setupSearch();
+    setupPicking();
+    handleResize();
+    window.addEventListener('resize', handleResize);
+
     const res = await fetch(SCENE_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     sceneData = await res.json();
@@ -1809,9 +2897,10 @@ async function init() {
       desksByRoomId.get(d.roomId).push(d);
     }
 
-    document.getElementById('statPeople').textContent = String(sceneData.desks.length);
-    document.getElementById('statRooms').textContent = String(sceneData.rooms.length);
-    document.getElementById('scaleNote').textContent = sceneData.meta.scaleNote;
+    const statPeopleEl = document.getElementById('statPeople');
+    const statRoomsEl = document.getElementById('statRooms');
+    if (statPeopleEl) statPeopleEl.textContent = String(sceneData.desks.length);
+    if (statRoomsEl) statRoomsEl.textContent = String(sceneData.rooms.length);
 
     const footprint = sceneData.meta.footprint;
     buildGroundAndPlinth(footprint);
@@ -1825,15 +2914,32 @@ async function init() {
     scene.add(itLayersCtrl.rootGroup);
     setupItLayerControls();
 
+    studioFloorPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(footprint.width, footprint.height),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    studioFloorPlane.rotation.x = -Math.PI / 2;
+    studioFloorPlane.position.y = 0.45;
+    scene.add(studioFloorPlane);
+
+    studioCtrl = createBuildStudio(THREE, sceneData);
+    scene.add(studioCtrl.rootGroup);
+    setupStudioControls();
+    setDeskLabelsMode(true);
+    studioCtrl.setVisible(true);
+    renderStudioUI();
+
     const initialPreset = params.get('preset') || 'overview';
     applyPreset(initialPreset, true);
     renderer.render(scene, camera);
 
-    loadOverlay.hidden = true;
+    if (loadOverlay) loadOverlay.hidden = true;
     document.body.dataset.sceneReady = 'true';
     requestAnimationFrame(animate);
   } catch (err) {
-    loadMessage.textContent = `Sahne yüklenemedi (${err.message}). Klasörü yerel bir HTTP sunucusu ile açın.`;
+    if (loadMessage) {
+      loadMessage.textContent = `Sahne yüklenemedi (${err?.message || err}). Klasörü yerel bir HTTP sunucusu ile açın.`;
+    }
     console.error(err);
   }
 }
