@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" lang="tr">
+  <title>OSI 7 Katman, TCP/IP Eşleşmesi ve SyscureCorp Veri Akışı</title>
+  <desc>OSI 7 katman modeli, TCP/IP 4 katman eşleşmesi, encapsulation/decapsulation PDU zinciri ve SyscureCorp ofis örneği.</desc>
+  <defs>
+    <marker id="arrow-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a45539"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#234c49"/>
+    </marker>
+  </defs>
+
+  <!-- Background & Top Stripe -->
+  <rect x="0" y="0" width="1200" height="720" fill="#fbf9f3"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#234c49"/>
+
+  <!-- Header -->
+  <text x="42" y="38" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2.4" fill="#1e3332">SYSCURECORP</text>
+  <line x1="176" y1="33" x2="212" y2="33" stroke="#a45539" stroke-width="2.2"/>
+  <text x="224" y="38" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#4e6460">DEP-013 - AĞ VE İLETİŞİM ALTYAPISI (MODÜL 1A)</text>
+
+  <text x="42" y="74" font-family="Georgia, serif" font-size="27" font-weight="400" fill="#1e3332">OSI 7 Katman, TCP/IP Eşleşmesi ve Paket Yolculuğu</text>
+  <text x="42" y="96" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#4e6460">P026 Özge Tekin (DEP-007 - Finans ve Muhasebe) masasından Sistem Odası Kabin 2 sunucusuna şematik veri akışı</text>
+  <line x1="42" y1="112" x2="1158" y2="112" stroke="#c6cdc3" stroke-width="1"/>
+
+  <!-- Column Headers -->
+  <text x="42" y="136" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#234c49">OSI 7 KATMAN MODELİ</text>
+  <text x="514" y="136" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#234c49">TCP/IP 4 KATMAN VE SARMA (PDU)</text>
+  <text x="836" y="136" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#a45539">SYSCURECORP SENARYOSU</text>
+
+  <!-- Left Column: OSI 7 Layers (y = 152 + i * 74, h = 66) -->
+  <!-- L7 -->
+  <g>
+    <rect x="42" y="152" width="450" height="66" rx="6" fill="#ffffff" stroke="#c6cdc3" stroke-width="1.2"/>
+    <rect x="54" y="165" width="42" height="40" rx="5" fill="#234c49"/>
+    <text x="75" y="190" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbf9f3">L7</text>
+    <text x="108" y="179" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3332">Uygulama</text>
+    <text x="108" y="199" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4e6460">Kullanıcı yazılımı ve ağ servisleri</text>
+    <rect x="304" y="169" width="176" height="32" rx="4" fill="#e2efec" stroke="#b6d5d1" stroke-width="1"/>
+    <text x="392" y="189" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#234c49">HTTPS / DNS / SMB</text>
+  </g>
+
+  <!-- L6 -->
+  <g>
+    <rect x="42" y="226" width="450" height="66" rx="6" fill="#ffffff" stroke="#c6cdc3" stroke-width="1.2"/>
+    <rect x="54" y="239" width="42" height="40" rx="5" fill="#2d5a56"/>
+    <text x="75" y="264" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbf9f3">L6</text>
+    <text x="108" y="253" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3332">Sunum</text>
+    <text x="108" y="273" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4e6460">Şifreleme, kodlama ve biçimleme</text>
+    <rect x="304" y="243" width="176" height="32" rx="4" fill="#e2efec" stroke="#b6d5d1" stroke-width="1"/>
+    <text x="392" y="263" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#234c49">TLS / JSON / UTF-8</text>
+  </g>
+
+  <!-- L5 -->
+  <g>
+    <rect x="42" y="300" width="450" height="66" rx="6" fill="#ffffff" stroke="#c6cdc3" stroke-width="1.2"/>
+    <rect x="54" y="313" width="42" height="40" rx="5" fill="#3b6864"/>
+    <text x="75" y="338" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbf9f3">L5</text>
+    <text x="108" y="327" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3332">Oturum</text>
+    <text x="108" y="347" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4e6460">Oturum açma, sürdürme ve kapama</text>
+    <rect x="304" y="317" width="176" height="32" rx="4" fill="#e2efec" stroke="#b6d5d1" stroke-width="1"/>
+    <text x="392" y="337" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#234c49">Oturum / RPC / API</text>
+  </g>
+
+  <!-- L4 -->
+  <g>
+    <rect x="42" y="374" width="450" height="66" rx="6" fill="#ffffff" stroke="#c6cdc3" stroke-width="1.2"/>
+    <rect x="54" y="387" width="42" height="40" rx="5" fill="#1d6fa5"/>
+    <text x="75" y="412" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbf9f3">L4</text>
+    <text x="108" y="401" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3332">Taşıma</text>
+    <text x="108" y="421" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4e6460">Uçtan uca teslimat ve port eşleme</text>
+    <rect x="304" y="391" width="176" height="32" rx="4" fill="#eaf3f9" stroke="#b7d4e8" stroke-width="1"/>
+    <text x="392" y="411" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1d6fa5">TCP / UDP + Port</text>
+  </g>
+
+  <!-- L3 -->
+  <g>
+    <rect x="42" y="448" width="450" height="66" rx="6" fill="#ffffff" stroke="#c6cdc3" stroke-width="1.2"/>
+    <rect x="54" y="461" width="42" height="40" rx="5" fill="#a45539"/>
+    <text x="75" y="486" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbf9f3">L3</text>
+    <text x="108" y="475" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3332">Ağ</text>
+    <text x="108" y="495" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4e6460">IP adresleme ve alt ağlar arası yol</text>
+    <rect x="304" y="465" width="176" height="32" rx="4" fill="#f9efeb" stroke="#e2c5b8" stroke-width="1"/>
+    <text x="392" y="485" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#8b3c22">IP + Router / Firewall</text>
+  </g>
+
+  <!-- L2 -->
+  <g>
+    <rect x="42" y="522" width="450" height="66" rx="6" fill="#ffffff" stroke="#c6cdc3" stroke-width="1.2"/>
+    <rect x="54" y="535" width="42" height="40" rx="5" fill="#365250"/>
+    <text x="75" y="560" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbf9f3">L2</text>
+    <text x="108" y="549" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3332">Veri Bağı</text>
+    <text x="108" y="569" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4e6460">Yerel ağda çerçeve (frame) iletimi</text>
+    <rect x="304" y="539" width="176" height="32" rx="4" fill="#f0f3f1" stroke="#c6cdc3" stroke-width="1"/>
+    <text x="392" y="559" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2b4142">MAC + Switch / VLAN</text>
+  </g>
+
+  <!-- L1 -->
+  <g>
+    <rect x="42" y="596" width="450" height="66" rx="6" fill="#ffffff" stroke="#c6cdc3" stroke-width="1.2"/>
+    <rect x="54" y="609" width="42" height="40" rx="5" fill="#4e6460"/>
+    <text x="75" y="634" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbf9f3">L1</text>
+    <text x="108" y="623" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3332">Fiziksel</text>
+    <text x="108" y="643" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4e6460">Kablo, priz, radyo dalgası ve bitler</text>
+    <rect x="304" y="613" width="176" height="32" rx="4" fill="#f0f3f1" stroke="#c6cdc3" stroke-width="1"/>
+    <text x="392" y="633" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2b4142">Cat6 / Patch Panel / Wi-Fi</text>
+  </g>
+
+  <!-- Connector ticks from OSI to TCP/IP -->
+  <g stroke="#b8c1b6" stroke-width="1.5" fill="none">
+    <path d="M 492 185 L 504 185 L 504 333 L 492 333"/>
+    <line x1="504" y1="259" x2="514" y2="259"/>
+    <line x1="492" y1="407" x2="514" y2="407"/>
+    <line x1="492" y1="481" x2="514" y2="481"/>
+    <path d="M 492 555 L 504 555 L 504 629 L 492 629"/>
+    <line x1="504" y1="592" x2="514" y2="592"/>
+  </g>
+
+  <!-- Middle Left: TCP/IP 4 Layers -->
+  <g>
+    <rect x="514" y="152" width="142" height="214" rx="6" fill="#e2efec" stroke="#234c49" stroke-width="1.3"/>
+    <text x="585" y="238" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#4e6460">KATMAN 5-7</text>
+    <text x="585" y="260" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e3332">Uygulama</text>
+    <text x="585" y="280" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#4e6460">HTTPS, DNS, TLS, SMB</text>
+
+    <rect x="514" y="374" width="142" height="66" rx="6" fill="#eaf3f9" stroke="#1d6fa5" stroke-width="1.3"/>
+    <text x="585" y="397" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1d6fa5">KATMAN 4</text>
+    <text x="585" y="415" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e3332">Taşıma</text>
+    <text x="585" y="431" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#4e6460">TCP / UDP</text>
+
+    <rect x="514" y="448" width="142" height="66" rx="6" fill="#f9efeb" stroke="#a45539" stroke-width="1.3"/>
+    <text x="585" y="471" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#a45539">KATMAN 3</text>
+    <text x="585" y="489" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e3332">İnternet</text>
+    <text x="585" y="505" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#4e6460">IPv4 / ICMP</text>
+
+    <rect x="514" y="522" width="142" height="140" rx="6" fill="#f0f3f1" stroke="#365250" stroke-width="1.3"/>
+    <text x="585" y="578" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4e6460">KATMAN 1-2</text>
+    <text x="585" y="598" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e3332">Ağ Erişimi</text>
+    <text x="585" y="618" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#4e6460">Ethernet / Wi-Fi</text>
+  </g>
+
+  <!-- Middle Right: Encapsulation / Decapsulation PDU Column -->
+  <g>
+    <rect x="668" y="152" width="146" height="510" rx="6" fill="#f9f5e9" stroke="#c6cdc3" stroke-width="1.2"/>
+    <text x="741" y="174" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#a45539">Sarma (Gönderim)</text>
+    <text x="741" y="191" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#234c49">Açma (Alım)</text>
+
+    <!-- Down / Up Side Arrows -->
+    <line x1="681" y1="208" x2="681" y2="646" stroke="#a45539" stroke-width="2.2" marker-end="url(#arrow-terra)"/>
+    <line x1="801" y1="650" x2="801" y2="212" stroke="#234c49" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+
+    <!-- PDU Cards -->
+    <rect x="692" y="234" width="98" height="58" rx="5" fill="#ffffff" stroke="#234c49" stroke-width="1.2"/>
+    <text x="741" y="259" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e3332">Veri</text>
+    <text x="741" y="277" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" fill="#4e6460">Uygulama yükü</text>
+
+    <rect x="692" y="378" width="98" height="58" rx="5" fill="#ffffff" stroke="#1d6fa5" stroke-width="1.2"/>
+    <text x="741" y="403" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#1d6fa5">Segment</text>
+    <text x="741" y="421" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" fill="#4e6460">TCP + Veri</text>
+
+    <rect x="692" y="452" width="98" height="58" rx="5" fill="#ffffff" stroke="#a45539" stroke-width="1.2"/>
+    <text x="741" y="477" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#a45539">Paket</text>
+    <text x="741" y="495" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" fill="#4e6460">IP + Segment</text>
+
+    <rect x="692" y="526" width="98" height="58" rx="5" fill="#ffffff" stroke="#365250" stroke-width="1.2"/>
+    <text x="741" y="551" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1e3332">Çerçeve</text>
+    <text x="741" y="569" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" fill="#4e6460">MAC + Paket + FCS</text>
+
+    <rect x="692" y="600" width="98" height="52" rx="5" fill="#2b4142"/>
+    <text x="741" y="623" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fbf9f3">Bitler</text>
+    <text x="741" y="640" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" fill="#b6d5d1">0 / 1 sinyalleri</text>
+  </g>
+
+  <!-- Right Column: SyscureCorp Real-World Scenario -->
+  <rect x="836" y="152" width="322" height="510" rx="6" fill="#f9f5e9" stroke="#c6cdc3" stroke-width="1.2"/>
+
+  <!-- Step 1 -->
+  <g>
+    <rect x="852" y="168" width="290" height="74" rx="5" fill="#ffffff" stroke="#c6cdc3" stroke-width="1.2"/>
+    <rect x="852" y="168" width="6" height="74" rx="2" fill="#234c49"/>
+    <text x="870" y="188" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#234c49">1. Çalışan Masası (L7 - L4)</text>
+    <text x="870" y="207" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e3332">P026 Özge Tekin - DEP-007 Finans</text>
+    <text x="870" y="226" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#4e6460">Tarayıcı HTTPS/TLS ve TCP 443 paketi üretir</text>
+  </g>
+  <line x1="997" y1="242" x2="997" y2="262" stroke="#a45539" stroke-width="2" marker-end="url(#arrow-terra)"/>
+
+  <!-- Step 2 -->
+  <g>
+    <rect x="852" y="266" width="290" height="74" rx="5" fill="#ffffff" stroke="#c6cdc3" stroke-width="1.2"/>
+    <rect x="852" y="266" width="6" height="74" rx="2" fill="#4e6460"/>
+    <text x="870" y="286" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2b4142">2. Duvar Prizi ve Cat6 Hattı (L1)</text>
+    <text x="870" y="305" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e3332">Finans Odası -&gt; Personel Koridoru</text>
+    <text x="870" y="324" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#4e6460">Çerçeve bitlere dönüşüp koridordan ilerler</text>
+  </g>
+  <line x1="997" y1="340" x2="997" y2="360" stroke="#a45539" stroke-width="2" marker-end="url(#arrow-terra)"/>
+
+  <!-- Step 3 -->
+  <g>
+    <rect x="852" y="364" width="290" height="78" rx="5" fill="#e2efec" stroke="#b6d5d1" stroke-width="1.2"/>
+    <rect x="852" y="364" width="6" height="78" rx="2" fill="#1d6fa5"/>
+    <text x="870" y="384" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1d6fa5">3. Sistem Odası - Kabin 1 Switch (L2)</text>
+    <text x="870" y="404" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e3332">Patch Panel -&gt; Kenar/Omurga Switch</text>
+    <text x="870" y="423" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#4e6460">MAC adresi ve Finans VLAN etiketiyle iletilir</text>
+  </g>
+  <line x1="997" y1="442" x2="997" y2="462" stroke="#a45539" stroke-width="2" marker-end="url(#arrow-terra)"/>
+
+  <!-- Step 4 -->
+  <g>
+    <rect x="852" y="466" width="290" height="78" rx="5" fill="#f9efeb" stroke="#e2c5b8" stroke-width="1.2"/>
+    <rect x="852" y="466" width="6" height="78" rx="2" fill="#a45539"/>
+    <text x="870" y="486" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#a45539">4. Sistem Odası - Firewall (L3 - L4)</text>
+    <text x="870" y="506" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e3332">Finans VLAN -&gt; Sunucu VLAN Geçişi</text>
+    <text x="870" y="525" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#4e6460">Hedef IP ve TCP 443 erişim kuralı doğrulanır</text>
+  </g>
+  <line x1="997" y1="544" x2="997" y2="564" stroke="#234c49" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Step 5 -->
+  <g>
+    <rect x="852" y="568" width="290" height="78" rx="5" fill="#ffffff" stroke="#234c49" stroke-width="1.2"/>
+    <rect x="852" y="568" width="6" height="78" rx="2" fill="#234c49"/>
+    <text x="870" y="588" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#234c49">5. Kabin 2 - Hedef Sunucu (L1 -&gt; L7)</text>
+    <text x="870" y="608" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e3332">Açma (Decapsulation) Tamamlanır</text>
+    <text x="870" y="627" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#4e6460">Başlıklar açılır; uygulama yanıtı geri döner</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="42" y1="680" x2="1158" y2="680" stroke="#c6cdc3" stroke-width="1"/>
+  <text x="42" y="700" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600" fill="#4e6460">SyscureCorp - Aşama 4 / Tur 1 (DEP-013 - Ağ ve İletişim Altyapısı)</text>
+  <text x="1158" y="700" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600" fill="#4e6460">Şematik Eğitim Diyagramı</text>
+</svg>

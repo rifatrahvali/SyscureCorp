@@ -33,8 +33,12 @@ Aşama 4 boyunca 6 BT departmanı alttan üste **"Öğren -> Tasarla -> Dene"** 
 `70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/` altındaki içerikler üç grupta tutulur:
 
 - **Kök dizin (`00 - ...`, `01 - ...`):** Kuruluş tasarımı karar belgeleri ve mimari özetler.
-- **`Öğrenme Rehberleri/`:** Kuramsal temel, ilgili departmanın gerçek iş dünyasındaki görevleri ile topoloji/mimari kavramları.
+- **`Öğrenme Rehberleri/`:** Kuramsal temel, ilgili departmanın gerçek iş dünyasındaki görevleri ile topoloji/mimari kavramları (her rehber görsel diyagramlar ve ileri düzey başvuru için "Derin teknik ek" bölümü içerir).
 - **`Deney Kılavuzları/`:** Kullanıcının kendi ayrı deney ortamında uygulayacağı platformdan bağımsız ve somut deney kılavuzları (uygulama Aşama 5-6'da yapılır).
+
+### Yayınlanan rehberler
+
+- [01 - Ağ Departmanı ve Temel Kavramlar](<Öğrenme Rehberleri/01 - Ağ Departmanı ve Temel Kavramlar.md>) ([DEP-013 - Ağ ve İletişim Altyapısı](<../03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), Modül 1A tamamlandı)
 
 ## Aşama 5 ilk deneme (pilot) adayı
 

@@ -830,8 +830,10 @@ body {
 
 .inspector-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  align-items: center;
+  gap: 6px 12px;
   padding: 10px 16px;
   border-top: 1px solid var(--border);
   background: var(--bg-card);
@@ -843,6 +845,7 @@ body {
   font-weight: 600;
   color: var(--teal-dark);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .footer-link:hover {

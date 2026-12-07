@@ -4,6 +4,12 @@
  * or browser; 3D mesh builder accepts `THREE` via dependency injection.
  */
 
+const BT_SCOPE_GUIDE = {
+  title: '00 - BT Hizmet Kapsamı ve Öncelik Sırası',
+  kind: 'Kapsam Belgesi',
+  href: '../../../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md',
+};
+
 export const IT_LAYER_DEFS = [
   {
     id: 'it-network',
@@ -21,6 +27,14 @@ export const IT_LAYER_DEFS = [
         name: 'Ağ ve İletişim Altyapısı',
         href: '../../../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md',
       },
+    ],
+    guides: [
+      {
+        title: '01 - Ağ Departmanı ve Temel Kavramlar',
+        kind: 'Öğrenme Rehberi',
+        href: '../../../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/Öğrenme Rehberleri/01 - Ağ Departmanı ve Temel Kavramlar.md',
+      },
+      BT_SCOPE_GUIDE,
     ],
     description:
       'Tüm çalışma, toplantı ve karşılama odalarını omurga anahtarlamaya ve koridor/ortak alan Wi-Fi erişim noktalarına bağlayan şematik ağ katmanı.',
@@ -53,6 +67,7 @@ export const IT_LAYER_DEFS = [
         href: '../../../70 - Bilgi Teknolojileri Direktörlüğü/04 - Bilgi Güvenliği ve Erişim/DEP-014 - Bilgi Güvenliği ve Erişim.md',
       },
     ],
+    guides: [BT_SCOPE_GUIDE],
     description:
       '44 çalışan ve 24 birimin yer aldığı tüm çalışma odalarını merkezi dizin, kimlik doğrulama ve temel sunucu hizmetlerine bağlar.',
     roomFilter: (_room, deskCount) => deskCount > 0,
@@ -83,6 +98,7 @@ export const IT_LAYER_DEFS = [
         href: '../../../70 - Bilgi Teknolojileri Direktörlüğü/02 - Sistem ve Sunucu Yönetimi/DEP-012 - Sistem ve Sunucu Yönetimi.md',
       },
     ],
+    guides: [BT_SCOPE_GUIDE],
     description:
       'Tüm personel odalarını dosya paylaşımı, iletişim ve koridordaki ortak yazıcı noktasına bağlar; Mimarlık, Mühendislik ve Proje/Şantiye için kalınlaştırılmış CAD/BIM omurgası içerir.',
     roomFilter: (_room, deskCount) => deskCount > 0,
@@ -108,6 +124,7 @@ export const IT_LAYER_DEFS = [
         href: '../../../70 - Bilgi Teknolojileri Direktörlüğü/05 - Kurumsal Uygulamalar ve Yazılım/DEP-015 - Kurumsal Uygulamalar ve Yazılım.md',
       },
     ],
+    guides: [BT_SCOPE_GUIDE],
     description:
       'Genel Müdürlük, Ticari, Satış, Pazarlama, Çağrı Merkezi, Mali İşler, Satın Alma ve İK birimlerini kurumsal iş uygulamalarına bağlar.',
     roomFilter: (room) =>
@@ -151,6 +168,7 @@ export const IT_LAYER_DEFS = [
         href: '../../../70 - Bilgi Teknolojileri Direktörlüğü/04 - Bilgi Güvenliği ve Erişim/DEP-014 - Bilgi Güvenliği ve Erişim.md',
       },
     ],
+    guides: [BT_SCOPE_GUIDE],
     description:
       'Kritik veri üreten tasarım, mühendislik, şantiye, satış, çağrı merkezi, finans, İK ve BT çalışma alanlarını yedekleme/izleme hattına ve Kabin 1 ↔ Kabin 2 replikasyon köprüsüne bağlar.',
     roomFilter: (room) =>

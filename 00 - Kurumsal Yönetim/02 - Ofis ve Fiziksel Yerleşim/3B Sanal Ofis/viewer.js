@@ -1615,6 +1615,16 @@ function renderItLayerDetail(layerId) {
     )
     .join('');
 
+  const guidesHtml = (def.guides || [])
+    .map(
+      (g) => `
+      <a class="doc-link" href="${escapeHtml(toDocViewerHref(g.href))}" target="_blank" rel="noopener">
+        <span>${escapeHtml(g.title)} <small style="opacity:0.82">(${escapeHtml(g.kind)})</small></span>
+        <span>↗</span>
+      </a>`
+    )
+    .join('');
+
   const extrasLines = [];
   if (extras.wifiAps.length > 0) extrasLines.push(`${extras.wifiAps.length} koridor Wi-Fi AP noktası`);
   if (extras.sharedPrinters.length > 0) extrasLines.push('Ortak yazıcı / MFP noktası');
@@ -1653,6 +1663,13 @@ function renderItLayerDetail(layerId) {
       <h3>Katman Açıklaması</h3>
       <p>${escapeHtml(def.description)}</p>
     </div>
+
+    ${
+      guidesHtml
+        ? `<div class="sub-list-title">Öğrenme ve Tasarım Rehberleri</div>
+           <div class="action-links">${guidesHtml}</div>`
+        : ''
+    }
 
     <div class="sub-list-title">Sorumlu Birimler</div>
     <div class="action-links">${unitsHtml}</div>
