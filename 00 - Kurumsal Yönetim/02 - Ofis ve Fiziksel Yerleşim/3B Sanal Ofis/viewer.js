@@ -14,7 +14,7 @@ import {
   GUIDED_STEP_META,
   getRoomEngineeringProfile,
   createBuildStudio,
-} from './build-studio.js?v=20261208b';
+} from './build-studio.js?v=20261208e';
 
 const SCENE_URL = './ofis-sahnesi.json';
 
@@ -2178,12 +2178,23 @@ function executeGuideAction(action, ev) {
     renderStudioUI();
     return;
   }
+  if (Number.isInteger(action.stepIndex)) {
+    studioCtrl.setGuidedStep(action.stepIndex);
+    guidePhaseByStep.set(action.stepIndex, 'learn');
+    renderStudioUI();
+    return;
+  }
   if (action.groupId) studioCtrl.setActiveGroup(action.groupId);
   if (action.toolId) studioCtrl.setActiveTool(action.toolId);
   if (action.focusRoomId) {
     studioCtrl.uiState.selectedRoomId = action.focusRoomId;
     focusRoomById(action.focusRoomId);
   }
+  if (action.placeInRack) {
+    studioCtrl.handleSceneClick({ pickType: 'room', roomId: action.focusRoomId });
+    studioCtrl.setActiveTool('select');
+  }
+  if (action.linkId) studioCtrl.selectLink(action.linkId);
   if (action.tab === 'packet' || action.tab === 'cli') {
     toolsSubTab = action.tab;
     studioCtrl.setActiveTab('tools');
@@ -2191,6 +2202,7 @@ function executeGuideAction(action, ev) {
     studioCtrl.setActiveTab(action.tab);
   }
   renderStudioUI();
+  if (action.linkId) document.getElementById('cfgLinkMode')?.focus();
 }
 
 function renderCheckStepsHtml(steps) {
@@ -2224,7 +2236,7 @@ function renderStudioGuideTab(bodyEl, st, ui, ev) {
   const phase = guidePhaseByStep.get(stepIdx) || 'learn';
 
   const nextPendingCheck = checks.find((chk) => !chk.ok) || null;
-  const activeAction = nextPendingCheck?.action
+  let activeAction = nextPendingCheck?.action
     ? nextPendingCheck.action
     : stage.completed && stepIdx < ev.stages.length - 1
       ? { nextStep: true, labelTr: 'Sonraki Adıma Geç →' }
@@ -2235,6 +2247,19 @@ function renderStudioGuideTab(bodyEl, st, ui, ev) {
           tab: meta.tab,
           labelTr: meta.ctaLabel,
         };
+
+  const rackPlacement = activeAction === nextPendingCheck?.action && activeAction.focusRoomId === 'room-06'
+    ? studioCtrl.getRackPlacement(activeAction.toolId)
+    : null;
+  if (rackPlacement) {
+    activeAction = {
+      ...activeAction,
+      placeInRack: true,
+      labelTr: rackPlacement.available
+        ? `${HARDWARE_CATALOG[activeAction.toolId].name} → ${rackPlacement.label} · Yerleştir`
+        : 'Rack dolu',
+    };
+  }
 
   const stepHeaderHtml = `
     <div class="guide-step-head">
@@ -2287,11 +2312,11 @@ function renderStudioGuideTab(bodyEl, st, ui, ev) {
   } else {
     let focusTaskHtml = '';
     if (nextPendingCheck) {
-      const hasAction = Boolean(nextPendingCheck.action);
+      const hasAction = Boolean(nextPendingCheck.action) && !rackPlacement;
       const hintHtml = nextPendingCheck.hintTr
-        ? `<div class="guide-check-hint">${escapeHtml(nextPendingCheck.hintTr)}</div>`
+        ? `<div class="guide-check-hint">${escapeHtml(rackPlacement?.available ? `Hedef ${rackPlacement.label}. Yerleştirdikten sonra cihaz sahnede seçilir.` : nextPendingCheck.hintTr)}</div>`
         : '';
-      const stepsHtml = renderCheckStepsHtml(nextPendingCheck.stepsTr);
+      const stepsHtml = rackPlacement ? '' : renderCheckStepsHtml(nextPendingCheck.stepsTr);
       const cueHtml = hasAction ? `<span class="guide-check-cue" aria-hidden="true">Uygula ↗</span>` : '';
       const actionAttrs = hasAction
         ? `data-focus-task="1" role="button" tabindex="0" title="${escapeHtml(nextPendingCheck.action.labelTr || 'Aracı seç / Odaklan')}"`
@@ -2318,7 +2343,7 @@ function renderStudioGuideTab(bodyEl, st, ui, ev) {
       <section class="guide-step-card ${stage.completed ? 'is-done' : ''}" aria-label="Uygulama fazı">
         ${stepHeaderHtml}
         <div class="guide-task-progress-row">
-          <span class="guide-task-progress-label">Görev ${doneCount} / ${totalCount}</span>
+          <span class="guide-task-progress-label">${doneCount} / ${totalCount} tamamlandı</span>
           <span class="guide-task-progress-pct">%${taskPct}</span>
         </div>
         <div class="guide-progress-track" title="Adım görev ilerlemesi: %${taskPct}">
@@ -2326,7 +2351,7 @@ function renderStudioGuideTab(bodyEl, st, ui, ev) {
         </div>
         <h3 class="guide-step-title">${escapeHtml(stage.title)}</h3>
         ${focusTaskHtml}
-        <button type="button" class="guide-cta-btn" id="btnGuideAction">${escapeHtml(activeAction.labelTr)}</button>
+        <button type="button" class="guide-cta-btn" id="btnGuideAction" ${rackPlacement && !rackPlacement.available ? 'disabled' : ''}>${escapeHtml(activeAction.labelTr)}</button>
       </section>
     `;
 
@@ -2566,6 +2591,8 @@ function renderStudioConfigTab(bodyEl, st, ui, ev) {
     const link = st.links.find((l) => l.id === ui.selectedLinkId);
     const le = link ? ev.linkEval[link.id] : null;
     if (link && le) {
+      const endpointLabel = (uid) => st.nodes.find((node) => node.uid === uid)?.label || uid;
+      const linkLabel = `${endpointLabel(link.fromUid)} ↔ ${endpointLabel(link.toUid)}`;
       const vlanOpts = ev.vlans
         .map((v) => `<option value="${v.id}" ${v.id === link.vlanId ? 'selected' : ''}>VLAN ${v.id} - ${escapeHtml(v.name)}</option>`)
         .join('');
@@ -2574,8 +2601,10 @@ function renderStudioConfigTab(bodyEl, st, ui, ev) {
         .join('');
       selectionHtml = `
         <div class="studio-card">
-          <h3>${escapeHtml(link.cableType.toUpperCase())} Kablo (${le.lengthM}m)</h3>
+          <h3>${escapeHtml(linkLabel)}</h3>
+          <p>${escapeHtml(link.cableType.toUpperCase())} · ${le.lengthM} m</p>
           <div class="studio-form-row">
+            <label for="cfgLinkMode">Port Mode</label>
             <select id="cfgLinkMode" class="studio-select">
               <option value="access" ${link.mode !== 'trunk' ? 'selected' : ''}>Access Port</option>
               <option value="trunk" ${link.mode === 'trunk' ? 'selected' : ''}>802.1Q Trunk</option>

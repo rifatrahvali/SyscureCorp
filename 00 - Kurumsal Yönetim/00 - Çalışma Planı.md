@@ -54,11 +54,11 @@ Tur 1 rehberinin altıncı dersinde IP, SVI ve DHCP anlatımı ve görev sıras�
 
 ## Aktif devir notu
 
-- **Tarih / Ajan:** 08.12.2026 - Codex, çok ajanlı geliştirme.
-- **Alt görev:** 3B görünümde bakışı iki sabit açıya indirmek ve ok tuşlarını WASD hareketine bağlamak.
-- **Son doğrulanan sonuç:** Tarayıcıda 45° ve üstten 90° geçişi, seçili düğme durumu ve dikey sürüklemede eğimin sabit kalması incelendi. JavaScript sözdizimi ve değişiklik biçimi denetimleri geçti.
-- **Bekleyen kontrol:** Kullanıcının yeni hareket hissini değerlendirmesi açık.
-- **İlk devam adımı:** Rehberin ilk ekran yoğunluğunu ve dördüncü ile sekizinci derslerin başarı koşullarını ayrı alt görevlerde ele almak. Modül 1B kararları #8 kapsamında izlenir.
+- **Tarih / Ajan:** 08.12.2026 - Codex.
+- **Alt görev:** Ağ rehberinde rack yerleştirme ve uplink ayarına erişimi iyileştirmek.
+- **Son doğrulanan sonuç:** Tarayıcıda Firewall ve ISP WAN cihazları görev kartından U1 ve U2 konumlarına yerleştirildi. Eksik uplink için 4. derse yönlendirme doğrulandı. Ağ motorunda boş ve örnek ağ ile Access modundaki ve kaldırılmış uplink sınandı.
+- **Bekleyen kontrol:** Dolu rack üzerinde uçtan uca kullanım ve anlaşılabilirlik denemesi.
+- **İlk devam adımı:** #12 kapsamında 6. ve 8. derslerde gözlemlenebilir görev sonuçlarını iyileştirmek. Modül 1B kararları #8 kapsamında izlenir.
 
 ## Aşamalar
 
@@ -99,4 +99,4 @@ Aşama 4 kapsamında kapatılanlar: BT hizmet kapsamı ve öncelik sırası (#7 
 | 9 | Gizlilik sınıfları | Personel, mali, müşteri ve teknik verinin görünürlüğü tanımlı değil. | Tur 3 kapsamında [DEP-014 - Bilgi Güvenliği ve Erişim](<../70 - Bilgi Teknolojileri Direktörlüğü/04 - Bilgi Güvenliği ve Erişim/DEP-014 - Bilgi Güvenliği ve Erişim.md>) ile ele alınacak. |
 | 10 | Belge bakımı | Kod + ad, profil şablonu ve tek kaynak kuralı yeni; sonraki değişikliklerde tutarlılık korunmalı. | Her değişiklikte link, kod + ad ve kaynak tekrarı kontrolü. |
 | 11 | Deney ortamı | Kullanıcı ayrı deney ortamını araştırıyor. | Deney kılavuzları Aşama 4 boyunca hazırlanır; uygulama Aşama 5-6'da yapılır. |
-| 12 | Etkileşimli rehber | Altıncı dersin adres alma örneği geliştirildi. [İncelemedeki](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#etkileşimli-rehberin-incelemesi>) ilk ekran yoğunluğu ve diğer derslerin başarı ölçütleri açık. | İlk ekranın işlem yoğunluğunu ve dördüncü ile sekizinci derslerin başarı koşullarını ayrı alt görevlerde düzeltmek. |
+| 12 | Etkileşimli rehber | Altıncı dersin adres alma örneği geliştirildi. [İncelemedeki](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#etkileşimli-rehberin-incelemesi>) ilk ekran yoğunluğu ve diğer derslerin başarı ölçütleri açık. | Rack yerleştirme ve uplink hedef seçimi geliştirildi. Kalan derslerde açıklamalar, teknik terimler ve başarı ölçütleri ele alınacak. |

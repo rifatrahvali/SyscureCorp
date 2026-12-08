@@ -2096,8 +2096,17 @@ export function evaluateNetworkState(state, sceneData) {
   const apipaCount = allEndpoints.filter((ne) => ne.apipa).length;
   const activeIpCount = allEndpoints.filter((ne) => ne.ip && !ne.apipa).length;
 
-  const hasTrunkLink = Object.values(linkEval).some((le) => le.mode === 'trunk' && le.up);
-  const missingTrunkAlert = alerts.some((a) => a.code === 'ERR_MISSING_TRUNK');
+  const switchUplinks = Object.values(linkEval).filter((link) => {
+    const categories = [link.fromUid, link.toUid].map((uid) => nodeEval[uid]?.model.category);
+    return categories.includes('switch') && categories.includes('core');
+  });
+  const hasTrunkLink = switchUplinks.some((link) => link.mode === 'trunk' && link.up);
+  const missingTrunkAlert = alerts.find((alert) => alert.code === 'ERR_MISSING_TRUNK');
+  const uplinkToConfigure = switchUplinks.find((link) => link.up && link.mode !== 'trunk');
+  const openLinkSettings = (linkId) => ({
+    toolId: 'select', tab: 'config', focusRoomId: 'room-06', linkId,
+    labelTr: 'Uplink Port Mode ayarını aç →',
+  });
   const hasValidCidrs = parsedVlans.every((v) => v.validCidr && v.overlapWith.length === 0 && !v.exhausted);
   const fwNatEnabled = firewalls.some((fw) => nodeByUid.get(fw.uid)?.config?.natEnabled !== false);
   const hasGuestDenyAcl = (state.acls || []).some(
@@ -2252,11 +2261,13 @@ export function evaluateNetworkState(state, sceneData) {
     stage6ApipaAction = { groupId: 'cabling', toolId: 'cable-om4', focusRoomId: 'room-06', labelTr: 'OM4 Fiber Seç (Switch ↔ Core Bağla) →' };
   }
 
+  let stage7InfraLabel = 'Firewall NAT ayarını aç';
   let stage7InfraHint = '';
   let stage7InfraSteps = [];
   let stage7InfraAction = null;
   if (firewalls.length === 0) {
-    stage7InfraHint = "Güvenlik grubundan Firewall 3105 seçip Sistem odası içindeki Kabin 1'e yerleştirin.";
+    stage7InfraLabel = 'Firewall 3105’i rack’e yerleştir';
+    stage7InfraHint = "Firewall 3105’i görev kartında gösterilen rack konumuna yerleştirin.";
     stage7InfraSteps = [
       '1. Alttaki araç çubuğundan Güvenlik grubuna tıkla',
       '2. Firewall 3105 aracını seç',
@@ -2264,7 +2275,8 @@ export function evaluateNetworkState(state, sceneData) {
     ];
     stage7InfraAction = { groupId: 'security', toolId: 'fw-secure-3105', focusRoomId: 'room-06', labelTr: "Firewall 3105 Seç & Kabin 1'e Git →" };
   } else if (wans.length === 0) {
-    stage7InfraHint = "Güvenlik grubundan ISP WAN seçip Sistem odası içindeki Kabin 1'e yerleştirin.";
+    stage7InfraLabel = 'ISP WAN cihazını rack’e yerleştir';
+    stage7InfraHint = "ISP WAN cihazını görev kartında gösterilen rack konumuna yerleştirin.";
     stage7InfraSteps = [
       '1. Alttaki araç çubuğundan Güvenlik grubuna tıkla',
       '2. ISP WAN aracını seç',
@@ -2272,6 +2284,7 @@ export function evaluateNetworkState(state, sceneData) {
     ];
     stage7InfraAction = { groupId: 'security', toolId: 'wan-isp-ont', focusRoomId: 'room-06', labelTr: "ISP WAN Seç & Kabin 1'e Git →" };
   } else if (!fwConnectedToCore || !fwConnectedToWan) {
+    stage7InfraLabel = 'Core Switch, Firewall ve ISP WAN bağlantılarını kur';
     stage7InfraHint = "Kablo grubundan OM4 Fiber (veya Cat6A) seçip Kabin 1'de C9500 Core <-> Firewall 3105 ve Firewall 3105 <-> ISP WAN kablolarını bağlayın.";
     stage7InfraSteps = [
       '1. Alttaki Kablo grubundan OM4 Fiber (veya Cat6A) aracını seç',
@@ -2427,7 +2440,7 @@ export function evaluateNetworkState(state, sceneData) {
     },
     {
       ...DYNAMIC_STAGES[3],
-      completed: accessSwitches.length > 0 && cores.length > 0 && !hasLoopStorm,
+      completed: switchUplinks.some((link) => link.up) && !hasLoopStorm,
       checks: [
         {
           label: 'Access Switch + L3 Collapsed Core Switch kurulu',
@@ -2454,6 +2467,12 @@ export function evaluateNetworkState(state, sceneData) {
               : { groupId: 'switching', toolId: 'sw-c9200l-48p', focusRoomId: 'room-06', labelTr: "C9200L-48P Seç & Kabin 1'e Git →" },
         },
         {
+          label: 'Access Switch ile Core Switch arasında uplink kur',
+          ok: switchUplinks.some((link) => link.up),
+          hintTr: 'OM4 Fiber ile önce Access Switch’i, sonra Core Switch’i seçin.',
+          action: { groupId: 'cabling', toolId: 'cable-om4', focusRoomId: 'room-06', labelTr: 'OM4 Fiber aracını seç →' },
+        },
+        {
           label: '0 adet L2 Broadcast Fırtınası (RSTP / LACP)',
           ok: !hasLoopStorm,
           hintTr: "Yedekli switch bağlantısında RSTP kapalı. Seç aracıyla Kabin 1'deki Switch veya C9500 Core'a tıklayıp Ayar sekmesinden RSTP veya LACP kutusunu açın.",
@@ -2471,27 +2490,20 @@ export function evaluateNetworkState(state, sceneData) {
       completed: hasTrunkLink && !missingTrunkAlert,
       checks: [
         {
-          label: 'Anahtarlar arası 802.1Q Trunk hattı aktif',
+          label: 'Access Switch ↔ Core Switch uplink’ini Trunk yap',
           ok: hasTrunkLink,
-          hintTr: "Seç aracıyla Kabin 1'deki C9200L-48P <-> C9500 Core uplink kablosuna tıklayın, ardından üstten Ayar sekmesine geçip port modunu 802.1Q Trunk yapın.",
-          stepsTr: [
-            '1. Alttaki araç çubuğundan Seç aracına tıkla',
-            "2. Sistem odası (Kabin 1) içindeki C9200L-48P ile C9500 Core arasındaki OM4 Fiber kabloya tıkla",
-            '3. Sağ panelde üstten Ayar sekmesine geç',
-            '4. Seçili Cihaz / Kablo kartındaki port modu menüsünden 802.1Q Trunk seç',
-          ],
-          action: { toolId: 'select', tab: 'config', focusRoomId: 'room-06', labelTr: 'Seç & Ayar Sekmesine Git (Trunk) →' },
+          hintTr: uplinkToConfigure
+            ? 'Uplink ayarını açın ve Port Mode alanında 802.1Q Trunk seçin.'
+            : 'Önce 4. adımda Access Switch ile Core Switch arasında çalışan bir uplink kurun.',
+          action: uplinkToConfigure
+            ? openLinkSettings(uplinkToConfigure.id)
+            : { stepIndex: 3, labelTr: '4. adıma git · Switch uplink →' },
         },
         {
-          label: 'Eksik Trunk kaynaklı VLAN kopması yok',
-          ok: !missingTrunkAlert,
-          hintTr: "Access moda bırakılmış bir uplink kablosu VLAN trafiğini kesiyor. Seç aracıyla Kabin 1'deki Switch <-> Core (veya Patch <-> Switch) kablosuna tıklayıp Ayar sekmesinden 802.1Q Trunk seçin.",
-          stepsTr: [
-            '1. Alttaki araç çubuğundan Seç aracına tıkla',
-            "2. Kabin 1'deki Switch <-> Core (veya Patch 48P <-> C9200L-48P) uplink kablosuna tıkla",
-            '3. Üstten Ayar sekmesine geç ve Seçili Cihaz / Kablo kartında 802.1Q Trunk modunu seç',
-          ],
-          action: { toolId: 'select', tab: 'config', focusRoomId: 'room-06', labelTr: 'Seç & Ayar Sekmesine Git (VLAN/Trunk) →' },
+          label: 'VLAN trafiğini kesen Trunk uyarılarını kontrol et',
+          ok: hasTrunkLink && !missingTrunkAlert,
+          hintTr: 'VLAN trafiğini kesen bağlantının Port Mode ayarını kontrol edin.',
+          action: missingTrunkAlert?.linkId ? openLinkSettings(missingTrunkAlert.linkId) : null,
         },
       ],
     },
@@ -2524,7 +2536,7 @@ export function evaluateNetworkState(state, sceneData) {
       completed: firewalls.length > 0 && wans.length > 0 && fwConnectedToCore && fwConnectedToWan && fwNatEnabled && hasGuestDenyAcl && hasWanPermitAcl,
       checks: [
         {
-          label: 'Cisco Secure Firewall 3105 + ISP WAN bağlı ve NAT aktif',
+          label: stage7InfraLabel,
           ok: fwConnectedToCore && fwConnectedToWan && fwNatEnabled,
           hintTr: stage7InfraHint,
           stepsTr: stage7InfraSteps,
@@ -2532,7 +2544,7 @@ export function evaluateNetworkState(state, sceneData) {
         },
         {
           label: 'Misafir -> Kurumsal/Finans (VLAN 99 -> 30) engelleme ACL aktif',
-          ok: hasGuestDenyAcl,
+          ok: fwConnectedToCore && fwConnectedToWan && hasGuestDenyAcl,
           hintTr: 'Üstten Ayar sekmesindeki Firewall ACL Kuralları tablosunda 99->30 DENY kuralının Aktif kutusunu işaretleyin (yoksa alttan VLAN 99 -> VLAN 30 -> DENY + Ekle yapın).',
           stepsTr: [
             '1. Sağ panelde üstten Ayar sekmesine geç ve Firewall ACL Kuralları kartına kaydır',
@@ -2543,7 +2555,7 @@ export function evaluateNetworkState(state, sceneData) {
         },
         {
           label: 'İç ağ -> İnternet (WAN) çıkış izin kuralı (PERMIT) aktif',
-          ok: hasWanPermitAcl,
+          ok: fwConnectedToCore && fwConnectedToWan && hasWanPermitAcl,
           hintTr: 'Üstten Ayar sekmesindeki Firewall ACL Kuralları tablosunda any->wan PERMIT kuralının Aktif kutusunu işaretleyin (yoksa Any -> WAN -> PERMIT + Ekle yapın).',
           stepsTr: [
             '1. Sağ panelde üstten Ayar sekmesine geç ve Firewall ACL Kuralları kartına kaydır',

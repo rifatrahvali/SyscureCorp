@@ -62,6 +62,12 @@ Aşama 4 boyunca 6 BT departmanı alttan üste **"Öğren -> Tasarla -> Dene"** 
 
 08.12.2026 tarihinde altıncı dersin öğrenme metni Finans bilgisayarının adres alması ve ağ geçidine ulaşması örneğiyle güncellendi. DHCP ile SVI kavramları ayrı işlevleriyle açıklandı; boş binada ilk görev bilgisayar yerleştirmeye yöneliyor ve ilerleme 0/2 gösteriyor. Alt ağ kontrolü adres alma görevini izliyor. Bu değişiklik yeni bir adres planı veya BT mimarisi kararı oluşturmaz.
 
+08.12.2026 tarihli ikinci incelemede yerleştirme ve yapılandırma arasındaki geçiş ele alındı. Boş binada 5. adım %50, 7. adım %67 ilerleme gösterdi. Trunk görevi ilgili bağlantıyı seçmeden genel Ayar ekranını açıyor. Firewall görevi kamerayı sistem odasına getiriyor. Yerleştirme kodu sistem odasını hedef kabul edip rack ve U konumunu otomatik seçiyor. Görev metni ise doğrudan Kabin 1’e tıklamayı tarif ediyor.
+
+Önerilen ilk iyileştirme, uygulama kartında hedef rack ve U konumunu yerleştirmeden önce göstermek ve yapılandırılacak cihazı veya bağlantıyı aynı karttan seçtirmektir. Ders anlatımı bir ofis cihazı üzerinden gözlenecek sonucu açıklamalı. Ekran ve kılavuzda Rack, Switch, Uplink, Trunk, Access Port, Subnet, Default Gateway ve ACL gibi teknik adlar tutarlı kullanılmalı, açıklamalar sade Türkçe yazılmalıdır.
+
+İyileştirme kapsamında uygulama kartı rack cihazı için hedef rack ve U konumunu yerleştirme öncesinde gösterir. Ana düğme cihazı mevcut modelin sıradaki boş konumuna yerleştirir ve sahnede seçer. Trunk görevi ilgili uplink’i seçer ve Port Mode alanını açar. Uplink eksikse 4. derse yönlendirir. 4. ders çalışan uplink’i tamamlanma koşulu olarak doğrular. 5. ve 7. derslerin ilerlemesi önkoşullar oluştuğunda artar. Öğrenme ekranlarında Access Port, uplink, Trunk, Firewall, ACL ve NAT terimleri Finans bilgisayarı örneği üzerinden anlatılır.
+
 ## Aşama 5 ilk deneme (pilot) adayı
 
 İlk uçtan uca deneme hizmeti olarak **Katman 1 çekirdeği** seçilmiştir: [DEP-013 - Ağ ve İletişim Altyapısı](<../03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>) kapsamında temel ağ bölümlendirme (VLAN), DNS ve DHCP kurulumu.

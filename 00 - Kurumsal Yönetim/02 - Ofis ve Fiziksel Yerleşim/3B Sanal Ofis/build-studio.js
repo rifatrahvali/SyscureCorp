@@ -15,7 +15,7 @@ import {
   generateCiscoCli,
   buildReferenceStarterState,
   applyFaultChallenge,
-} from './network-engine.js?v=20261208b';
+} from './network-engine.js?v=20261208e';
 
 export {
   SCALE_MODES,
@@ -155,10 +155,10 @@ export const GUIDED_STEP_META = [
     tab: 'config',
     ctaLabel: 'Seç & Ayar Sekmesine Git (Trunk) →',
     goalTr: "Seç aracıyla Kabin 1'deki C9200L-48P <-> C9500 Core uplink kablosuna tıklayın; üstten Ayar sekmesindeki Seçili Cihaz / Kablo kartından modu 802.1Q Trunk yapın.",
-    learnTr: 'Aynı binada Muhasebe, Mimarlık ve Misafirler aynı koridoru paylaşsa da odaları ayrıdır; VLAN da aynı kabloda bölümleri sanal duvarlarla ayırır. Anahtarlar arası Trunk hattı ise tüm bölümlerin trafiğini etiketleyip tek otoyoldan karışmadan taşıyan çok şeritli yol gibidir.',
+    learnTr: 'Finans bilgisayarı Access Port üzerinden kendi VLAN’ına girer. Trafik Core Switch’e giderken diğer VLAN’larla aynı uplink’i paylaşır. Uplink’i Trunk yaptığınızda 802.1Q etiketleri her trafiğin hangi VLAN’a ait olduğunu korur.',
     conceptsTr: [
       { term: 'VLAN', desc: 'Aynı kablo altyapısı üzerinde Finans, Teknik ve Misafir gibi birimleri birbirinden sanal olarak ayıran ağ bölümü.' },
-      { term: '802.1Q Trunk', desc: 'Birden fazla bölümün (VLAN) trafiğini etiketleyerek tek kablodan anahtarlar arasında taşıyan ana hat.' },
+      { term: '802.1Q Trunk', desc: 'Birden fazla bölümün (VLAN) trafiğini etiketleyerek tek uplink üzerinden switch’ler arasında taşıyan port modu.' },
       { term: 'Access Port', desc: 'Bilgisayar veya yazıcı gibi tek bir cihazın bağlandığı ve yalnızca tek bir VLAN taşıyan uç port.' },
     ],
     whyTr: '802.1Q Trunk portları birden fazla VLAN’ı tek OM4 Fiber omurgada taşır; Access modda bırakılan uplink VLAN trafiğini keser.',
@@ -187,11 +187,11 @@ export const GUIDED_STEP_META = [
     tab: 'config',
     ctaLabel: "Firewall 3105 Seç & Kabin 1'e Git →",
     goalTr: "Güvenlik grubundan Firewall 3105 ve ISP WAN'ı Kabin 1'e yerleştirip OM4 Fiber ile bağlayın; Ayar sekmesinden NAT / PAT ve Misafir (VLAN 99) -> Finans DENY ACL kuralını aktif edin.",
-    learnTr: 'Ofis ağını dış internete bağlarken kapıya bir güvenlik görevlisi (Firewall) koyuyoruz. Bu görevli içerideki çalışanların internete çıkmasına izin verirken, misafirlerin Finans veya sunucu odalarına girmesini kurallarla engeller.',
+    learnTr: 'Finans bilgisayarı internete çıkarken trafiği Core Switch’ten Firewall’a gelir. Firewall, ACL kurallarına göre trafiğe izin verir veya trafiği engeller. İzin verilen internet trafiğinde NAT, iç IP adresini WAN tarafında kullanılan adrese çevirir.',
     conceptsTr: [
-      { term: 'NGFW Firewall', desc: 'Şirket ağı ile internet arasındaki kapıda durup zararlı veya yetkisiz trafiği durduran güvenlik duvarı.' },
+      { term: 'Firewall', desc: 'Şirket ağı ile internet arasındaki kapıda durup zararlı veya yetkisiz trafiği durduran güvenlik duvarı.' },
       { term: 'NAT', desc: 'İçerideki özel ofis IP adreslerini dış internette geçerli tek bir çıkış adresine çeviren mekanizma.' },
-      { term: 'ACL (Erişim Kuralı)', desc: 'Hangi bölümün nereye erişebileceğini (izin veya engel) belirleyen güvenlik listesi.' },
+      { term: 'ACL · Permit / Deny', desc: 'Hangi bölümün nereye erişebileceğini (izin veya engel) belirleyen güvenlik listesi.' },
     ],
     whyTr: 'Sınır güvenliği (NGFW + NAT / PAT + ACL) Misafir VLAN 99 trafiğini Finans/Sunucu ağlarından izole ederken iç ağa güvenli WAN çıkışı sağlar.',
   },
@@ -364,6 +364,7 @@ export function createBuildStudio(THREE, sceneData, options = {}) {
       (n) => n.roomId === 'room-06' && isRackMountableModel(HARDWARE_CATALOG[n.modelId])
     );
     const totalIdx = rackNodes.length;
+    if (totalIdx >= rackCabinets.length * RACK_SLOTS_PER_CABINET) return null;
     const rackIndex = Math.min(rackCabinets.length - 1, Math.floor(totalIdx / RACK_SLOTS_PER_CABINET));
     const rackSlot = totalIdx % RACK_SLOTS_PER_CABINET;
     const cab = rackCabinets[rackIndex] || rackCabinets[0];
@@ -834,6 +835,7 @@ export function createBuildStudio(THREE, sceneData, options = {}) {
         model.category === 'wan';
       if (resolvedRoomId === 'room-06') {
         const slot = getNextRackSlot();
+        if (!slot) return { show: true, valid: false, modelId: tool, x: svgX, y: svgY, elev: 16, reasonTr: 'Rack dolu.' };
         return {
           show: true,
           valid: true,
@@ -1412,6 +1414,10 @@ export function createBuildStudio(THREE, sceneData, options = {}) {
 
     if (resolvedRoomId === 'room-06' && isRackMountableModel(model)) {
       const slot = getNextRackSlot();
+      if (!slot) {
+        uiState.lastNotice = { type: 'warn', text: 'Rack dolu. Yerleştirmek için bir U konumu boşaltın.' };
+        return { changed: false, evalRes: lastEval || evaluate() };
+      }
       const placed = addNodeInstance(tool, 'room-06', slot.x, slot.y, null, {
         slot: 'rack',
         rackIndex: slot.rackIndex,
@@ -1419,12 +1425,13 @@ export function createBuildStudio(THREE, sceneData, options = {}) {
       });
       if (placed) {
         uiState.selectedNodeUid = placed.uid;
+        uiState.selectedLinkId = null;
         if (['switch', 'core', 'firewall'].includes(model.category)) {
           uiState.cliNodeUid = placed.uid;
         }
         uiState.lastNotice = {
           type: 'ok',
-          text: `${placed.label} ${slot.cabinetLabel} (${slot.rackSlot + 1}U) yuvasına takıldı.`,
+          text: `${placed.label} → Rack ${slot.rackIndex + 1} · U${slot.rackSlot + 1} konumuna yerleştirildi.`,
         };
         saveState();
         return { changed: true, evalRes: rebuildMeshes() };
@@ -1692,6 +1699,17 @@ export function createBuildStudio(THREE, sceneData, options = {}) {
       uiState.cliNodeUid = firstCli ? firstCli.uid : null;
       saveState();
       return rebuildMeshes();
+    },
+    getRackPlacement(modelId) {
+      if (!isRackMountableModel(HARDWARE_CATALOG[modelId])) return null;
+      const slot = getNextRackSlot();
+      return { label: slot ? `Rack ${slot.rackIndex + 1} · U${slot.rackSlot + 1}` : 'Rack dolu', available: Boolean(slot) };
+    },
+    selectLink(linkId) {
+      if (!state.links.some((link) => link.id === linkId)) return;
+      uiState.selectedLinkId = linkId;
+      uiState.selectedNodeUid = null;
+      rebuildMeshes();
     },
     selectNode(uid) {
       uiState.selectedNodeUid = uid;
