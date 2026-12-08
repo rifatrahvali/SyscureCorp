@@ -1,0 +1,11 @@
+# Agent result
+- Agent / Task ID:
+- Status: done / partial / blocked
+- Scope and assumptions:
+- Findings and severity:
+- Evidence (paths, lines, links, commands):
+- Files changed:
+- Validation (executed, result, not executed and why):
+- Risk / rollback:
+- Decisions or approvals needed:
+- Handoff / next step / owner:

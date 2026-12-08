@@ -10,11 +10,15 @@ Bu plan, tanımlı şirket modeli üzerinde BT altyapısı kurma ve 3B portföy 
 
 ## Şimdiki hedef
 
+BT tasarımı ve etkileşimli rehber çalışmalarında rol seçimi için [Ajan ve Skill Rehberi](<Ajan ve Skill Rehberi/README.md>) kullanılır.
+
 Birleşik 3B stüdyonun görünüm ve ayar düzenlemesinden sonra Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), [P041 Merve Kılıç](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) kapsamında IPv4, Subnetting ve VLAN kararlarını verip `01 - Ağ ve İletişim Tasarımı.md` belgesini oluşturmak.
 
 Tur 1 rehberinin altıncı dersinde IP, SVI ve DHCP anlatımı ve görev sırası geliştirildi. Diğer [etkileşimli rehber incelemesi](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#etkileşimli-rehberin-incelemesi>) bulguları açık konudur.
 
 ## Durum
+
+- **Ajan ve skill entegrasyonu:** Uzmanlık paketi [Ajan ve Skill Rehberi](<Ajan ve Skill Rehberi/README.md>) üzerinden mevcut çalışma düzenine bağlandı.
 
 - **Hazır:** Şirket profili, organizasyon şeması, birim kataloğu, birim belgeleri ve personel dosyaları (kullanıcı incelemesiyle onaylandı).
 - **Tamamlanan:** Aşama 2 isimli kat planı ve Aşama 3 - Çıktı 1 sade 3B sanal ofis haritası ile yerleşik belge okuyucu ([Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>)) kullanıcı tarafından onaylandı. Aşama 4 kapsamında #7 BT hizmet kapsamı ve öncelik sırası ([00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>)), 3B görüntüleyicide 5 renkli BT hizmet katmanı tasarım önizlemesi, 3B Ağ Mühendisliği Stüdyosunun görünüm ve ayar düzenlemesi ve Tur 1 - Modül 1A öğrenme rehberi ([01 - Ağ Departmanı ve Temel Kavramlar](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/Öğrenme Rehberleri/01 - Ağ Departmanı ve Temel Kavramlar.md>)) tamamlandı.
@@ -54,6 +58,8 @@ Tur 1 rehberinin altıncı dersinde IP, SVI ve DHCP anlatımı ve görev sıras�
 
 ## Aktif devir notu
 
+- **Ajan ve skill entegrasyonu:** 08.12.2026 - Codex. Ajan tanımları, skill başlıkları ve göreli bağlantılar statik olarak doğrulandı. İlk çalışma zamanı kontrolü yeni bir Codex sohbetinde bir uzman rol ve bir SyscureCorp skill’i üzerinden yapılacak. Ağ rehberindeki uygulama işi aşağıdaki nottan devam eder.
+
 - **Tarih / Ajan:** 08.12.2026 - Codex.
 - **Alt görev:** Ağ rehberinde rack yerleştirme ve uplink ayarına erişimi iyileştirmek.
 - **Son doğrulanan sonuç:** Tarayıcıda Firewall ve ISP WAN cihazları görev kartından U1 ve U2 konumlarına yerleştirildi. Eksik uplink için 4. derse yönlendirme doğrulandı. Ağ motorunda boş ve örnek ağ ile Access modundaki ve kaldırılmış uplink sınandı.
@@ -67,7 +73,7 @@ Tur 1 rehberinin altıncı dersinde IP, SVI ve DHCP anlatımı ve görev sıras�
 | 1 | Kurumsal temel | Şirket, birimler, kadro ve personel tanımları | Tamamlandı |
 | 2 | Ofis ve fiziksel yerleşim | Oda, masa ve teknik hacim taslağı | Tamamlandı; kullanıcı onayladı |
 | 3 | 3B sanal ofis ve portföy | Yerleşimin görsel doğrulaması; kurulum sonrası portföy | Çıktı 1 kullanıcı tarafından onaylandı; Çıktı 2 kurulum sonrası |
-| 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Devam ediyor - #7 ve Modül 1A tamamlandı. Tur 1 rehber incelemesi tamamlandı. Sıradaki teknik çalışma Modül 1B. |
+| 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Devam ediyor - #7 ve Modül 1A tamamlandı. Tur 1 rehber incelemesi tamamlandı. Uzmanlık rehberi çalışma düzenine eklendi. Sıradaki teknik çalışma Modül 1B. |
 | 5 | Tek hizmetle deneme | Seçilen hizmetin uçtan uca denenmesi | Bekliyor |
 | 6 | Aşamalı kurulum | Hizmetlerin sırayla kurulması, testi ve açılışı | Bekliyor |
 | 7 | Bakım ve iyileştirme | İzleme ve bakım | Bekliyor |
@@ -100,3 +106,4 @@ Aşama 4 kapsamında kapatılanlar: BT hizmet kapsamı ve öncelik sırası (#7 
 | 10 | Belge bakımı | Kod + ad, profil şablonu ve tek kaynak kuralı yeni; sonraki değişikliklerde tutarlılık korunmalı. | Her değişiklikte link, kod + ad ve kaynak tekrarı kontrolü. |
 | 11 | Deney ortamı | Kullanıcı ayrı deney ortamını araştırıyor. | Deney kılavuzları Aşama 4 boyunca hazırlanır; uygulama Aşama 5-6'da yapılır. |
 | 12 | Etkileşimli rehber | Altıncı dersin adres alma örneği geliştirildi. [İncelemedeki](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#etkileşimli-rehberin-incelemesi>) ilk ekran yoğunluğu ve diğer derslerin başarı ölçütleri açık. | Rack yerleştirme ve uplink hedef seçimi geliştirildi. Kalan derslerde açıklamalar, teknik terimler ve başarı ölçütleri ele alınacak. |
+| 13 | Ajan ve skill keşfi | Dosya düzeyinde doğrulama tamamlandı. Yeni sohbetten rolün ve skill’in kullanılabildiği henüz sınanmadı. | Proje kökünden yeni bir Codex sohbetinde salt okunur bir stüdyo incelemesinde dene. |

@@ -33,12 +33,16 @@ Bir araçtan diğerine (ör. Codex ↔ Gemini) geçildiğinde bağlamın eksiksi
 3. **Çalışma Planını güncel tut:** Görev bitiminde (veya büyük bir adımdan sonra) [Çalışma Planı](<00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) içindeki `Son güncelleme`, `Şimdiki hedef`, `Durum`, `Aşamalar` ve `Açık konular` bölümlerini güncelle.
 4. **Bağlantı doğrulaması:** Dosya adı, yolu veya çapraz referans değiştirildiyse tüm Markdown bağlantılarının geçerli olduğunu doğrula.
 
+### Uzmanlık ve skill seçimi
+
+Arayüz, 3B etkileşim, rehberli ders veya BT tasarımı işlerinde [Ajan ve Skill Rehberi](<00 - Kurumsal Yönetim/Ajan ve Skill Rehberi/README.md>) üzerinden gerekli uzmanlığı ve doğrulama yöntemini seç. Web stüdyosu, tarayıcı simülasyonu ve kontrollü BT labı için gözlenen sonuçları ayrı belirt. Uzman ajanların değerlendirmeleri kullanıcıya seçenek sunar. BT tasarım kararını kullanıcı verir.
+
 ### Codex ile çok ajanlı çalışma
 
 Kullanıcı çok ajanlı çalışma istediğinde ana ajan, seçili tek alt görevi koordine eder.
 
 1. Ana ajan [explorer](<.codex/agents/explorer.toml>) rolünden yetkili belgeleri, etkilenen dosyaları ve işler arasındaki bağımlılıkları belirlemesini ister.
-2. Ana ajan her [worker](<.codex/agents/worker.toml>) için teslim edilecek sonucu, düzenleyebileceği dosyaları ve tamamlanma ölçütünü belirtir. Bağımsız işleri paralel yürütür. Aynı dosyaya birden fazla iş dokunuyorsa bunları sıraya koyar.
+2. Ana ajan her [worker](<.codex/agents/worker.toml>) için teslim edilecek sonucu, düzenleyebileceği dosyaları ve tamamlanma ölçütünü belirtir. Gerektiğinde genel uygulayıcı yerine [Ajan ve Skill Rehberi](<00 - Kurumsal Yönetim/Ajan ve Skill Rehberi/README.md>) içinden bir uzman rol seçer. Bağımsız işleri paralel yürütür. Aynı dosyaya birden fazla iş dokunuyorsa bunları sıraya koyar.
 3. Çalışanlar teslim ettikten sonra ana ajan, [verifier](<.codex/agents/verifier.toml>) rolünden diskteki son değişiklikleri tamamlanma ölçütlerine göre bağımsız olarak kontrol etmesini ister. Bir bulgu çıkarsa düzeltmeyi ilgili çalışana verir ve güncel sonucu yeniden doğrulatır.
 4. Ana ajan doğrulama sonucunu ve tamamlanamayan kontrolleri kullanıcıya bildirir. Çok ajanlı çalışmada [Çalışma Planı](<00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) ve içindeki aktif devir notunu yalnızca ana ajan günceller.
 

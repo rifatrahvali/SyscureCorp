@@ -9,6 +9,7 @@ Yeni kurulmuş bir gayrimenkul geliştirme şirketinin kurumsal ve organizasyone
 - [Organizasyon Şeması](<00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>)
 - [Birim Kataloğu](<00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/02 - Birim Kataloğu.md>)
 - [Çalışma Planı](<00 - Kurumsal Yönetim/00 - Çalışma Planı.md>)
+- [Ajan ve Skill Rehberi](<00 - Kurumsal Yönetim/Ajan ve Skill Rehberi/README.md>)
 
 ## Birimler
 

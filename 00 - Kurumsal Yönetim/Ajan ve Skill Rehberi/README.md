@@ -1,0 +1,23 @@
+# SyscureCorp - Ajan ve Skill Rehberi
+
+Bu belge, SyscureCorp geliştirme ve BT tasarımı görevlerinde uzmanlıkların nasıl seçileceğini tanımlar. Şirket kadrosu ve proje sınırları için [Proje Kapsamı](<../00 - Proje Kapsamı.md>), ortak çalışma ve devir kuralları için [AGENTS.md](<../../AGENTS.md>) esas alınır.
+
+## Rol seçimi
+
+| İş | Rol ve teslim |
+| --- | --- |
+| Kullanıcı ihtiyacı ve ekran akışı | [İş analisti](<../../.codex/agents/business_analyst.toml>) veya [UX tasarımcısı](<../../.codex/agents/ux_designer.toml>) kullanım senaryosu, görünür sonuç ve gerektiğinde ekran taslağı hazırlar. |
+| Web stüdyosu ve 3B etkileşim | [Frontend mühendisi](<../../.codex/agents/frontend_engineer.toml>) ekranı ve sahne davranışını uygular. [QA mühendisi](<../../.codex/agents/qa_engineer.toml>) aynı akışı tarayıcıda sınar. [3B stüdyo etkileşimi](<../../.agents/skills/syscurecorp-3d-interaction/SKILL.md>) kullanılır. |
+| Rehberli ders | [Ağ mühendisi](<../../.codex/agents/network_engineer.toml>) veya konunun BT uzmanı örneğin doğruluğunu inceler. [UX tasarımcısı](<../../.codex/agents/ux_designer.toml>) kavram, görev ve geri bildirimi sıralar. [Rehberli BT dersi](<../../.agents/skills/syscurecorp-lab-lesson/SKILL.md>) kullanılır. |
+| Web stüdyosunda sunucu gereksinimi | [Backend mühendisi](<../../.codex/agents/backend_engineer.toml>) ortak kayıt, kullanıcı hesabı veya API ihtiyacı ortaya çıktığında değerlendirme yapar. |
+| Ofis altyapısı ve kontrollü lab | [Ağ mühendisi](<../../.codex/agents/network_engineer.toml>), [sistem mühendisi](<../../.codex/agents/system_engineer.toml>), [güvenlik mühendisi](<../../.codex/agents/security_engineer.toml>), [kimlik ve erişim mühendisi](<../../.codex/agents/iam_engineer.toml>) ve [yedekleme ve felaket kurtarma uzmanı](<../../.codex/agents/disaster_recovery.toml>) kendi alanında seçenek, gerekçe ve doğrulama önerir. Teknik kararı kullanıcı verir. |
+
+[Ajan kataloğu](<docs/agent-catalog.md>) ve [skill kataloğu](<docs/skill-catalog.md>) Enterprise IT Agents paketinden alınan diğer uzmanlıkları da gösterir. Katalogdaki üretim, ticket, bulut ve dış entegrasyon örnekleri, ilgili çalışma ancak proje kapsamına alınırsa kullanılır. Bu depoda proje kapsamı ve [BT Hizmet Kapsamı ve Öncelik Sırası](<../../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) geçerlidir.
+
+## Uygulama ve doğrulama
+
+1. Ana ajan hedefi, ortamı, yetkili kaynakları, dosya kapsamını ve kabul ölçütünü belirler. Örneğin BT Katmanları paneli için “Ağ ve Bağlantı seçilince belirlenen öğeler sahnede görünür, seçim kaldırılınca gizlenir” gibi bir davranış tarif edilir.
+2. Gerekli uzmanlık belirlenir. Çok ajanlı çalışma istendiğinde bağımsız incelemeler paralel yürütülebilir. Uygulama, ortak tasarım ve teknik ölçütler belirlendikten sonra yapılır. Sonucu değişikliği uygulamayan doğrulayıcı kontrol eder.
+3. Teknik doğruluk, tarayıcıda gözlenen davranış ve varsa harici lab sonucu ayrı kanıtlarla raporlanır. Kullanıcıya ait teknik kararlar belirgin bırakılır. [Ajan sonuç şablonu](<templates/agent-result.md>) ve [karar kaydı şablonu](<templates/decision-record.md>) gerektiğinde kullanılır.
+
+Yerel Codex proje ajanlarını `.codex/agents/` altında, proje skill'lerini `.agents/skills/` altında bulur. Ajan ve skill keşfini proje kökünden açılan yeni bir Codex sohbetinde kontrol et. [ChatGPT Work çağırma metni](<workflows/chatgpt-work-prompt.md>), yerel TOML yapılandırmasının kullanılmadığı ortamlarda rolleri tarif etmek için başvuru metnidir.
