@@ -2109,23 +2109,177 @@ export function evaluateNetworkState(state, sceneData) {
   const packetTestPassed = (state.packetTestCount || 0) > 0 && state.lastPacketTestOk === true;
 
   let wiredStepHint = '';
+  let wiredStepSteps = [];
   let wiredStepAction = null;
   if (wiredEndpoints.length === 0) {
-    wiredStepHint = 'Önce masalara en az 1 kablolu cihaz (PC, CAD, VoIP, MFP) yerleştirin.';
+    wiredStepHint = 'Uç Cihaz grubundan Masaüstü PC veya CAD seçip Finans ve Muhasebe ya da Mimarlık ve Tasarım masasına tıklayın.';
+    wiredStepSteps = [
+      '1. Alttaki Uç Cihaz grubundan Masaüstü PC veya CAD aracını seç',
+      '2. 3B sahnede Finans ve Muhasebe veya Mimarlık ve Tasarım odasındaki bir masaya tıkla',
+    ];
     wiredStepAction = { groupId: 'endpoints', toolId: 'ep-desktop', focusRoomId: 'room-09', labelTr: 'Masaüstü PC Seç & Finansa Git →' };
   } else if (patchPanels.length === 0) {
-    wiredStepHint = "Önce Sistem Odası'na (Kabin 1) MDF Patch Panel yerleştirin.";
+    wiredStepHint = "Önce Kablo grubundan Patch 48P seçip Sistem odası içindeki Kabin 1'e yerleştirin.";
+    wiredStepSteps = [
+      '1. Alttaki Kablo grubundan Patch 48P aracını seç',
+      "2. 3B sahnede Sistem odası içindeki Kabin 1 üzerine tıkla",
+    ];
     wiredStepAction = { groupId: 'cabling', toolId: 'pas-patch48', focusRoomId: 'room-06', labelTr: "Patch 48P Seç & Kabin 1'e Git →" };
   } else if (wiredCabledCount < wiredEndpoints.length) {
     const missingWireCount = wiredEndpoints.length - wiredCabledCount;
-    wiredStepHint = `${missingWireCount} kablolu cihazın kablosu yok. Kablo grubundan Cat6/Cat6A seçip önce cihaza, sonra Patch Panel'e tıklayın.`;
-    wiredStepAction = { groupId: 'cabling', toolId: 'cable-cat6', labelTr: 'Cat6 Kablo Seç (Cihaz → Patch) →' };
+    wiredStepHint = `${missingWireCount} kablolu cihazın kablosu yok. Kablo grubundan Cat6/Cat6A seçip önce cihaza, sonra Kabin 1'deki Patch 48P'ye tıklayın (veya Oda sekmesinden toplu kablolayın).`;
+    wiredStepSteps = [
+      '1. Alttaki Kablo grubundan Cat6 (10G CAD için Cat6A) aracını seç',
+      "2. Önce kablolanmamış uç cihaza, sonra Kabin 1'deki Patch 48P'ye tıkla",
+      '3. Toplu bağlantı için üstten Oda sekmesi -> Oda Kurulum İşlemleri -> Odayı Kablola butonunu kullanabilirsin',
+    ];
+    wiredStepAction = { groupId: 'cabling', toolId: 'cable-cat6', labelTr: 'Cat6 Seç (Cihaz → Patch) →' };
   } else if (accessSwitches.length === 0) {
-    wiredStepHint = "Patch Panel pasiftir; tek başına ağ vermez. Kabin 1'e PoE+ Switch (C9200L-48P) koyup Patch Panel'e Cat6 kablo çekin.";
-    wiredStepAction = { groupId: 'switching', toolId: 'sw-c9200l-48p', focusRoomId: 'room-06', labelTr: "PoE+ Switch Seç & Kabin 1'e Git →" };
+    wiredStepHint = "Patch 48P pasiftir; tek başına ağ vermez. Switch/AP grubundan C9200L-48P seçip Kabin 1'e koyun ve Patch 48P'ye Cat6A ile bağlayın.";
+    wiredStepSteps = [
+      '1. Alttaki Switch/AP grubundan C9200L-48P aracını seç',
+      "2. Sistem odası içindeki Kabin 1'e tıklayarak Switch'i yerleştir",
+      "3. Kablo -> Cat6A seçip Kabin 1'deki Patch 48P ile C9200L-48P cihazını birbirine bağla",
+    ];
+    wiredStepAction = { groupId: 'switching', toolId: 'sw-c9200l-48p', focusRoomId: 'room-06', labelTr: "C9200L-48P Seç & Kabin 1'e Git →" };
   } else if (!wiredAllUp) {
-    wiredStepHint = "Patch Panel'i Switch'e Cat6 ile bağlayın; VoIP gibi cihazların PoE+ destekli Switch'ten güç aldığını doğrulayın.";
+    wiredStepHint = "Kablo grubundan Cat6A/Cat6 seçip Kabin 1'deki Patch 48P ile C9200L-48P Switch'i bağlayın; VoIP cihazlarının PoE+ Switch'ten güç aldığını doğrulayın.";
+    wiredStepSteps = [
+      '1. Alttaki Kablo grubundan Cat6A (veya Cat6) aracını seç',
+      "2. Kabin 1'deki Patch 48P'ye, ardından C9200L-48P Switch'e tıklayarak uplink çek",
+      '3. Hâlâ kapalı cihaz kalırsa Rehber sekmesindeki uyarılar kutusundan PoE/kablo durumunu kontrol et',
+    ];
+    wiredStepAction = { groupId: 'cabling', toolId: 'cable-cat6a', focusRoomId: 'room-06', labelTr: "Cat6A Seç & Kabin 1'e Git →" };
+  } else {
+    wiredStepHint = "Kablolu cihazlar Patch 48P üzerinden C9200L-48P Switch'e bağlı.";
+    wiredStepSteps = [
+      '1. Alttaki Kablo grubundan Cat6/Cat6A seçip uç cihazları Patch 48P paneline bağla',
+      "2. Kabin 1'deki Patch 48P ile C9200L-48P Switch arasını Cat6A ile birleştir",
+    ];
     wiredStepAction = { groupId: 'cabling', toolId: 'cable-cat6', focusRoomId: 'room-06', labelTr: "Cat6 Seç & Kabin 1'e Git →" };
+  }
+
+  const allCoresSviDisabled =
+    cores.length > 0 &&
+    cores.every((c) => {
+      const cfg = nodeByUid.get(c.uid)?.config;
+      return cfg?.svisEnabled === false || cfg?.sviEnabled === false;
+    });
+
+  let stage6ApipaHint = '';
+  let stage6ApipaSteps = [];
+  let stage6ApipaAction = { toolId: 'select', tab: 'config', focusRoomId: 'room-06', labelTr: 'Seç & SVI / DHCP Ayarlarını Aç →' };
+
+  if (apipaCount > 0) {
+    if (alerts.some((a) => a.code === 'ERR_DHCP_OFF')) {
+      stage6ApipaHint = `${apipaCount} cihaz 169.254.x.x (APIPA) aldı çünkü ilgili VLAN'ın DHCP hizmeti kapalı. Ayar sekmesinden DHCP kutusunu açın.`;
+      stage6ApipaSteps = [
+        '1. Sağ panelde üstten Ayar sekmesine geç',
+        '2. VLAN & DHCP Alt Ağları tablosunda APIPA alan birimin VLAN satırını bul',
+        '3. Sağdaki DHCP onay kutusunu işaretle ve APIPA uyarısının kalktığını doğrula',
+      ];
+      stage6ApipaAction = { tab: 'config', focusRoomId: 'room-06', labelTr: 'Ayar -> DHCP Kutusunu Aç →' };
+    } else if (alerts.some((a) => a.code === 'ERR_SUBNET_EXHAUSTED')) {
+      stage6ApipaHint = `${apipaCount} cihaz IP havuzu dolduğu için APIPA (169.254.x.x) aldı. Ayar sekmesinden VLAN Subnet (CIDR) maskesini /28 veya /27 olarak genişletin.`;
+      stage6ApipaSteps = [
+        '1. Sağ panelde üstten Ayar sekmesine geç',
+        '2. VLAN & DHCP Alt Ağları tablosunda kapasitesi dolmuş Subnet (CIDR) kutusuna tıkla',
+        '3. Alt ağ maskesini genişlet (ör. /30 yerine /28 veya /27) ve Enter bas',
+      ];
+      stage6ApipaAction = { tab: 'config', focusRoomId: 'room-06', labelTr: 'Ayar -> Subnet (CIDR) Genişlet →' };
+    } else if (alerts.some((a) => a.code === 'ERR_MISSING_TRUNK')) {
+      stage6ApipaHint = `${apipaCount} cihaz 802.1Q Trunk eksikliği yüzünden Core DHCP sunucusuna ulaşamıyor (APIPA 169.254.x.x). Kabin 1'deki uplink kablosunu 802.1Q Trunk yapın.`;
+      stage6ApipaSteps = [
+        '1. Alttaki araç çubuğundan Seç aracına tıkla',
+        "2. Sistem odası (Kabin 1) içindeki C9200L-48P <-> C9500 Core uplink kablosuna tıkla",
+        '3. Üstten Ayar sekmesine geçip Seçili Cihaz / Kablo kartında 802.1Q Trunk seç',
+      ];
+      stage6ApipaAction = { toolId: 'select', tab: 'config', focusRoomId: 'room-06', labelTr: 'Seç & Trunk Modunu Aç →' };
+    } else if (cores.length === 0) {
+      stage6ApipaHint = `${apipaCount} cihaz 169.254.x.x (APIPA) aldı çünkü Kabin 1'de IP dağıtan C9500 Core yok. Switch/AP grubundan C9500 Core ekleyip OM4 Fiber ile bağlayın.`;
+      stage6ApipaSteps = [
+        '1. Alttaki Switch/AP grubundan C9500 Core aracını seç',
+        "2. 3B sahnede Sistem odası içindeki Kabin 1 üzerine tıkla",
+        "3. Kablo -> OM4 Fiber seçip C9200L-48P Switch ile C9500 Core cihazını birbirine bağla",
+      ];
+      stage6ApipaAction = { groupId: 'switching', toolId: 'core-c9500-16x', focusRoomId: 'room-06', labelTr: "C9500 Core Seç & Kabin 1'e Git →" };
+    } else if (allCoresSviDisabled) {
+      stage6ApipaHint = `${apipaCount} cihaz 169.254.x.x (APIPA) aldı çünkü C9500 Core üzerindeki SVI/DHCP anahtarı kapalı. Seç aracıyla Kabin 1'deki C9500 Core'a tıklayıp Ayar sekmesinden SVI/DHCP'yi açın.`;
+      stage6ApipaSteps = [
+        "1. Alttaki Seç aracına tıkla ve Sistem odası (Kabin 1) içindeki C9500 Core cihazını seç",
+        '2. Sağ panelde üstten Ayar sekmesine geç',
+        '3. Seçili Cihaz / Kablo kartında SVI/DHCP onay kutusunu işaretle',
+      ];
+      stage6ApipaAction = { toolId: 'select', tab: 'config', focusRoomId: 'room-06', labelTr: 'Seç & SVI / DHCP Ayarlarını Aç →' };
+    } else {
+      stage6ApipaHint = `${apipaCount} cihaz 169.254.x.x (APIPA) aldı. C9500 Core üzerinde SVI/DHCP zaten açık; sorun Access Switch ↔ C9500 Core arasında aktif kablo / 802.1Q Trunk yolu olmaması. Kabin 1'de OM4 Fiber ile bağlayın.`;
+      stage6ApipaSteps = [
+        '1. Alttaki Kablo grubundan OM4 Fiber aracını seç',
+        "2. Sistem odası (Kabin 1) içindeki C9200L-48P Switch'e, ardından C9500 Core cihazına tıkla",
+        '3. Bağlantı kurulduktan sonra modun 802.1Q Trunk olduğunu doğrula',
+      ];
+      stage6ApipaAction = { groupId: 'cabling', toolId: 'cable-om4', focusRoomId: 'room-06', labelTr: 'OM4 Fiber Seç (Switch ↔ Core Bağla) →' };
+    }
+  } else if (cores.length === 0) {
+    stage6ApipaHint = "Henüz IP dağıtan L3 çekirdek cihazı yok. Switch/AP grubundan C9500 Core seçip Kabin 1'e yerleştirin ve OM4 Fiber ile bağlayın.";
+    stage6ApipaSteps = [
+      '1. Alttaki Switch/AP grubundan C9500 Core aracını seç',
+      "2. Sistem odası içindeki Kabin 1 üzerine tıkla",
+      "3. Kablo -> OM4 Fiber ile C9200L-48P Switch'i C9500 Core'a bağla",
+    ];
+    stage6ApipaAction = { groupId: 'switching', toolId: 'core-c9500-16x', focusRoomId: 'room-06', labelTr: "C9500 Core Seç & Kabin 1'e Git →" };
+  } else if (allCoresSviDisabled) {
+    stage6ApipaHint = "C9500 Core üzerinde SVI/DHCP anahtarı kapalı. Seç aracıyla Kabin 1'deki C9500 Core cihazına tıklayıp Ayar sekmesinden SVI/DHCP kutusunu açın.";
+    stage6ApipaSteps = [
+      "1. Alttaki Seç aracıyla Kabin 1'deki C9500 Core cihazına tıkla",
+      '2. Üstten Ayar sekmesine geçip Seçili Cihaz / Kablo kartında SVI/DHCP kutusunu işaretle',
+      '3. VLAN & DHCP Alt Ağları tablosunda DHCP kutularının işaretli olduğunu doğrula',
+    ];
+    stage6ApipaAction = { toolId: 'select', tab: 'config', focusRoomId: 'room-06', labelTr: 'Seç & SVI / DHCP Ayarlarını Aç →' };
+  } else {
+    stage6ApipaHint = "C9500 Core üzerinde SVI/DHCP zaten açık. Uç cihazların IP alabilmesi için Access Switch ↔ C9500 Core arasında aktif OM4 Fiber (802.1Q Trunk) yolu ve bağlı uç cihaz olduğundan emin olun.";
+    stage6ApipaSteps = [
+      "1. Kabin 1'deki C9200L-48P ile C9500 Core arasında OM4 Fiber kablo olduğunu doğrula (yoksa Kablo -> OM4 Fiber ile bağla)",
+      '2. Bağlı uç cihazların Switch üzerinden erişilebilir olduğunu ve Ayar sekmesinde DHCP kutularının açık kaldığını kontrol et',
+    ];
+    stage6ApipaAction = { groupId: 'cabling', toolId: 'cable-om4', focusRoomId: 'room-06', labelTr: 'OM4 Fiber Seç (Switch ↔ Core Bağla) →' };
+  }
+
+  let stage7InfraHint = '';
+  let stage7InfraSteps = [];
+  let stage7InfraAction = null;
+  if (firewalls.length === 0) {
+    stage7InfraHint = "Güvenlik grubundan Firewall 3105 seçip Sistem odası içindeki Kabin 1'e yerleştirin.";
+    stage7InfraSteps = [
+      '1. Alttaki araç çubuğundan Güvenlik grubuna tıkla',
+      '2. Firewall 3105 aracını seç',
+      "3. 3B sahnede Sistem odası içindeki Kabin 1 üzerine tıkla",
+    ];
+    stage7InfraAction = { groupId: 'security', toolId: 'fw-secure-3105', focusRoomId: 'room-06', labelTr: "Firewall 3105 Seç & Kabin 1'e Git →" };
+  } else if (wans.length === 0) {
+    stage7InfraHint = "Güvenlik grubundan ISP WAN seçip Sistem odası içindeki Kabin 1'e yerleştirin.";
+    stage7InfraSteps = [
+      '1. Alttaki araç çubuğundan Güvenlik grubuna tıkla',
+      '2. ISP WAN aracını seç',
+      "3. 3B sahnede Sistem odası içindeki Kabin 1 üzerine tıkla",
+    ];
+    stage7InfraAction = { groupId: 'security', toolId: 'wan-isp-ont', focusRoomId: 'room-06', labelTr: "ISP WAN Seç & Kabin 1'e Git →" };
+  } else if (!fwConnectedToCore || !fwConnectedToWan) {
+    stage7InfraHint = "Kablo grubundan OM4 Fiber (veya Cat6A) seçip Kabin 1'de C9500 Core <-> Firewall 3105 ve Firewall 3105 <-> ISP WAN kablolarını bağlayın.";
+    stage7InfraSteps = [
+      '1. Alttaki Kablo grubundan OM4 Fiber (veya Cat6A) aracını seç',
+      "2. Kabin 1'de önce C9500 Core, sonra Firewall 3105 cihazına tıkla",
+      "3. Ardından önce Firewall 3105, sonra ISP WAN cihazına tıklayarak dış hattı bağla",
+    ];
+    stage7InfraAction = { groupId: 'cabling', toolId: 'cable-om4', focusRoomId: 'room-06', labelTr: 'OM4 Fiber ile Core-FW-WAN Bağla →' };
+  } else {
+    stage7InfraHint = "Seç aracıyla Kabin 1'deki Firewall 3105 cihazına tıklayıp Ayar sekmesinden NAT / PAT kutucuğunu açın.";
+    stage7InfraSteps = [
+      '1. Alttaki araç çubuğundan Seç aracına tıkla',
+      "2. Sistem odası (Kabin 1) içindeki Firewall 3105 cihazına tıkla",
+      '3. Üstten Ayar sekmesine geç ve Seçili Cihaz / Kablo kartında NAT / PAT kutucuğunu işaretle',
+    ];
+    stage7InfraAction = { toolId: 'select', tab: 'config', focusRoomId: 'room-06', labelTr: 'Seç & Firewall NAT / PAT Aç →' };
   }
 
   const stages = [
@@ -2136,31 +2290,55 @@ export function evaluateNetworkState(state, sceneData) {
         {
           label: 'Teknik odaya CAD İş İstasyonu (DEP-001/002/003)',
           ok: hasCadInTech,
-          hintTr: 'Uç Cihaz grubundan CAD seçip Mimarlık/Mühendislik odasındaki bir masaya tıklayın.',
+          hintTr: 'Uç Cihaz grubundan CAD seçip Mimarlık ve Tasarım odasındaki bir masaya tıklayın.',
+          stepsTr: [
+            '1. Alttaki araç çubuğundan Uç Cihaz grubuna tıkla',
+            '2. CAD aracını seç (tüm oda için Tüm Oda kutusunu açabilirsin)',
+            '3. 3B sahnede Mimarlık ve Tasarım odasındaki bir çalışma masasına tıkla',
+          ],
           action: { groupId: 'endpoints', toolId: 'ep-cad', focusRoomId: 'room-01', labelTr: 'CAD Seç & Mimarlığa Odaklan →' },
         },
         {
           label: 'Finans odasına sabit Desktop PC (DEP-007/DIR-004)',
           ok: hasDesktopInFinance,
-          hintTr: 'Masaüstü PC seçip Finans ve Muhasebe odasındaki bir masaya tıklayın.',
+          hintTr: 'Uç Cihaz grubundan Masaüstü PC seçip Finans ve Muhasebe odasındaki bir masaya tıklayın.',
+          stepsTr: [
+            '1. Alttaki Uç Cihaz grubundan Masaüstü PC aracını seç',
+            '2. 3B sahnede Finans ve Muhasebe odasına odaklan',
+            '3. Odadaki boş bir masaya tıklayarak Masaüstü PC yerleştir',
+          ],
           action: { groupId: 'endpoints', toolId: 'ep-desktop', focusRoomId: 'room-09', labelTr: 'Masaüstü PC Seç & Finansa Git →' },
         },
         {
           label: 'Satış/Yönetim birimine Laptop (Wi-Fi 6E)',
           ok: hasLaptop,
-          hintTr: 'Laptop seçip Satış ve Gayrimenkul odasındaki bir masaya tıklayın.',
+          hintTr: 'Uç Cihaz grubundan Laptop seçip Satış ve Gayrimenkul odasındaki bir masaya tıklayın.',
+          stepsTr: [
+            '1. Alttaki Uç Cihaz grubundan Laptop aracını seç',
+            '2. 3B sahnede Satış ve Gayrimenkul odasına odaklan',
+            '3. Bir çalışma masasına tıklayarak Laptop ekle',
+          ],
           action: { groupId: 'endpoints', toolId: 'ep-laptop', focusRoomId: 'room-17', labelTr: 'Laptop Seç & Satışa Git →' },
         },
         {
           label: 'Çağrı veya görüşme noktasına Cisco IP / DECT Telefon',
           ok: hasVoip,
-          hintTr: 'VoIP 8841 veya DECT El Seti seçip Çağrı Merkezi odasındaki bir masaya tıklayın.',
+          hintTr: 'Uç Cihaz grubundan VoIP 8841 veya DECT El Seti seçip Müşteri İlişkileri ve Çağrı Merkezi masasına tıklayın.',
+          stepsTr: [
+            '1. Alttaki Uç Cihaz grubundan VoIP 8841 (veya DECT El Seti) aracını seç',
+            '2. 3B sahnede Müşteri İlişkileri ve Çağrı Merkezi odasına git',
+            '3. Bir masanın üzerine tıklayarak telefonu yerleştir',
+          ],
           action: { groupId: 'endpoints', toolId: 'ep-voip', focusRoomId: 'room-20', labelTr: 'VoIP 8841 Seç & Çağrı Merkezine Git →' },
         },
         {
           label: 'Koridor/ortak alana Ağ Yazıcısı (MFP)',
           ok: hasMfp,
-          hintTr: 'MFP Yazıcı seçip koridor veya ortak alan zeminine tıklayın.',
+          hintTr: 'Uç Cihaz grubundan MFP Yazıcı seçip Toplantı odası önündeki koridor veya ortak alan zeminine tıklayın.',
+          stepsTr: [
+            '1. Alttaki Uç Cihaz grubundan MFP Yazıcı aracını seç',
+            '2. Toplantı odası önündeki koridora veya ortak alan zeminine tıkla',
+          ],
           action: { groupId: 'endpoints', toolId: 'ep-mfp', focusRoomId: 'room-23', labelTr: 'MFP Yazıcı Seç & Ortak Alana Git →' },
         },
       ],
@@ -2172,19 +2350,31 @@ export function evaluateNetworkState(state, sceneData) {
         {
           label: 'En az 1 Patch Panel / Tali Kabin (IDF)',
           ok: patchPanels.length > 0,
-          hintTr: "Kablo grubundan Patch 48P seçip Sistem Odası'ndaki Kabin 1'e tıklayın.",
+          hintTr: "Kablo grubundan Patch 48P seçip Sistem odası içindeki Kabin 1'e tıklayın.",
+          stepsTr: [
+            '1. Alttaki araç çubuğundan Kablo grubuna tıkla',
+            '2. Patch 48P aracını seç',
+            "3. 3B sahnede Sistem odası içindeki Kabin 1 üzerine tıkla",
+          ],
           action: { groupId: 'cabling', toolId: 'pas-patch48', focusRoomId: 'room-06', labelTr: "Patch 48P Seç & Kabin 1'e Git →" },
         },
         {
           label: `Tüm kablolu cihazlar bağlı ve erişilebilir (${wiredUpCount}/${wiredEndpoints.length})`,
           ok: wiredAllUp,
           hintTr: wiredStepHint,
+          stepsTr: wiredStepSteps,
           action: wiredStepAction,
         },
         {
           label: '0 adet ANSI/TIA-568 (>90m) mesafe ihlali',
           ok: tiaViolations === 0,
-          hintTr: `${tiaViolations} hatta 90m sınırı aşılıyor. Batı koridoruna Tali Kabin (IDF) koyup OM4 Fiber ile bağlayın.`,
+          hintTr: `${tiaViolations} hatta 90m sınırı aşılıyor. Kablo grubundan Tali Kabin seçip batı koridoruna koyun ve Kabin 1'e OM4 Fiber ile bağlayın.`,
+          stepsTr: [
+            '1. Alttaki Kablo grubundan Tali Kabin aracını seç',
+            '2. 90m sınırını aşan odalara yakın batı koridoruna tıklayarak IDF yerleştir',
+            "3. Kablo -> OM4 Fiber seçip Tali Kabin ile Kabin 1'deki Switch/Core cihazını bağla",
+            '4. Uzun bakır kabloyu Sil aracıyla kaldırıp cihazı Tali Kabin üzerinden bağla',
+          ],
           action: { groupId: 'cabling', toolId: 'pas-idf', labelTr: 'Tali Kabin (IDF) Seç →' },
         },
       ],
@@ -2196,20 +2386,35 @@ export function evaluateNetworkState(state, sceneData) {
         {
           label: 'En az 1 PoE beslemeli Wi-Fi AP aktif',
           ok: poweredAps.length > 0,
-          hintTr: 'Switch/AP grubundan AP 9120 seçip koridor/toplantı alanına koyun ve PoE+ Switch’e Cat6 ile bağlayın.',
-          action: { groupId: 'switching', toolId: 'ap-c9120', focusRoomId: 'room-23', labelTr: 'Wi-Fi 6 AP Seç & Toplantıya Git →' },
+          hintTr: "Switch/AP grubundan AP 9120 seçip Toplantı odası veya koridora koyun ve Kablo -> Cat6/Cat6A ile Kabin 1'deki C9200L-48P Switch'e bağlayın.",
+          stepsTr: [
+            '1. Alttaki Switch/AP grubundan AP 9120 aracını seç',
+            '2. 3B sahnede Toplantı odası (veya orta koridor) alanına tıkla',
+            "3. Kablo -> Cat6 (veya Cat6A) seçip önce AP 9120'ye, sonra Kabin 1'deki C9200L-48P'ye tıkla",
+          ],
+          action: { groupId: 'switching', toolId: 'ap-c9120', focusRoomId: 'room-23', labelTr: 'AP 9120 Seç & Toplantıya Git →' },
         },
         {
           label: `Hedef alanlarda Wi-Fi kapsaması >= %85 (%${wifiCoveragePct})`,
           ok: wifiCoveragePct >= 85,
-          hintTr: 'Kapsaması zayıf odaların yakınına ek AP 9120 / AP 9166 yerleştirip PoE+ Switch’e bağlayın.',
+          hintTr: "Kapsaması zayıf odaların (Karşılama ve bekleme, Toplantı odası, Satış ve Gayrimenkul) yakınına ek AP 9120 yerleştirip Cat6A ile C9200L-48P Switch'e bağlayın.",
+          stepsTr: [
+            '1. Alttaki Switch/AP grubundan AP 9120 (veya 60W UPOE varsa AP 9166) seç',
+            '2. Karşılama ve bekleme veya doğu/batı koridoruna ek AP yerleştir',
+            "3. Kablo -> Cat6A seçip yeni AP'yi Kabin 1'deki C9200L-48P Switch'e bağla",
+          ],
           action: { groupId: 'switching', toolId: 'ap-c9120', focusRoomId: 'room-26', labelTr: 'AP 9120 Seç & Karşılamaya Git →' },
         },
         {
           label: 'Tüm PoE cihazları (AP + VoIP) enerji alıyor',
           ok: unpoweredCount === 0,
-          hintTr: `${unpoweredCount} cihaz PoE gücü alamıyor. C1200-24T (PoE Yok!) yerine C9200L-48P veya C9300-48UN kullanın.`,
-          action: { groupId: 'switching', toolId: 'sw-c9200l-48p', focusRoomId: 'room-06', labelTr: "PoE+ Switch Seç & Kabin 1'e Git →" },
+          hintTr: `${unpoweredCount} cihaz PoE gücü alamıyor. C1200-24T (PoE Yok!) yerine Switch/AP grubundan C9200L-48P veya C9300-48UN koyun; DECT El Seti varsa DECT Baz bağlayın.`,
+          stepsTr: [
+            "1. Alttaki Switch/AP grubundan C9200L-48P aracını seç ve Kabin 1'e yerleştir",
+            '2. Kabin 1’de PoE desteksiz C1200-24T varsa Sil aracıyla kaldır veya AP/VoIP kablosunu C9200L-48P’ye çek',
+            "3. DECT El Seti varsa Switch/AP -> DECT Baz ekleyip Cat6 ile C9200L-48P'ye bağla",
+          ],
+          action: { groupId: 'switching', toolId: 'sw-c9200l-48p', focusRoomId: 'room-06', labelTr: "C9200L-48P Seç & Kabin 1'e Git →" },
         },
       ],
     },
@@ -2222,18 +2427,35 @@ export function evaluateNetworkState(state, sceneData) {
           ok: accessSwitches.length > 0 && cores.length > 0,
           hintTr:
             cores.length === 0
-              ? "Switch/AP grubundan C9500 Core seçip Kabin 1'e yerleştirin ve Access Switch'ten OM4 Fiber ile bağlayın."
-              : "Kabin 1'e Access Switch (C9200L-48P) ekleyip Core Switch'e bağlayın.",
+              ? "Switch/AP grubundan C9500 Core seçip Kabin 1'e yerleştirin ve Kablo -> OM4 Fiber ile C9200L-48P Switch'e bağlayın."
+              : "Switch/AP grubundan C9200L-48P seçip Kabin 1'e yerleştirin ve Kablo -> OM4 Fiber ile C9500 Core'a bağlayın.",
+          stepsTr:
+            cores.length === 0
+              ? [
+                  '1. Alttaki Switch/AP grubundan C9500 Core aracını seç',
+                  "2. Sistem odası içindeki Kabin 1 üzerine tıkla",
+                  "3. Alttaki Kablo grubundan OM4 Fiber seçip C9200L-48P ile C9500 Core'u bağla",
+                ]
+              : [
+                  '1. Alttaki Switch/AP grubundan C9200L-48P aracını seç',
+                  "2. Sistem odası içindeki Kabin 1 üzerine tıkla",
+                  "3. Kablo -> OM4 Fiber seçip C9200L-48P ile C9500 Core cihazını birbirine bağla",
+                ],
           action:
             cores.length === 0
               ? { groupId: 'switching', toolId: 'core-c9500-16x', focusRoomId: 'room-06', labelTr: "C9500 Core Seç & Kabin 1'e Git →" }
-              : { groupId: 'switching', toolId: 'sw-c9200l-48p', focusRoomId: 'room-06', labelTr: "Access Switch Seç & Kabin 1'e Git →" },
+              : { groupId: 'switching', toolId: 'sw-c9200l-48p', focusRoomId: 'room-06', labelTr: "C9200L-48P Seç & Kabin 1'e Git →" },
         },
         {
           label: '0 adet L2 Broadcast Fırtınası (RSTP / LACP)',
           ok: !hasLoopStorm,
-          hintTr: 'Yedekli switch bağlantısında STP kapalı görünüyor. Switch ayarından RSTP veya LACP’yi aktif edin.',
-          action: { tab: 'config', focusRoomId: 'room-06', labelTr: 'Ayar Sekmesine Git (RSTP/LACP) →' },
+          hintTr: "Yedekli switch bağlantısında RSTP kapalı. Seç aracıyla Kabin 1'deki Switch veya C9500 Core'a tıklayıp Ayar sekmesinden RSTP veya LACP kutusunu açın.",
+          stepsTr: [
+            '1. Alttaki araç çubuğundan Seç aracına tıkla',
+            "2. Sistem odası (Kabin 1) içindeki C9200L-48P veya C9500 Core cihazına tıkla",
+            '3. Üstten Ayar sekmesine geçip Seçili Cihaz / Kablo kartında RSTP (veya LACP) kutusunu işaretle',
+          ],
+          action: { toolId: 'select', tab: 'config', focusRoomId: 'room-06', labelTr: 'Seç & Ayar Sekmesine Git (RSTP/LACP) →' },
         },
       ],
     },
@@ -2244,14 +2466,25 @@ export function evaluateNetworkState(state, sceneData) {
         {
           label: 'Anahtarlar arası 802.1Q Trunk hattı aktif',
           ok: hasTrunkLink,
-          hintTr: 'Access Switch ile Core Switch arasındaki uplink bağlantısını seçip Ayar sekmesinden Trunk (802.1Q) yapın.',
-          action: { tab: 'config', focusRoomId: 'room-06', labelTr: 'Ayar Sekmesine Git (Trunk) →' },
+          hintTr: "Seç aracıyla Kabin 1'deki C9200L-48P <-> C9500 Core uplink kablosuna tıklayın, ardından üstten Ayar sekmesine geçip port modunu 802.1Q Trunk yapın.",
+          stepsTr: [
+            '1. Alttaki araç çubuğundan Seç aracına tıkla',
+            "2. Sistem odası (Kabin 1) içindeki C9200L-48P ile C9500 Core arasındaki OM4 Fiber kabloya tıkla",
+            '3. Sağ panelde üstten Ayar sekmesine geç',
+            '4. Seçili Cihaz / Kablo kartındaki port modu menüsünden 802.1Q Trunk seç',
+          ],
+          action: { toolId: 'select', tab: 'config', focusRoomId: 'room-06', labelTr: 'Seç & Ayar Sekmesine Git (Trunk) →' },
         },
         {
           label: 'Eksik Trunk kaynaklı VLAN kopması yok',
           ok: !missingTrunkAlert,
-          hintTr: 'Access moda bırakılmış bir uplink portu VLAN trafiğini kesiyor. Bağlantıyı Trunk moduna alın.',
-          action: { tab: 'config', focusRoomId: 'room-06', labelTr: 'Ayar Sekmesine Git (VLAN/Trunk) →' },
+          hintTr: "Access moda bırakılmış bir uplink kablosu VLAN trafiğini kesiyor. Seç aracıyla Kabin 1'deki Switch <-> Core (veya Patch <-> Switch) kablosuna tıklayıp Ayar sekmesinden 802.1Q Trunk seçin.",
+          stepsTr: [
+            '1. Alttaki araç çubuğundan Seç aracına tıkla',
+            "2. Kabin 1'deki Switch <-> Core (veya Patch 48P <-> C9200L-48P) uplink kablosuna tıkla",
+            '3. Üstten Ayar sekmesine geç ve Seçili Cihaz / Kablo kartında 802.1Q Trunk modunu seç',
+          ],
+          action: { toolId: 'select', tab: 'config', focusRoomId: 'room-06', labelTr: 'Seç & Ayar Sekmesine Git (VLAN/Trunk) →' },
         },
       ],
     },
@@ -2262,17 +2495,20 @@ export function evaluateNetworkState(state, sceneData) {
         {
           label: 'Tüm VLAN CIDR alt ağları geçerli, çakışmasız ve dolmamış',
           ok: hasValidCidrs,
-          hintTr: 'Ayar sekmesindeki VLAN / Subnet tablosunda geçersiz, çakışan veya kapasitesi dolmuş CIDR aralığını düzeltin.',
-          action: { tab: 'config', focusRoomId: 'room-06', labelTr: 'IP & Subnet Ayarlarını Aç →' },
+          hintTr: 'Üstten Ayar sekmesindeki VLAN & DHCP Alt Ağları tablosunda geçersiz, çakışan veya kapasitesi dolmuş (/30 gibi) Subnet (CIDR) alanını /28 veya /27 yapın.',
+          stepsTr: [
+            '1. Sağ panelde üstten Ayar sekmesine geç',
+            '2. VLAN & DHCP Alt Ağları tablosunda hatalı/dolmuş VLAN satırını bul (ör. VLAN 30 Finans ve İK)',
+            '3. Subnet (CIDR) kutusunu geçerli ve yeterli bir bloğa genişlet (ör. 10.10.30.0/28) ve Enter bas',
+          ],
+          action: { tab: 'config', focusRoomId: 'room-06', labelTr: 'Ayar -> VLAN & DHCP Tablosunu Aç →' },
         },
         {
           label: 'Aktif DHCP IP ataması var ve 0 adet APIPA (169.254.x.x)',
           ok: activeIpCount > 0 && apipaCount === 0,
-          hintTr:
-            apipaCount > 0
-              ? `${apipaCount} cihaz 169.254.x.x (APIPA) aldı. Core üzerinde SVI/DHCP açın ve Trunk yolunu doğrulayın.`
-              : 'İstemcilerin Core Switch’ten DHCP IP alabilmesi için uç cihazların bağlı olduğundan emin olun.',
-          action: { tab: 'config', focusRoomId: 'room-06', labelTr: 'DHCP & SVI Ayarlarını Aç →' },
+          hintTr: stage6ApipaHint,
+          stepsTr: stage6ApipaSteps,
+          action: stage6ApipaAction,
         },
       ],
     },
@@ -2283,30 +2519,31 @@ export function evaluateNetworkState(state, sceneData) {
         {
           label: 'Cisco Secure Firewall 3105 + ISP WAN bağlı ve NAT aktif',
           ok: fwConnectedToCore && fwConnectedToWan && fwNatEnabled,
-          hintTr:
-            firewalls.length === 0
-              ? "Güvenlik grubundan Firewall 3105 seçip Kabin 1'e yerleştirin."
-              : wans.length === 0
-                ? "Güvenlik grubundan ISP WAN seçip Kabin 1'e yerleştirin."
-                : 'Core ↔ Firewall 3105 ↔ ISP WAN kablolarını bağlayın ve Firewall NAT ayarını açık tutun.',
-          action:
-            firewalls.length === 0
-              ? { groupId: 'security', toolId: 'fw-secure-3105', focusRoomId: 'room-06', labelTr: "Firewall 3105 Seç & Kabin 1'e Git →" }
-              : wans.length === 0
-                ? { groupId: 'security', toolId: 'wan-isp-ont', focusRoomId: 'room-06', labelTr: "ISP WAN Seç & Kabin 1'e Git →" }
-                : { groupId: 'cabling', toolId: 'cable-om4', focusRoomId: 'room-06', labelTr: 'OM4 Fiber ile Core-FW-WAN Bağla →' },
+          hintTr: stage7InfraHint,
+          stepsTr: stage7InfraSteps,
+          action: stage7InfraAction,
         },
         {
           label: 'Misafir -> Kurumsal/Finans (VLAN 99 -> 30) engelleme ACL aktif',
           ok: hasGuestDenyAcl,
-          hintTr: 'Ayar sekmesinden Misafir (VLAN 99) -> Finans/Sunucu DENY ACL kuralını etkinleştirin.',
-          action: { tab: 'config', focusRoomId: 'room-06', labelTr: 'Firewall & ACL Kurallarını Aç →' },
+          hintTr: 'Üstten Ayar sekmesindeki Firewall ACL Kuralları tablosunda 99->30 DENY kuralının Aktif kutusunu işaretleyin (yoksa alttan VLAN 99 -> VLAN 30 -> DENY + Ekle yapın).',
+          stepsTr: [
+            '1. Sağ panelde üstten Ayar sekmesine geç ve Firewall ACL Kuralları kartına kaydır',
+            '2. 99->30 (veya 99->100) DENY satırının solundaki Aktif kutucuğunu işaretle',
+            '3. Kural listede yoksa alttaki menüden VLAN 99 -> VLAN 30 -> DENY seçip + Ekle butonuna tıkla',
+          ],
+          action: { tab: 'config', focusRoomId: 'room-06', labelTr: 'Ayar -> Firewall ACL Kurallarını Aç →' },
         },
         {
           label: 'İç ağ -> İnternet (WAN) çıkış izin kuralı (PERMIT) aktif',
           ok: hasWanPermitAcl,
-          hintTr: 'Ayar sekmesinden İç Ağ -> WAN (PERMIT) çıkış kuralını etkinleştirin.',
-          action: { tab: 'config', focusRoomId: 'room-06', labelTr: 'WAN İzin Kuralını Aç →' },
+          hintTr: 'Üstten Ayar sekmesindeki Firewall ACL Kuralları tablosunda any->wan PERMIT kuralının Aktif kutusunu işaretleyin (yoksa Any -> WAN -> PERMIT + Ekle yapın).',
+          stepsTr: [
+            '1. Sağ panelde üstten Ayar sekmesine geç ve Firewall ACL Kuralları kartına kaydır',
+            '2. any->wan PERMIT satırının solundaki Aktif kutucuğunu işaretle',
+            '3. Kural yoksa alttan Any -> WAN (İnternet) -> PERMIT seçip + Ekle butonuna tıkla',
+          ],
+          action: { tab: 'config', focusRoomId: 'room-06', labelTr: 'Ayar -> WAN PERMIT Kuralını Aç →' },
         },
       ],
     },
@@ -2330,14 +2567,24 @@ export function evaluateNetworkState(state, sceneData) {
         {
           label: 'L1-L7 tüm ağ omurgası sağlıklı ve güvenlik politikaları aktif',
           ok: activeIpCount > 0 && apipaCount === 0 && fwConnectedToWan && hasGuestDenyAcl && hasWanPermitAcl && !hasLoopStorm,
-          hintTr: 'Önceki adımlardaki eksik fiziksel bağlantı, IP/DHCP veya Firewall/ACL gereksinimlerini tamamlayın.',
+          hintTr: 'Rehber sekmesindeki uyarılar kutusundan veya Ayar sekmesinden eksik Trunk, DHCP, NAT / PAT ve ACL ayarlarını tamamlayın.',
+          stepsTr: [
+            '1. Rehber sekmesindeki Uyarılar kutusunu açıp kalan hata veya uyarıları kontrol et',
+            '2. Gerekirse üstten Ayar sekmesine geçip Trunk, DHCP, NAT / PAT ve ACL kurallarını doğrula',
+          ],
           action: { tab: 'config', focusRoomId: 'room-06', labelTr: 'Ayar & Topolojiyi Gözden Geçir →' },
         },
         {
           label: `En az 1 uçtan uca Paket Testi başarıyla tamamlandı (${state.packetTestCount || 0} test)`,
           ok: packetTestPassed,
-          hintTr: 'Paket/CLI sekmesine geçip bir uç cihazdan WAN hedefine canlı paket simülasyonu çalıştırın.',
-          action: { tab: 'packet', focusRoomId: 'room-09', labelTr: 'Canlı Paket Testini Başlat →' },
+          hintTr: 'Üstten Paket/CLI sekmesine geçip Paket Test alt sekmesinde bir kaynak cihaz ve İnternet (8.8.8.8 - WAN) hedefi seçerek Paketi Gönder ▶ butonuna basın.',
+          stepsTr: [
+            '1. Sağ panelde üstten Paket/CLI sekmesine geç (Paket Test alt sekmesi açılır)',
+            '2. Kaynak olarak Finans ve Muhasebe (veya Mimarlık) cihazını, hedef olarak İnternet (8.8.8.8 - WAN) seç',
+            '3. Paketi Gönder ▶ butonuna tıkla ve 3B sahnede paketin Switch -> Core -> Firewall -> WAN geçişini izle',
+            '4. İsteğe bağlı: CLI & Arıza alt sekmesinden vlan brief veya int status ile Cisco IOS-XE çıktısını incele',
+          ],
+          action: { tab: 'packet', focusRoomId: 'room-09', labelTr: 'Paket/CLI -> Canlı Paket Testini Başlat →' },
         },
       ],
     },

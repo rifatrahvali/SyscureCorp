@@ -14,7 +14,7 @@ import {
   GUIDED_STEP_META,
   getRoomEngineeringProfile,
   createBuildStudio,
-} from './build-studio.js?v=20261207b';
+} from './build-studio.js?v=20261208a';
 
 const SCENE_URL = './ofis-sahnesi.json';
 
@@ -135,6 +135,7 @@ let toolsSubTab = 'packet';
 let lastFrameTime = performance.now();
 const pressedKeys = new Set();
 const docCache = new Map();
+const guidePhaseByStep = new Map();
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
 const _fwd = new THREE.Vector3();
 const _right = new THREE.Vector3();
@@ -2121,13 +2122,61 @@ function renderStudioDock(st, ui, ev) {
   restoreDockState();
 }
 
+function executeGuideAction(action, ev) {
+  if (!action || !studioCtrl) return;
+  if (action.nextStep) {
+    const curIdx = studioCtrl.getEffectiveGuidedStepIndex(ev);
+    const nextIdx = Math.min(ev.stages.length - 1, curIdx + 1);
+    guidePhaseByStep.set(nextIdx, 'learn');
+    studioCtrl.nextGuidedStep(ev);
+    renderStudioUI();
+    return;
+  }
+  if (action.groupId) studioCtrl.setActiveGroup(action.groupId);
+  if (action.toolId) studioCtrl.setActiveTool(action.toolId);
+  if (action.focusRoomId) {
+    studioCtrl.uiState.selectedRoomId = action.focusRoomId;
+    focusRoomById(action.focusRoomId);
+  }
+  if (action.tab === 'packet' || action.tab === 'cli') {
+    toolsSubTab = action.tab;
+    studioCtrl.setActiveTab('tools');
+  } else if (action.tab && action.tab !== 'guide') {
+    studioCtrl.setActiveTab(action.tab);
+  }
+  renderStudioUI();
+}
+
+function renderCheckStepsHtml(steps) {
+  if (!Array.isArray(steps) || steps.length === 0) return '';
+  const itemsHtml = steps
+    .map((step) => {
+      const cleaned = String(step).replace(/^\s*\d+[.)]\s*/, '');
+      return `<li>${escapeHtml(cleaned)}</li>`;
+    })
+    .join('');
+  return `
+    <details class="guide-check-steps-details">
+      <summary class="guide-check-steps-summary">Nasıl yapılır? (Tıklama adımları)</summary>
+      <ol class="guide-check-steps">${itemsHtml}</ol>
+    </details>
+  `;
+}
+
 function renderStudioGuideTab(bodyEl, st, ui, ev) {
   const stepIdx = studioCtrl.getEffectiveGuidedStepIndex(ev);
   const stage = ev.stages[stepIdx] || ev.stages[0];
   const meta = GUIDED_STEP_META[stepIdx] || GUIDED_STEP_META[0];
-  const pct = Math.round((ev.metrics.completedStages / Math.max(1, ev.metrics.totalStages)) * 100);
-
   const checks = stage.checks || [];
+  const doneCount = checks.filter((chk) => chk.ok).length;
+  const totalCount = checks.length;
+  const taskPct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+  if (!guidePhaseByStep.has(stepIdx)) {
+    guidePhaseByStep.set(stepIdx, 'learn');
+  }
+  const phase = guidePhaseByStep.get(stepIdx) || 'learn';
+
   const nextPendingCheck = checks.find((chk) => !chk.ok) || null;
   const activeAction = nextPendingCheck?.action
     ? nextPendingCheck.action
@@ -2141,151 +2190,258 @@ function renderStudioGuideTab(bodyEl, st, ui, ev) {
           labelTr: meta.ctaLabel,
         };
 
-  // 1. Active Guided Step Card FIRST (always immediately visible!)
-  const checksHtml = checks
-    .map((chk) => {
-      const isNext = chk === nextPendingCheck;
-      const hintHtml =
-        !chk.ok && chk.hintTr
-          ? `<div class="guide-check-hint">${escapeHtml(chk.hintTr)}</div>`
-          : '';
-      return `
-      <div class="guide-check-row ${chk.ok ? 'is-ok' : ''} ${isNext ? 'is-next' : ''}">
-        <span class="guide-check-dot">${chk.ok ? '✓' : isNext ? '→' : '·'}</span>
-        <div class="guide-check-content">
-          <div class="guide-check-label">${escapeHtml(chk.label)}</div>
-          ${hintHtml}
-        </div>
-      </div>`;
-    })
-    .join('');
-
-  const activeStepHtml = `
-    <section class="guide-step-card ${stage.completed ? 'is-done' : ''}" aria-label="Aktif rehber adımı">
-      <div class="guide-step-head">
-        <span class="guide-step-badge">${stage.completed ? '✓ ' : ''}ADIM ${stepIdx + 1} / ${ev.stages.length}</span>
-        <div class="guide-stepper-btns">
-          <button type="button" class="guide-nav-btn" id="btnGuidePrev" ${stepIdx <= 0 ? 'disabled' : ''}>‹ Önceki</button>
-          <button type="button" class="guide-nav-btn" id="btnGuideNext" ${stepIdx >= ev.stages.length - 1 ? 'disabled' : ''}>Sonraki ›</button>
-        </div>
+  const stepHeaderHtml = `
+    <div class="guide-step-head">
+      <span class="guide-step-badge">${stage.completed ? '✓ ' : ''}ADIM ${stepIdx + 1} / ${ev.stages.length}</span>
+      <div class="guide-stepper-btns">
+        <button type="button" class="guide-nav-btn" id="btnGuidePrev" ${stepIdx <= 0 ? 'disabled' : ''}>‹ Önceki</button>
+        <button type="button" class="guide-nav-btn" id="btnGuideNext" ${stepIdx >= ev.stages.length - 1 ? 'disabled' : ''}>Sonraki ›</button>
       </div>
-      <div class="guide-progress-track" title="Genel ilerleme: %${pct}">
-        <div class="guide-progress-fill" style="width:${pct}%"></div>
-      </div>
-      <h3 class="guide-step-title">${escapeHtml(stage.title)}</h3>
-      <p class="guide-step-goal">${escapeHtml(meta.goalTr)}</p>
-      <div class="guide-checklist">${checksHtml}</div>
-      <button type="button" class="guide-cta-btn" id="btnGuideAction">${escapeHtml(activeAction.labelTr)}</button>
-    </section>
+    </div>
+    <div class="guide-phase-switch" role="group" aria-label="Adım görünümü">
+      <button type="button" class="guide-phase-btn ${phase === 'learn' ? 'is-active' : ''}" data-guide-phase="learn" aria-pressed="${phase === 'learn'}">1. Öğren</button>
+      <button type="button" class="guide-phase-btn ${phase === 'practice' ? 'is-active' : ''}" data-guide-phase="practice" aria-pressed="${phase === 'practice'}">2. Uygula</button>
+    </div>
   `;
 
-  // 2. Grouped Alerts Pill BELOW Active Step Card & CLOSED by default
-  const errCount = ev.alerts.filter((a) => a.severity === 'error').length;
-  const warnCount = ev.alerts.length - errCount;
-  const alertsPillHtml =
-    ev.alerts.length === 0
-      ? `<div class="alerts-pill-details is-ok"><div class="alerts-pill-summary"><span>✓ Sistem Sağlıklı · Uyarı Yok</span></div></div>`
-      : `<details class="alerts-pill-details ${errCount === 0 ? 'is-warn' : ''}">
-           <summary class="alerts-pill-summary">
-             <span>⚠ ${errCount > 0 ? `${errCount} Hata` : ''}${errCount > 0 && warnCount > 0 ? ' · ' : ''}${warnCount > 0 ? `${warnCount} Uyarı` : ''} — Gör</span>
-             <span>▾</span>
-           </summary>
-           <div class="alerts-pill-body">
-             ${ev.alerts
-               .slice(0, 6)
-               .map((a, idx) => {
-                 const countBadge = (a.count || 1) > 1 ? `<span class="alert-count-badge">×${a.count}</span>` : '';
-                 const whyLine = a.detailTr || a.fixTr || '';
-                 const actBtn = a.suggestedAction
-                   ? `<button type="button" class="alert-action-btn" data-alert-action="${idx}">${escapeHtml(a.suggestedAction.labelTr || 'Çözmek İçin Aracı Seç ->')}</button>`
-                   : '';
-                 return `
-               <div class="alert-pill ${a.severity === 'warn' || a.severity === 'info' ? 'is-warn' : ''}" data-alert-node="${escapeHtml(a.nodeUid || '')}">
-                 <div style="width:100%">
-                   <div class="alert-head-row">
-                     <strong>${escapeHtml(a.titleTr)}</strong>
-                     ${countBadge}
-                   </div>
-                   <span class="alert-why-line">${escapeHtml(whyLine)}</span>
-                   ${actBtn}
-                 </div>
-               </div>`;
-               })
+  if (phase === 'learn') {
+    const learnText = meta.learnTr || meta.goalTr || meta.whyTr || '';
+    const concepts = Array.isArray(meta.conceptsTr) ? meta.conceptsTr : [];
+    const conceptsHtml =
+      concepts.length > 0
+        ? `<div class="guide-concept-list">
+             ${concepts
+               .map(
+                 (c) => `
+               <div class="guide-concept-item">
+                 <strong class="guide-concept-term">${escapeHtml(c.term || '')}</strong>
+                 <span class="guide-concept-desc">${escapeHtml(c.desc || '')}</span>
+               </div>`
+               )
                .join('')}
-           </div>
-         </details>`;
+           </div>`
+        : meta.whyTr && meta.whyTr !== learnText
+          ? `<div class="guide-concept-list">
+               <div class="guide-concept-item">
+                 <strong class="guide-concept-term">Neden Önemli?</strong>
+                 <span class="guide-concept-desc">${escapeHtml(meta.whyTr)}</span>
+               </div>
+             </div>`
+          : '';
 
-  // 3. Collapsed Accordions (closed by default)
-  const activeModel = HARDWARE_CATALOG[ui.activeTool];
-  const whyAccordionHtml = `
-    <details class="guide-accordion">
-      <summary>Neden? (Cisco Kısa Bilgi)</summary>
-      <div class="guide-accordion-body">
-        <p>${escapeHtml(meta.whyTr)}</p>
-        ${
-          activeModel
-            ? `<p style="margin-top:6px;padding-top:6px;border-top:1px solid #efeae0">
-                 <strong>Seçili Araç: ${escapeHtml(activeModel.name)}</strong><br/>
-                 ${escapeHtml(activeModel.summaryTr)}
-               </p>`
-            : ''
-        }
-      </div>
-    </details>
-  `;
-
-  const allStagesAccordionHtml = `
-    <details class="guide-accordion">
-      <summary>Tüm 8 Adım (${ev.metrics.completedStages}/${ev.metrics.totalStages})</summary>
-      <div class="guide-accordion-body">
-        <div class="quest-list">
-          ${ev.stages
-            .map(
-              (s, idx) => `
-            <div class="quest-item ${s.completed ? 'is-done' : ''} ${idx === stepIdx ? 'is-current' : ''}" data-jump-step="${idx}">
-              <span>${s.completed ? '✓' : `${s.id}.`}</span>
-              <strong>${escapeHtml(s.title)}</strong>
-            </div>`
-            )
-            .join('')}
+    bodyEl.innerHTML = `
+      <section class="guide-step-card ${stage.completed ? 'is-done' : ''}" aria-label="Öğrenme fazı">
+        ${stepHeaderHtml}
+        <h3 class="guide-step-title">${escapeHtml(stage.title)}</h3>
+        ${learnText ? `<p class="guide-learn-lead">${escapeHtml(learnText)}</p>` : ''}
+        ${conceptsHtml}
+        <button type="button" class="guide-cta-btn" id="btnGuideStartPractice">Anladım, Uygulamaya Geç →</button>
+      </section>
+    `;
+  } else {
+    let focusTaskHtml = '';
+    if (nextPendingCheck) {
+      const hasAction = Boolean(nextPendingCheck.action);
+      const hintHtml = nextPendingCheck.hintTr
+        ? `<div class="guide-check-hint">${escapeHtml(nextPendingCheck.hintTr)}</div>`
+        : '';
+      const stepsHtml = renderCheckStepsHtml(nextPendingCheck.stepsTr);
+      const cueHtml = hasAction ? `<span class="guide-check-cue" aria-hidden="true">Uygula ↗</span>` : '';
+      const actionAttrs = hasAction
+        ? `data-focus-task="1" role="button" tabindex="0" title="${escapeHtml(nextPendingCheck.action.labelTr || 'Aracı seç / Odaklan')}"`
+        : '';
+      focusTaskHtml = `
+        <div class="guide-focus-task ${hasAction ? 'is-actionable' : ''}" ${actionAttrs}>
+          <div class="guide-check-head">
+            <div class="guide-check-label">${escapeHtml(nextPendingCheck.label)}</div>
+            ${cueHtml}
+          </div>
+          ${hintHtml}
+          ${stepsHtml}
         </div>
-      </div>
-    </details>
-  `;
+      `;
+    } else {
+      focusTaskHtml = `
+        <div class="guide-focus-task is-done">
+          <div class="guide-check-label">✓ Bu adımdaki tüm görevler tamamlandı (${doneCount}/${totalCount})</div>
+        </div>
+      `;
+    }
 
-  bodyEl.innerHTML = `${activeStepHtml}${alertsPillHtml}${whyAccordionHtml}${allStagesAccordionHtml}`;
+    const activeStepHtml = `
+      <section class="guide-step-card ${stage.completed ? 'is-done' : ''}" aria-label="Uygulama fazı">
+        ${stepHeaderHtml}
+        <div class="guide-task-progress-row">
+          <span class="guide-task-progress-label">Görev ${doneCount} / ${totalCount}</span>
+          <span class="guide-task-progress-pct">%${taskPct}</span>
+        </div>
+        <div class="guide-progress-track" title="Adım görev ilerlemesi: %${taskPct}">
+          <div class="guide-progress-fill" style="width:${taskPct}%"></div>
+        </div>
+        <h3 class="guide-step-title">${escapeHtml(stage.title)}</h3>
+        ${focusTaskHtml}
+        <button type="button" class="guide-cta-btn" id="btnGuideAction">${escapeHtml(activeAction.labelTr)}</button>
+      </section>
+    `;
 
+    const allTasksHtml = checks
+      .map((chk, idx) => {
+        const isNext = chk === nextPendingCheck;
+        const isActionable = !chk.ok && Boolean(chk.action);
+        const actionAttrs = isActionable
+          ? `data-check-idx="${idx}" role="button" tabindex="0" title="${escapeHtml(chk.action.labelTr || 'Aracı seç / Odaklan')}"`
+          : '';
+        return `
+          <div class="guide-check-row ${chk.ok ? 'is-ok' : ''} ${isNext ? 'is-next' : ''} ${isActionable ? 'is-actionable' : ''}" ${actionAttrs}>
+            <span class="guide-check-dot">${chk.ok ? '✓' : isNext ? '→' : '·'}</span>
+            <div class="guide-check-content">
+              <div class="guide-check-label">${escapeHtml(chk.label)}</div>
+            </div>
+          </div>`;
+      })
+      .join('');
+
+    const stepTasksAccordionHtml = `
+      <details class="guide-accordion">
+        <summary>Bu adımdaki tüm görevler (${doneCount}/${totalCount})</summary>
+        <div class="guide-accordion-body">
+          <div class="guide-checklist">${allTasksHtml}</div>
+        </div>
+      </details>
+    `;
+
+    const errCount = ev.alerts.filter((a) => a.severity === 'error').length;
+    const warnCount = ev.alerts.length - errCount;
+    const alertsPillHtml =
+      ev.alerts.length === 0
+        ? ''
+        : `<details class="alerts-pill-details ${errCount === 0 ? 'is-warn' : ''}">
+             <summary class="alerts-pill-summary">
+               <span>⚠ ${errCount > 0 ? `${errCount} Hata` : ''}${errCount > 0 && warnCount > 0 ? ' · ' : ''}${warnCount > 0 ? `${warnCount} Uyarı` : ''} — Gör</span>
+               <span>▾</span>
+             </summary>
+             <div class="alerts-pill-body">
+               ${ev.alerts
+                 .slice(0, 6)
+                 .map((a, idx) => {
+                   const countBadge = (a.count || 1) > 1 ? `<span class="alert-count-badge">×${a.count}</span>` : '';
+                   const whyLine = a.detailTr || a.fixTr || '';
+                   const actBtn = a.suggestedAction
+                     ? `<button type="button" class="alert-action-btn" data-alert-action="${idx}">${escapeHtml(a.suggestedAction.labelTr || 'Çözmek İçin Aracı Seç ->')}</button>`
+                     : '';
+                   return `
+                 <div class="alert-pill ${a.severity === 'warn' || a.severity === 'info' ? 'is-warn' : ''}" data-alert-node="${escapeHtml(a.nodeUid || '')}">
+                   <div style="width:100%">
+                     <div class="alert-head-row">
+                       <strong>${escapeHtml(a.titleTr)}</strong>
+                       ${countBadge}
+                     </div>
+                     <span class="alert-why-line">${escapeHtml(whyLine)}</span>
+                     ${actBtn}
+                   </div>
+                 </div>`;
+                 })
+                 .join('')}
+             </div>
+           </details>`;
+
+    const allStagesAccordionHtml = `
+      <details class="guide-accordion">
+        <summary>Tüm 8 Adım (${ev.metrics.completedStages}/${ev.metrics.totalStages})</summary>
+        <div class="guide-accordion-body">
+          <div class="quest-list">
+            ${ev.stages
+              .map(
+                (s, idx) => `
+              <div class="quest-item ${s.completed ? 'is-done' : ''} ${idx === stepIdx ? 'is-current' : ''}" data-jump-step="${idx}">
+                <span>${s.completed ? '✓' : `${s.id}.`}</span>
+                <strong>${escapeHtml(s.title)}</strong>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+      </details>
+    `;
+
+    bodyEl.innerHTML = `${activeStepHtml}${stepTasksAccordionHtml}${alertsPillHtml}${allStagesAccordionHtml}`;
+  }
+
+  bodyEl.querySelectorAll('[data-guide-phase]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      guidePhaseByStep.set(stepIdx, btn.dataset.guidePhase === 'practice' ? 'practice' : 'learn');
+      renderStudioUI();
+    });
+  });
+  document.getElementById('btnGuideStartPractice')?.addEventListener('click', () => {
+    guidePhaseByStep.set(stepIdx, 'practice');
+    renderStudioUI();
+  });
   document.getElementById('btnGuidePrev')?.addEventListener('click', () => {
     studioCtrl.prevGuidedStep(ev);
+    const nextStepIdx = studioCtrl.getEffectiveGuidedStepIndex(ev);
+    if (!ev.stages[nextStepIdx]?.completed && !guidePhaseByStep.has(nextStepIdx)) {
+      guidePhaseByStep.set(nextStepIdx, 'learn');
+    }
     renderStudioUI();
   });
   document.getElementById('btnGuideNext')?.addEventListener('click', () => {
     studioCtrl.nextGuidedStep(ev);
+    const nextStepIdx = studioCtrl.getEffectiveGuidedStepIndex(ev);
+    if (!ev.stages[nextStepIdx]?.completed && !guidePhaseByStep.has(nextStepIdx)) {
+      guidePhaseByStep.set(nextStepIdx, 'learn');
+    }
     renderStudioUI();
   });
   document.getElementById('btnGuideAction')?.addEventListener('click', () => {
-    if (activeAction.nextStep) {
-      studioCtrl.nextGuidedStep(ev);
-      renderStudioUI();
-      return;
-    }
-    if (activeAction.groupId) studioCtrl.setActiveGroup(activeAction.groupId);
-    if (activeAction.toolId) studioCtrl.setActiveTool(activeAction.toolId);
-    if (activeAction.focusRoomId) {
-      studioCtrl.uiState.selectedRoomId = activeAction.focusRoomId;
-      focusRoomById(activeAction.focusRoomId);
-    }
-    if (activeAction.tab === 'packet' || activeAction.tab === 'cli') {
-      toolsSubTab = activeAction.tab;
-      studioCtrl.setActiveTab('tools');
-    } else if (activeAction.tab && activeAction.tab !== 'guide') {
-      studioCtrl.setActiveTab(activeAction.tab);
-    }
-    renderStudioUI();
+    executeGuideAction(activeAction, ev);
+  });
+  bodyEl.querySelectorAll('.guide-check-steps-details, .guide-check-steps-summary').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+  });
+  bodyEl.querySelectorAll('[data-focus-task]').forEach((card) => {
+    const triggerFocus = () => {
+      if (nextPendingCheck?.action) executeGuideAction(nextPendingCheck.action, ev);
+    };
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.guide-check-steps-details')) return;
+      triggerFocus();
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.target !== card) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerFocus();
+      }
+    });
+  });
+  bodyEl.querySelectorAll('[data-check-idx]').forEach((row) => {
+    const triggerCheck = () => {
+      const idx = Number(row.getAttribute('data-check-idx'));
+      const chk = checks[idx];
+      if (chk?.action) executeGuideAction(chk.action, ev);
+    };
+    row.addEventListener('click', (e) => {
+      if (e.target.closest('.guide-check-steps-details')) return;
+      triggerCheck();
+    });
+    row.addEventListener('keydown', (e) => {
+      if (e.target !== row) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerCheck();
+      }
+    });
   });
   bodyEl.querySelectorAll('[data-jump-step]').forEach((el) => {
     el.addEventListener('click', () => {
-      studioCtrl.setGuidedStep(Number(el.dataset.jumpStep));
+      const targetIdx = Number(el.dataset.jumpStep);
+      if (!ev.stages[targetIdx]?.completed) {
+        guidePhaseByStep.set(targetIdx, 'learn');
+      }
+      studioCtrl.setGuidedStep(targetIdx);
       renderStudioUI();
     });
   });
@@ -2673,9 +2829,9 @@ function renderStudioUI() {
   if (metricsEl) {
     const m = ev.metrics;
     metricsEl.innerHTML = `
-      <span>Bakır: <strong>${m.maxCopperLengthM > 0 ? `${m.maxCopperLengthM}m` : '-'}</strong></span>
-      <span>Wi-Fi: <strong>%${m.wifiCoveragePct}</strong></span>
-      <span>Aktif: <strong>${m.activeIpCount}/${m.endpointCount}</strong></span>
+      <span class="studio-metric-pill"><span class="studio-metric-label">Bakır</span><strong>${m.maxCopperLengthM > 0 ? `${m.maxCopperLengthM}m` : '-'}</strong></span>
+      <span class="studio-metric-pill"><span class="studio-metric-label">Wi-Fi</span><strong>%${m.wifiCoveragePct}</strong></span>
+      <span class="studio-metric-pill"><span class="studio-metric-label">Aktif</span><strong>${m.activeIpCount}/${m.endpointCount}</strong></span>
     `;
   }
 
@@ -2901,12 +3057,14 @@ function setupStudioControls() {
 
   document.getElementById('studioDemoBtn')?.addEventListener('click', () => {
     if (!studioCtrl) return;
+    guidePhaseByStep.clear();
     studioCtrl.loadPreset('guided-demo');
     renderStudioUI();
   });
 
   document.getElementById('studioResetBtn')?.addEventListener('click', () => {
     if (!studioCtrl) return;
+    guidePhaseByStep.clear();
     studioCtrl.loadPreset('empty');
     renderStudioUI();
   });
