@@ -14,7 +14,7 @@ import {
   GUIDED_STEP_META,
   getRoomEngineeringProfile,
   createBuildStudio,
-} from './build-studio.js?v=20261208a';
+} from './build-studio.js?v=20261208b';
 
 const SCENE_URL = './ofis-sahnesi.json';
 

@@ -15,7 +15,7 @@ import {
   generateCiscoCli,
   buildReferenceStarterState,
   applyFaultChallenge,
-} from './network-engine.js?v=20261207b';
+} from './network-engine.js?v=20261208b';
 
 export {
   SCALE_MODES,
@@ -171,11 +171,11 @@ export const GUIDED_STEP_META = [
     tab: 'config',
     ctaLabel: 'Seç & SVI / DHCP Ayarlarını Aç →',
     goalTr: "Seç aracıyla Kabin 1'deki C9500 Core'da SVI/DHCP anahtarını açın; Ayar -> VLAN & DHCP Alt Ağları tablosundan CIDR ve DHCP kutularını doğrulayıp 169.254.x.x (APIPA) hatalarını giderin.",
-    learnTr: 'Her çalışana ağda ulaşılabilmesi için benzersiz bir daire numarası (IP adresi) gerekir. Core cihazındaki DHCP hizmeti otomatik numara dağıtan resepsiyon gibidir; yol kapalıysa veya numara havuzu dolarsa cihazlar geçici bir hata numarası (169.254.x.x) alır ve kimseyle konuşamaz.',
+    learnTr: 'Finans bilgisayarı ağa bağlandığında bir IP adresine ihtiyaç duyar. DHCP ona uygun bir adres ve ağ geçidinin adresini verir. Bilgisayar başka bir ağa ulaşmak istediğinde paketi bu ağ geçidine gönderir.',
     conceptsTr: [
-      { term: 'CIDR / Subnet', desc: 'Bir bölümün ağında kaç cihaza IP adresi verilebileceğini belirleyen adres aralığı (/28 gibi).' },
-      { term: 'SVI & DHCP', desc: 'Core üzerindeki sanal ağ geçidi (SVI) ile cihazlara otomatik IP adresi dağıtan hizmet (DHCP).' },
-      { term: 'APIPA (169.254.x.x)', desc: 'Cihaz DHCP’den gerçek IP alamadığında kendi kendine ürettiği, internete çıkamayan geçici hata adresi.' },
+      { term: 'DHCP ve SVI', desc: 'DHCP adresleri dağıtır. SVI, bu örnekte bilgisayarın başka ağlara giderken kullandığı sanal ağ geçididir.' },
+      { term: 'Alt ağ ve /28', desc: 'Alt ağ, adreslerin ayrıldığı aralıktır. Örneğin /28 toplam 16 adres içerir; bunların 14’ü cihazlar ve ağ geçidi için kullanılabilir.' },
+      { term: '169.254 ile başlayan adres', desc: 'DHCP’ye ulaşılamazsa bilgisayar kendine böyle bir adres verebilir. Aynı bağlantıdaki bazı cihazlarla iletişim kurulabilir; normal ağ geçidi üzerinden diğer ağlara erişim beklenmez.' },
     ],
     whyTr: 'Her VLAN kendi VLSM alt ağına (/28, /27 vb.) sahiptir; SVI kapalıysa, DHCP kutusu boşsa veya havuz (/30) dolarsa istemciler 169.254.x.x (APIPA) alır.',
   },

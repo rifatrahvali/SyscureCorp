@@ -1,6 +1,6 @@
 # SyscureCorp - Çalışma Planı
 
-**Son güncelleme:** 07.12.2026
+**Son güncelleme:** 08.12.2026
 
 ## Projenin amacı
 
@@ -12,10 +12,13 @@ Bu plan, tanımlı şirket modeli üzerinde BT altyapısı kurma ve 3B portföy 
 
 Birleşik 3B stüdyonun görünüm ve ayar düzenlemesinden sonra Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), [P041 Merve Kılıç](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) kapsamında IPv4, Subnetting ve VLAN kararlarını verip `01 - Ağ ve İletişim Tasarımı.md` belgesini oluşturmak.
 
+Tur 1 rehberinin altıncı dersinde IP, SVI ve DHCP anlatımı ve görev sırası geliştirildi. Diğer [etkileşimli rehber incelemesi](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#etkileşimli-rehberin-incelemesi>) bulguları açık konudur.
+
 ## Durum
 
 - **Hazır:** Şirket profili, organizasyon şeması, birim kataloğu, birim belgeleri ve personel dosyaları (kullanıcı incelemesiyle onaylandı).
 - **Tamamlanan:** Aşama 2 isimli kat planı ve Aşama 3 - Çıktı 1 sade 3B sanal ofis haritası ile yerleşik belge okuyucu ([Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>)) kullanıcı tarafından onaylandı. Aşama 4 kapsamında #7 BT hizmet kapsamı ve öncelik sırası ([00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>)), 3B görüntüleyicide 5 renkli BT hizmet katmanı tasarım önizlemesi, 3B Ağ Mühendisliği Stüdyosunun görünüm ve ayar düzenlemesi ve Tur 1 - Modül 1A öğrenme rehberi ([01 - Ağ Departmanı ve Temel Kavramlar](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/Öğrenme Rehberleri/01 - Ağ Departmanı ve Temel Kavramlar.md>)) tamamlandı.
+- **Rehber incelemesi:** Sekiz adım değerlendirildi; altıncı dersin öğretim ve görev sırası geliştirildi. Kalan bulgular [etkileşimli rehber incelemesi](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#etkileşimli-rehberin-incelemesi>) bölümündedir.
 - **Sıradaki:** Aşama 4 Tur 1 kapsamında adım adım Network 101 dersleri (Fiziksel kablolama, Patch Panel ve Switch temelleri -> IP, Subnetting ve VLAN) ile sadeleştirilmiş 3B Ağ Mühendisliği Stüdyosu ve harici lab deney kılavuzları. Aşama 3 - Çıktı 2 (cihaz ve altyapı portföy katmanı) kurulum sonrası aynı 3B modele işlenecektir.
 
 ## Sabit kararlar
@@ -50,11 +53,11 @@ Birleşik 3B stüdyonun görünüm ve ayar düzenlemesinden sonra Aşama 4 Tur 1
 
 ## Aktif devir notu
 
-- **Tarih / Ajan:** 07.12.2026 - Codex.
-- **Tamamlanan alt görev:** Görünüm panelindeki yinelenen üstten görünüm ve genel perspektif kontrolleri kaldırıldı. Kamera açıları adlandırılmış düğmelerde, döndürme ve yakınlaştırma alt sırada tutuldu.
-- **Son doğrulanan sonuç:** Chrome üzerinde 1440 × 900 ve 390 × 844 boyutlarında beş adlandırılmış kamera açısı, dört alt kontrol, katman etiketi ve menü görünümü doğrulandı. JavaScript sözdizimi ve değişiklik biçimi denetimleri geçti.
-- **Bekleyen kontrol:** Bu alt görevin planlanan kontrolleri tamamlandı.
-- **İlk devam adımı:** Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), [P041 Merve Kılıç](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) kapsamında IPv4, Subnetting ve VLAN kararları verilip `01 - Ağ ve İletişim Tasarımı.md` belgesi oluşturulur. Ortak devir yöntemi [ajan talimatlarında](<../AGENTS.md>) yer alır.
+- **Tarih / Ajan:** 08.12.2026 - Codex, çok ajanlı geliştirme.
+- **Alt görev:** Altıncı dersin IP, SVI ve DHCP anlatımını ve ilk görevini geliştirmek.
+- **Son doğrulanan sonuç:** Boş binada dersin Öğren ve Uygula ekranları tarayıcıda incelendi. İlk görev bilgisayar yerleştirmeyi istiyor; ilerleme 0/2. JavaScript sözdizimi ve değişiklik biçimi kontrolleri geçti.
+- **Bekleyen kontrol:** İlk kez kullanan biriyle anlaşılabilirlik denemesi açık.
+- **İlk devam adımı:** Etkileşimli rehberin ilk ekranındaki görünür işlem yoğunluğunu ve kalan görev doğrulama bulgularını ele almak. Modül 1B kararları #8 kapsamında izlenir.
 
 ## Aşamalar
 
@@ -63,7 +66,7 @@ Birleşik 3B stüdyonun görünüm ve ayar düzenlemesinden sonra Aşama 4 Tur 1
 | 1 | Kurumsal temel | Şirket, birimler, kadro ve personel tanımları | Tamamlandı |
 | 2 | Ofis ve fiziksel yerleşim | Oda, masa ve teknik hacim taslağı | Tamamlandı; kullanıcı onayladı |
 | 3 | 3B sanal ofis ve portföy | Yerleşimin görsel doğrulaması; kurulum sonrası portföy | Çıktı 1 kullanıcı tarafından onaylandı; Çıktı 2 kurulum sonrası |
-| 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Devam ediyor - #7 ve Modül 1A tamamlandı. Tur 1 için sıradaki teknik çalışma Modül 1B. |
+| 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Devam ediyor - #7 ve Modül 1A tamamlandı. Tur 1 rehber incelemesi tamamlandı. Sıradaki teknik çalışma Modül 1B. |
 | 5 | Tek hizmetle deneme | Seçilen hizmetin uçtan uca denenmesi | Bekliyor |
 | 6 | Aşamalı kurulum | Hizmetlerin sırayla kurulması, testi ve açılışı | Bekliyor |
 | 7 | Bakım ve iyileştirme | İzleme ve bakım | Bekliyor |
@@ -95,3 +98,4 @@ Aşama 4 kapsamında kapatılanlar: BT hizmet kapsamı ve öncelik sırası (#7 
 | 9 | Gizlilik sınıfları | Personel, mali, müşteri ve teknik verinin görünürlüğü tanımlı değil. | Tur 3 kapsamında [DEP-014 - Bilgi Güvenliği ve Erişim](<../70 - Bilgi Teknolojileri Direktörlüğü/04 - Bilgi Güvenliği ve Erişim/DEP-014 - Bilgi Güvenliği ve Erişim.md>) ile ele alınacak. |
 | 10 | Belge bakımı | Kod + ad, profil şablonu ve tek kaynak kuralı yeni; sonraki değişikliklerde tutarlılık korunmalı. | Her değişiklikte link, kod + ad ve kaynak tekrarı kontrolü. |
 | 11 | Deney ortamı | Kullanıcı ayrı deney ortamını araştırıyor. | Deney kılavuzları Aşama 4 boyunca hazırlanır; uygulama Aşama 5-6'da yapılır. |
+| 12 | Etkileşimli rehber | Altıncı dersin adres alma örneği geliştirildi. [İncelemedeki](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#etkileşimli-rehberin-incelemesi>) ilk ekran yoğunluğu ve diğer derslerin başarı ölçütleri açık. | İlk ekranın işlem yoğunluğunu ve dördüncü ile sekizinci derslerin başarı koşullarını ayrı alt görevlerde düzeltmek. |

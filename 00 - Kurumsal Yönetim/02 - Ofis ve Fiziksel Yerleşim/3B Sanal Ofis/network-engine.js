@@ -2170,7 +2170,14 @@ export function evaluateNetworkState(state, sceneData) {
   let stage6ApipaSteps = [];
   let stage6ApipaAction = { toolId: 'select', tab: 'config', focusRoomId: 'room-06', labelTr: 'Seç & SVI / DHCP Ayarlarını Aç →' };
 
-  if (apipaCount > 0) {
+  if (allEndpoints.length === 0) {
+    stage6ApipaHint = 'Önce bir bilgisayar yerleştirin. Bu cihazın IP adresi almasını birlikte kontrol edeceğiz.';
+    stage6ApipaSteps = [
+      '1. Alttaki Uç Cihaz grubundan Masaüstü PC aracını seç',
+      '2. Finans ve Muhasebe odasındaki bir masaya tıkla',
+    ];
+    stage6ApipaAction = { groupId: 'endpoints', toolId: 'ep-desktop', focusRoomId: 'room-09', labelTr: 'Masaüstü PC Seç & Finansa Git →' };
+  } else if (apipaCount > 0) {
     if (alerts.some((a) => a.code === 'ERR_DHCP_OFF')) {
       stage6ApipaHint = `${apipaCount} cihaz 169.254.x.x (APIPA) aldı çünkü ilgili VLAN'ın DHCP hizmeti kapalı. Ayar sekmesinden DHCP kutusunu açın.`;
       stage6ApipaSteps = [
@@ -2493,8 +2500,15 @@ export function evaluateNetworkState(state, sceneData) {
       completed: activeIpCount > 0 && apipaCount === 0 && hasValidCidrs,
       checks: [
         {
-          label: 'Tüm VLAN CIDR alt ağları geçerli, çakışmasız ve dolmamış',
-          ok: hasValidCidrs,
+          label: 'Bir cihazın IP almasını sağla ve adresleri kontrol et',
+          ok: activeIpCount > 0 && apipaCount === 0,
+          hintTr: stage6ApipaHint,
+          stepsTr: stage6ApipaSteps,
+          action: stage6ApipaAction,
+        },
+        {
+          label: 'Adres alan cihazla alt ağları doğrula',
+          ok: activeIpCount > 0 && hasValidCidrs,
           hintTr: 'Üstten Ayar sekmesindeki VLAN & DHCP Alt Ağları tablosunda geçersiz, çakışan veya kapasitesi dolmuş (/30 gibi) Subnet (CIDR) alanını /28 veya /27 yapın.',
           stepsTr: [
             '1. Sağ panelde üstten Ayar sekmesine geç',
@@ -2502,13 +2516,6 @@ export function evaluateNetworkState(state, sceneData) {
             '3. Subnet (CIDR) kutusunu geçerli ve yeterli bir bloğa genişlet (ör. 10.10.30.0/28) ve Enter bas',
           ],
           action: { tab: 'config', focusRoomId: 'room-06', labelTr: 'Ayar -> VLAN & DHCP Tablosunu Aç →' },
-        },
-        {
-          label: 'Aktif DHCP IP ataması var ve 0 adet APIPA (169.254.x.x)',
-          ok: activeIpCount > 0 && apipaCount === 0,
-          hintTr: stage6ApipaHint,
-          stepsTr: stage6ApipaSteps,
-          action: stage6ApipaAction,
         },
       ],
     },

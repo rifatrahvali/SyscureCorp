@@ -1,6 +1,6 @@
 # 00 - BT Hizmet Kapsamı ve Öncelik Sırası
 
-**Son güncelleme:** 07.12.2026
+**Son güncelleme:** 08.12.2026
 **Üst birim:** [DIR-007 - Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 Bu belge, Aşama 4 kapsamındaki BT hizmet kapsamını (#7), 5 katmanlı öncelik sırasını, departman bazlı öğrenme ve tasarım sırasını, klasör yapısını ve Aşama 5 ilk deneme adayını tanımlayan tek kaynaktır.
@@ -47,6 +47,18 @@ Aşama 4 boyunca 6 BT departmanı alttan üste **"Öğren -> Tasarla -> Dene"** 
 - **3B Sanal Ofis ve Sadeleştirilmiş Ağ Mühendisliği Stüdyosu:** [3B Sanal Ofis Görüntüleyici](<../../00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>) içinde hem sade ofis haritası, yerleşik Markdown belge okuyucu (`belge.html`) ve 5 katmanlı BT hizmet önizlemesi hem de karmaşasız rehberli 3B Ağ Mühendisliği Stüdyosu (`network-engine.js`, `build-studio.js`) yer alır. Kamera ve katman kontrolleri Görünüm panelinde birleştirilir, ölçümler görünür tutulur ve stüdyo işlemleri Ayar sekmesinde yer alır. Alt araç paleti daraltılabilir, uyarılar varsayılan olarak daraltılır ve aktif adım kartı rehberlik eder. 3 slotlu masa yerleşimi, 1U kabin hizalama, VoIP zincirleme (Voice VLAN 50), kablosuz DECT (45m / 7W PoE), VLSM/DHCP, ACL paket testi ve sanal Cisco IOS-XE CLI tarayıcıda canlı denenebilir. Kurulum sonrası gerçek cihaz envanteri Aşama 3 - Çıktı 2 kapsamında aynı 3B modele işlenir.
 - **Adım Adım Öğrenme Rehberleri:** `Öğrenme Rehberleri/` altında her departman turu için Network 101 temelinden Cisco referanslı kurumsal mimariye (CCNA/CCNP ve ANSI/TIA-568 ilkeleri) uzanan sade anlatım, açıklayıcı SVG diyagramları ve "Derin teknik ek" bölümleri hazırlanır.
 - **Harici Lab Uygulaması (`Deney Kılavuzları/`):** İleri düzey cihaz yapılandırması ve gerçek ekipman/sanallaştırma pratikleri kullanıcının seçeceği harici lab ortamında (ör. Cisco Packet Tracer veya VM laboratuvarı) `Deney Kılavuzları/` belgeleri eşliğinde yürütülür.
+
+### Etkileşimli rehberin incelemesi
+
+08.12.2026 tarihinde [stüdyonun](<../../00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>) sekiz dersindeki [öğrenme metinleri](<../../00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/build-studio.js>), [görev koşulları](<../../00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/network-engine.js>) ve [gezinme davranışı](<../../00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/viewer.js>) karşılaştırıldı. İlk ve altıncı dersin Öğren ve Uygula ekranları tarayıcıda incelendi.
+
+- İlk ders görev listesini gizliyor. 1280 × 720 görünümünde açık cihaz paleti ve üstteki Sonraki düğmesi hemen görülürken uygulamaya geçiş düğmesi sağ panelin kaydırma sınırının altında kalıyor.
+- Kablolama görevi telefonun güç almasını gerektirebiliyor. PoE bir sonraki derste anlatılıyor. VLAN ve trunk tanımlarında bir bilgisayardan çıkan trafiğin iki anahtar arasında izlediği yolu gösteren örnek eksik.
+- Altıncı ders SVI ile DHCP’yi aynı kartta tanımlıyor. Kullanıcıdan alt ağ kapasitesi ve adres çakışmasıyla ilgili seçim yapması istenebiliyor. Boş ofiste bu derse gidildiğinde önceden geçerli alt ağ ayarları ilerlemeye sayılıyor. Henüz adres dağıtılmamışken görev başlığı başarılı atama varmış gibi okunuyor.
+- Dördüncü dersin başarı koşulu yönergede istenen anahtarlar arası bağlantıyı sınamıyor. Son derste görünür iki görev tamamlanırken ders açık kalabiliyor. Paket testi düğmesi önce test ekranını açıyor.
+- İlk iyileştirme önerisi, bir bilgisayarın adres almasını küçük bir örnekle göstermek ve hemen ardından o bilgisayarda gözlenebilecek tek bir sonuç istemektir. Öğrenme ekranında araçların ne zaman gösterileceği ve ilerlemenin nasıl ifade edileceği kullanıcı değerlendirmesine açıktır.
+
+08.12.2026 tarihinde altıncı dersin öğrenme metni Finans bilgisayarının adres alması ve ağ geçidine ulaşması örneğiyle güncellendi. DHCP ile SVI kavramları ayrı işlevleriyle açıklandı; boş binada ilk görev bilgisayar yerleştirmeye yöneliyor ve ilerleme 0/2 gösteriyor. Alt ağ kontrolü adres alma görevini izliyor. Bu değişiklik yeni bir adres planı veya BT mimarisi kararı oluşturmaz.
 
 ## Aşama 5 ilk deneme (pilot) adayı
 
