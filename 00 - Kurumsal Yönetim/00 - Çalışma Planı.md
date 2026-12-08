@@ -11,12 +11,13 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 
 ## Şimdiki hedef
 
-Güncel kapsamı ve uygulama planını geçersiz bilgilerden arındırmak. İlk uygulama görevi **APP-01.1 - Korunacak kaynakları ve aktarımı kesinleştir** olacaktır; uygulama görevleri başlatılmadı, yayın yapılmadı.
+Temel alt ajan talimatlarının değerlendirilmesi ve geliştirilmesi tamamlandı. İş akışı [Ajan ve Skill Rehberi](<Ajan ve Skill Rehberi/README.md>) üzerinden yürütülür; ilk uygulama görevi **APP-01.1 - Korunacak kaynakları ve aktarımı kesinleştir** olacaktır. Uygulama görevleri başlatılmadı, yayın yapılmadı.
 
 ## Durum
 
 - **Plan:** Keşif, mimari, sistem/BT, QA ve proje yönetimi girdileriyle hazırlandı; bağımsız doğrulama tamamlandı. 15 iş paketi, 31 ana görev ve 93 alt görev olmak üzere 124 açık kutu vardır.
 - **Yeni uygulama:** Başlanmadı. Bütün uygulama kutuları açık; eski prototip sonuçları yeni uygulama başarısı sayılmaz.
+- **Temel alt ajanlar:** Keşif, uygulama ve doğrulama talimatlarına görev sözleşmesi, skill/uzman seçimi, dosya sınırı, kanıt ve devir kuralları eklendi. Model ve oturum izin ayarları korundu; yeni tanımlarla çalışma zamanı denemesi yapılmadı.
 - **Kaynak:** Şirket/ofis belgeleri, sahne verisi ve çalışan prototip yeni uygulamanın aktarım kaynaklarıdır.
 - **Yayın:** Cloudflare hesabı ve ücretsiz plan erişimi kontrol edilmedi. Yayın URL'si, başarılı yapı sürümü ve geri dönüş sürümü henüz yok.
 
@@ -317,8 +318,8 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 ## Aktif devir notu
 
 - **Tarih / Ajan:** 08.12.2026 - Codex.
-- **Mevcut alt görev:** Bütün proje belgelerinden kullanılmayan seçenekleri ve geçersiz plan/inceleme kayıtlarını temizlemek.
-- **Son doğrulanan sonuç:** Güncel teknoloji tablosu ve 124 açık uygulama görevi korundu; belgeler güncel kapsam ve görev kaynaklarına bağlandı.
-- **Belge doğrulaması:** 92 Markdown belgesi tarandı; 482 yerel bağlantı/bölüm hedefi ve 124 benzersiz açık görev kutusu doğrulandı. Kullanılmayan teknoloji seçenekleri ve geçersiz aşama/lab planları taramasında eşleşme kalmadı; diff biçim kontrolü geçti.
-- **Bekleyen kontrol:** Bu belge temizliğinde kalan kontrol yoktur. Uygulama kodu veya yayın değiştirilmedi.
+- **Mevcut alt görev:** Üç temel alt ajan tanımını projenin görev ve doğrulama ihtiyacına göre geliştirmek.
+- **Son doğrulanan sonuç:** Rol talimatları ve ajan rehberi güncellendi; üç TOML taslağı ayrıştırıldı, model/reasoning/kimlik alanlarının korunduğu kontrol edildi. 124 uygulama görevi açık kaldı; uygulama kodu ve yayın değiştirilmedi.
+- **Statik doğrulama:** Diskteki üç TOML ayrıştırıldı; kimlik/model/reasoning ve ana ajan yapılandırmasının korunması, 37 yerel bağlantı/bölüm hedefi, 124 benzersiz açık görev ve diff biçim kontrolü geçti.
+- **Bekleyen kontrol:** Yeni rol talimatlarıyla gerçek görev/bağımsız doğrulama çalışma zamanı denemesi bu oturumda yapılmadı; statik kontrol bu davranışın kanıtı değildir.
 - **İlk devam adımı:** APP-01.1 ile şirket/ofis kaynak envanterini ve korunacak kayıtları hazırlamak.

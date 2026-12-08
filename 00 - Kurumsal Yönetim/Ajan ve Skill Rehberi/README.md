@@ -4,6 +4,18 @@ Bu belge, SyscureCorp geliştirme ve BT tasarımı görevlerinde uzmanlıkların
 
 ## Rol seçimi
 
+Temel iş akışı üç rolle yürütülür:
+
+| Rol | Kullanım |
+| --- | --- |
+| [explorer](<../../.codex/agents/explorer.toml>) | Salt okunur keşif; yetkili kaynak, dosya bağımlılığı, uzmanlık ve kontrol önerisi. |
+| [worker](<../../.codex/agents/worker.toml>) | Atanan dosyalarda sınırlı uygulama; değişiklik ve kabul ölçütü kanıtlarının teslimi. |
+| [verifier](<../../.codex/agents/verifier.toml>) | Uygulamayı değiştirmeden bağımsız doğrulama; bulguların ve çalıştırılamayan kontrollerin raporu. |
+
+Bu roller koordinasyonun temelini sağlar; BT uzmanlığı gereken işte aşağıdaki ilgili uzman rol seçilir. Ana ajan her alt göreve hedef, dosya sınırı, kabul ölçütü, yetki ve bağımlılıkları verir; planı ve devir notunu kendisi günceller.
+
+Rol dosyaları çalışma talimatıdır; araç izinlerini veya ana oturumun sınırlarını genişletmez. Tanım değişikliğinin çalışan bir alt ajana kendiliğinden yüklendiği varsayılmaz; yeni görevde kullanılan rolün güncel tanımı kontrol edilir.
+
 | İş | Rol ve teslim |
 | --- | --- |
 | Kullanıcı ihtiyacı ve ekran akışı | [İş analisti](<../../.codex/agents/business_analyst.toml>) veya [UX tasarımcısı](<../../.codex/agents/ux_designer.toml>) kullanım senaryosu, görünür sonuç ve gerektiğinde ekran taslağı hazırlar. |
