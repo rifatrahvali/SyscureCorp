@@ -1,14 +1,14 @@
 # 01 - Ağ Departmanı ve Temel Kavramlar
 
-**Son güncelleme:** 07.12.2026
+**Son güncelleme:** 08.12.2026
 **İlgili birim:** [DEP-013 - Ağ ve İletişim Altyapısı](<../../03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>)
 **Kapsam belgesi:** [00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>)
 
-Bu rehber, Aşama 4 Tur 1 kapsamında Katman 1 (Ağ ve Bağlantı Altyapısı) tasarımına temel oluşturmak amacıyla iki düzeyde hazırlanmıştır: önce günlük operasyon ve kavramsal temel, ardından ileri düzey teknik başvuru eki yer alır.
+Bu rehber ağ ve bağlantı altyapısının kavramlarını açıklar. Temel anlatımı ileri düzey teknik başvuru eki izler; uygulama görevleri [Çalışma Planı](<../../../00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) içinde takip edilir.
 
 ---
 
-## Bölüm 1 - Temel Anlatım (Modül 1A)
+## Bölüm 1 - Temel Anlatım
 
 ### Gerçek bir şirkette Ağ ve İletişim Altyapısı departmanı ne iş yapar?
 
@@ -118,9 +118,3 @@ Bir ağ uzmanı sorun çözerken her katmanda aşağıdaki standart komutlarla d
 | **Katman 3 (Ağ)** | Cihaz geçerli IP ve alt ağ maskesi almış mı, yönlendirme tablosu doğru mu, hedefe yol var mı? | `ip addr`, `ip route` / `netstat -rn`, `ping <hedef-ip>`, `traceroute <hedef-ip>` |
 | **Katman 4 (Taşıma)** | Sunucuda ilgili port dinleniyor mu, Firewall bu TCP portuna izin veriyor mu? | `ss -tuln` (veya `lsof -i`), `nc -zv <hedef-ip> <port>` |
 | **Katman 6-7 (Sunum / Uygulama)** | TLS sertifikası geçerli mi, DNS doğru IP döndürüyor mu, HTTP/HTTPS yanıtı geliyor mu? | `openssl s_client -connect <alan>:<port>`, `dig <alan>`, `nslookup <alan>`, `curl -I <url>` |
-
----
-
-## Sıradaki modüller
-
-Bu rehber Tur 1 kapsamındaki öğrenme dizisinin ilk modülüdür. **Modül 1B (IP Adresleme, Alt Ağlara Bölme ve SyscureCorp VLAN Tasarımı)** ile **Modül 1C (DNS, DHCP, Firewall Kuralları ve Fiziksel Topoloji)** bir sonraki adımda bu rehbere eklenecek veya ayrı modül rehberleri olarak bağlanacaktır.

@@ -1,144 +1,324 @@
 # SyscureCorp - Çalışma Planı
 
 **Son güncelleme:** 08.12.2026
+**Plan sürümü:** 1 - Sıfırdan uygulama geliştirme ve yayın.
 
 ## Projenin amacı
 
-Amaç, şirket modeli ve kapsam: [Proje Kapsamı](<00 - Proje Kapsamı.md>).
+Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 - Proje Kapsamı.md>) belgesidir. Bu dosya, yeni uygulamanın başlangıçtan ücretsiz web yayınına kadar görev ve alt görevlerinin tek takip listesidir.
 
-Bu plan, tanımlı şirketin 3B ofisinde Öğren ve Uygula rehberini ve biriken BT simülasyonunu aşamalandırır. Önceki kurulum ve portföy çalışmaları tarihsel kayıt olarak korunur.
+“Sıfırdan” yeni uygulama kod tabanını ve yapılacaklar sırasını ifade eder. Onaylı şirket, personel, yerleşim ve mevcut 3B ofis korunacak kaynaklardır; önceki prototipin tamamlanmış olması yeni görevlerin tamamlandığı anlamına gelmez.
 
 ## Şimdiki hedef
 
-Seçilen tarayıcı tabanlı yapıya göre kapsam, analiz ve çalışma planını tutarlı hale getirmek. Teknoloji kararının tek kaynağı [Proje Kapsamı - Seçilen uygulama yapısı](<00 - Proje Kapsamı.md#seçilen-uygulama-yapısı>), geçiş gerekçesi ve kabul ölçütleri [Uçtan Uca Ürün Analizi](<03 - Uçtan Uca Ürün Analizi.md>) belgesidir. Bu alt görev belge güncellemesidir; uygulama kodu ve dağıtım değiştirilmedi.
-
-Sonraki uygulama işi ortak şirket/modül/kayıt sözleşmesini kurmak ve mevcut ağ stüdyosunu buna taşımaktır. Mevcut 3B ofiste Rehber içindeki Öğren ve Uygula akışı korunur; aşağıdaki Modül 1B önceki teknik yol haritasının kaydıdır.
-
-3B ofis menüsü ve çalışma paneli sadeleştirildi. Güncel düzen ve doğrulama [BT Katmanları ekran ve davranış kaydı](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#bt-katmanları-paneli-için-ekran-ve-davranış-önerisi>) bölümünde izlenir.
-
-BT tasarımı ve etkileşimli rehber çalışmalarında rol seçimi için [Ajan ve Skill Rehberi](<Ajan ve Skill Rehberi/README.md>) kullanılır.
-
-Önceki teknik sırada, görünüm ve ayar düzenlemesinden sonra Aşama 4 Tur 1 - Modül 1B ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>), [P041 Merve Kılıç](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/P041 - Merve Kılıç.md>)) kapsamında IPv4, Subnetting ve VLAN kararlarıyla `01 - Ağ ve İletişim Tasarımı.md` belgesinin oluşturulması yer alıyordu. Bu BT kararları kullanıcıya aittir; seçilen uygulama teknolojisi bu kararları belirlemez.
-
-Tur 1 rehberinin altıncı dersinde IP, SVI ve DHCP anlatımı ve görev sırası geliştirildi. Diğer [etkileşimli rehber incelemesi](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#etkileşimli-rehberin-incelemesi>) bulguları açık konudur.
+Güncel kapsamı ve uygulama planını geçersiz bilgilerden arındırmak. İlk uygulama görevi **APP-01.1 - Korunacak kaynakları ve aktarımı kesinleştir** olacaktır; uygulama görevleri başlatılmadı, yayın yapılmadı.
 
 ## Durum
 
-- **Seçilen yapı:** Kullanıcının belge güncelleme isteğiyle [hedef teknoloji ve kayıt yaklaşımı](<00 - Proje Kapsamı.md#seçilen-uygulama-yapısı>) seçilen yapı olarak kaydedildi. Mevcut uygulama hâlâ JavaScript ve localStorage kullanıyor; framework geçişi, yeni kayıt sistemi ve yayın uygulanmadı.
-
-- **Kullanıcı açıklamaları:** Mevcut şirket/ofis, bütün çalışanları kapsayan ortak simülasyon, sade Rehber ve kaldığın yer hedefi korundu. Önceki Laravel/MySQL değerlendirmeleri bu sürümün planından çıkarıldı; bütçe sıfırdır.
-
-- **Ürün analizi:** Önceki keşif, UX, mimari ve ağ incelemeleri ile masaüstü Chrome gözlemleri [raporda](<03 - Uçtan Uca Ürün Analizi.md>) korunuyor. Rapor seçilen yapıya göre güncellendi; önceki tarayıcı gözlemleri yeni yapının uygulandığı veya doğrulandığı anlamına gelmez.
-
-- **BT Katmanları incelemesi:** UX ve ağ alt ajanlarıyla inceleme tamamlandı. Ekran taslağı ve aç/kapat, tekrar açma, çoklu katman ve kamera davranışı [BT Katmanları ekran ve davranış önerisi](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#bt-katmanları-paneli-için-ekran-ve-davranış-önerisi>) bölümünde kayıtlıdır. Kullanıcı taslağı uygun buldu; panel uygulandı ve tarayıcı kontrolleri tamamlandı. Sonraki menü sadeleştirmesinde katman girişi Tasarım ve belgeler altına taşındı.
-
-- **Ajan ve skill entegrasyonu:** Uzmanlık paketi [Ajan ve Skill Rehberi](<Ajan ve Skill Rehberi/README.md>) üzerinden mevcut çalışma düzenine bağlandı.
-
-- **Hazır:** Şirket profili, organizasyon şeması, birim kataloğu, birim belgeleri ve personel dosyaları (kullanıcı incelemesiyle onaylandı).
-- **Tamamlanan:** Aşama 2 isimli kat planı ve Aşama 3 - Çıktı 1 sade 3B sanal ofis haritası ile yerleşik belge okuyucu ([Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>)) kullanıcı tarafından onaylandı. Aşama 4 kapsamında #7 BT hizmet kapsamı ve öncelik sırası ([00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>)), 3B görüntüleyicide 5 renkli BT hizmet katmanı tasarım önizlemesi, 3B Ağ Mühendisliği Stüdyosunun görünüm ve ayar düzenlemesi ve Tur 1 - Modül 1A öğrenme rehberi ([01 - Ağ Departmanı ve Temel Kavramlar](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/Öğrenme Rehberleri/01 - Ağ Departmanı ve Temel Kavramlar.md>)) tamamlandı.
-- **Rehber incelemesi:** Sekiz adım değerlendirildi; altıncı dersin öğretim ve görev sırası geliştirildi. Kalan bulgular [etkileşimli rehber incelemesi](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#etkileşimli-rehberin-incelemesi>) bölümündedir.
-- **Görünüm düzeni:** Üst menü, sahne köşeleri ve alt panel denetimleri kullanıcı görsellerine göre yeniden yerleştirildi. Bakış 45° ve üstten 90° seçeneklerine sınırlandı; ok tuşları WASD hareketine bağlandı. Güncel düzen [BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) belgesindedir.
-- **Önceki sıra:** Aşama 4 Tur 1 kapsamında Network 101 (Fiziksel kablolama, Patch Panel ve Switch temelleri - IP, Subnetting ve VLAN), 3B stüdyo ve harici lab deney kılavuzları planlanmıştı. Güncel ürün çalışması #15 kapsamında aynı ofiste Öğren ve Uygula simülasyonudur; harici lab kılavuzları ve kurulum sonrası portföy çıktısı ancak ayrı çalışma olarak ele alınacaktır.
+- **Plan:** Keşif, mimari, sistem/BT, QA ve proje yönetimi girdileriyle hazırlandı; bağımsız doğrulama tamamlandı. 15 iş paketi, 31 ana görev ve 93 alt görev olmak üzere 124 açık kutu vardır.
+- **Yeni uygulama:** Başlanmadı. Bütün uygulama kutuları açık; eski prototip sonuçları yeni uygulama başarısı sayılmaz.
+- **Kaynak:** Şirket/ofis belgeleri, sahne verisi ve çalışan prototip yeni uygulamanın aktarım kaynaklarıdır.
+- **Yayın:** Cloudflare hesabı ve ücretsiz plan erişimi kontrol edilmedi. Yayın URL'si, başarılı yapı sürümü ve geri dönüş sürümü henüz yok.
 
 ## Sabit kararlar
 
-- 08.12.2026 tarihinde kullanıcı [seçilen tarayıcı tabanlı yapı](<00 - Proje Kapsamı.md#seçilen-uygulama-yapısı>) doğrultusunda üç belgenin güncellenmesini istedi. Teknoloji seçimi kayıtlıdır; uygulama geçişi ve yayın ayrı işlerdir.
+- Teknoloji ve kayıt kararları [Proje Kapsamı - Seçilen uygulama yapısı](<00 - Proje Kapsamı.md#seçilen-uygulama-yapısı>) bölümündedir; burada ikinci teknoloji tablosu tutulmaz.
+- Mevcut şirket ve 3B ofis, Öğren ve Uygula boyunca aynı biriken simülasyonu oluşturur. Son kabul bütün çalışanların ihtiyaçlarına uygun hizmet sonuçlarını kapsar.
+- BT tasarım değerlerini kullanıcı seçer. Uzmanlar seçenek, öneri ve sınama ölçütü sunar; bu plandaki iş sırası VLAN, IP aralığı veya ürün kararı değildir.
+- İlgili görevde kullanıcı seçimi kaydedilmeden teknik senaryo değeri kesinleştirilmez. Daha önce onaylanmış değerler kaynağı doğrulanarak kullanılır; aynı karar yeniden sorulmaz.
+- Uygulamanın simüle ettiği ağ/sunucu hizmetleri ile uygulamayı yayımlayan statik hosting ayrıdır. Tarayıcı simülasyonu gerçek BT altyapısı veya kontrollü lab sonucu sayılmaz.
+- Mevcut kaynak ve kayıtlar, karşılıkları doğrulanmadan silinmez. Ajanlar, skill dosyaları ve şirket belgeleri temizlik gerekçesiyle topluca kaldırılmaz.
 
-- 08.12.2026 tarihli ayrıntılı açıklamayla kullanıcı mevcut Öğren ve Uygula rehberi ve 3B şirket simülasyonunu esas aldı. Amaç, bütçe, korunan şirket/ofis ve teknoloji tercihinin durumu [Proje Kapsamı](<00 - Proje Kapsamı.md>) belgesindedir; [analizdeki](<03 - Uçtan Uca Ürün Analizi.md>) görev içi araç ve modül sınırları uygulama önerisidir.
+## Görevleri takip etme yöntemi
 
-- Bina tek katlıdır ve ayrı bir sistem odası içerir. Yerleşim kararı [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) belgesinde izlenir.
-- Oda düzeni, mahremiyet için ayrılan odalar ve altı BT uzmanının bitişik sistem odasıyla yerleşimi 06.12.2026 tarihinde kullanıcı tarafından onaylandı. Çizim ölçeksizdir.
-- Aşama 3 çıktı biçimi ve aracı 06.12.2026 tarihinde kullanıcı tarafından etkileşimli WebGL (Three.js tabanlı yerel görüntüleyici, JSON sahne verisi ve Chrome PNG görselleri) olarak seçildi.
-- Aşama 3 - Çıktı 1 ayrıntı düzeyi 06.12.2026 tarihinde şematik oda hacimleri, mahremiyet ayrımı, 44 isimli masa, ortak/servis mobilyaları ve sistem odasında yalnız şematik kabin yer tutucuları olarak onaylandı; BT cihaz ve ağ katmanı Aşama 4-6 sonrasında Çıktı 2'ye eklenecektir.
-- Aşama 3 - Çıktı 1 görsel doğrulama kapısı 06.12.2026 tarihinde kullanıcı tarafından onaylandı.
-- Aşama 4 tasarım belgeleri `70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/` altında tutulur; alt klasörler `Öğrenme Rehberleri/` ve `Deney Kılavuzları/` olarak ayrılır. `Öğrenme Rehberleri/` belgeleri temel anlatım, açıklayıcı SVG görselleri ve ileri düzey başvuru için "Derin teknik ek" bölümünü birlikte içerir.
-- Aşama 4 için önceki yöntem alttan üste 6 departman sırasıyla "Öğren - Tasarla - Dene" ve harici deney kılavuzlarıydı. 08.12.2026 açıklamasıyla mevcut ürünün yöntemi aynı 3B ofiste "Öğren - Uygula" olarak netleşti; harici deney kılavuzları güncel prototip gereksinimi değildir.
-- BT hizmet kapsamı ve öncelik sırası (#7) 06.12.2026 tarihinde 5 katmanlı yapı olarak onaylandı ([00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>)); Aşama 5 ilk deneme (pilot) adayı Katman 1 çekirdeğidir ([DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>) temel ağ, VLAN, DNS ve DHCP).
-- 07.12.2026 tarihinde etkileşimli **3B Ağ Mühendisliği Stüdyosu** ([3B Sanal Ofis Görüntüleyici](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>), `network-engine.js`, `build-studio.js`) rehberli kullanıcı arayüzüyle geri getirildi. Aktif adım kartı öne çıkarıldı, gruplu mühendislik uyarıları varsayılan olarak daraltıldı ve 3 slotlu masa yerleşimi, VoIP zincirleme (Voice VLAN 50), kablosuz DECT (45m / 7W PoE), 1U kabin hizalama ve sanal Cisco IOS-XE CLI korundu.
-- 07.12.2026 tarihinde kullanıcı, `f12d884` sürümünde dondurulan [3B Sanal Ofis ve Ağ Mühendisliği Stüdyosu](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>) için görünüm ve ayar kontrollerinde arayüz geliştirmesi istedi. Simülasyon kapsamı aynı kayıt noktasına dayanır. Güncel kullanım düzeni [BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) belgesindedir.
-- 07.12.2026 tarihinde Görünüm panelindeki yinelenen kamera işlemleri sadeleştirildi. "Genel Perspektif" ve "Üstten Görünüm" adlandırılmış kamera açılarında tutuldu; alt sırada yalnız döndürme ve yakınlaştırma kontrolleri bırakıldı.
+1. `[ ]` yapılacak, `[x]` doğrulanmış ve bitmiş demektir. Devam eden tek alt görev **Şimdiki hedef** ve **Aktif devir notu** içinde belirtilir; yeni iş ayrı listeye taşınmaz.
+2. Görev kimlikleri kalıcıdır. Üst görev, alt görevlerinin tamamı ve bölümün bitiş ölçütü doğrulanmadan işaretlenmez.
+3. Bir teslimden sonra ilgili kutular, kanıt bağlantısı, son güncelleme ve devir notu birlikte güncellenir. Başarısız kontrol görevi açık bırakır; bulgu ilgili görev altında tutulur.
+4. Her görev için kodu, test çıktısı veya tarayıcı gözlemini gösteren kısa kanıt eklenir. Kanıt: dosya/commit, çalıştırılan kontrol, sonuç ve sınır; çalıştırılmayan kontrol ayrıca yazılır.
+5. Ajan seçimi [Ajan ve Skill Rehberi](<Ajan ve Skill Rehberi/README.md>) üzerinden yapılır. Paralel işler ayrı dosyalarda yürür; ortak sözleşme değişikliklerini ve bu planı yalnız ana ajan günceller.
+6. Efor büyüklükleri göreli tahmindir: **Küçük** sınırlı tek sorumluluk, **Orta** birkaç bağlı bileşen, **Büyük** birden çok akış/modül. İlk çalışan uçtan uca dilim görülmeden takvim veya kesin yayın tarihi verilmez.
+7. Her bölümün **Bitiş ölçütü** o bölümün kalite kapısıdır; başarısız kapı bağımlı teslimi tamamlanmış saydırmaz. Sorumlu ve bağımlılıklar aşağıdaki tabloda, ilerleme kutularda, doğrulayıcı ve kanıt bölüm sonunda tutulur.
 
-- BT direktör ve uzman rollerini kullanıcı yürütür; BT kararları kullanıcı tarafından tamamlanır.
-- BT dışındaki şirket işleri tanımlı şirket modelinde ilgili roller tarafından temsil edilir; gerçek operasyon yürütülmez.
-- Dış dünya ve ticket sınırları: [Proje Kapsamı](<00 - Proje Kapsamı.md>).
-- Kurumsal belgelerde mesleki dil kullanılır.
-- Belgelerde ayırıcı olarak yalnız tire (-) kullanılır.
-- Her personelin kendi tanım dosyası vardır; görev tanımının tek kaynağı bu dosyadır.
-- Kod kullanılıyorsa yanında adı da yazılır; yalnız kod kullanılmaz.
-- 3B aşaması ofis yerleşiminden sonra gelir; tek aşamada iki çıktı üretir.
+## Aşamalar
 
-## Çalışma yöntemi
+Bölüm sahibi işi yürütür; QA/doğrulayıcı teslimi bağımsız kontrol eder. Bağımlılığı geçmeyen işin sözleşmeden bağımsız içerik taslağı hazırlanabilir; çalışan entegrasyonu bitmiş sayılmaz.
 
-1. Bir oturumda tek alt görev ele alınır.
-2. Önce yetkili belge düzenlenir; ardından durum ve açık konu kaydedilir.
-3. Ertelenen konu sohbette bırakılmaz; aşağıdaki açık konulara yazılır.
-4. Personel görev tanımı değişecekse önce profil dosyası güncellenir; birim kartı yalnız indeksi taşır.
+| Sıra | İş paketi | Önkoşul | Sorumlu uzmanlık | Efor |
+| --- | --- | --- | --- | --- |
+| APP-01 | Kaynak koruma ve başlangıç envanteri | Yok | Keşif, ana ajan | Küçük |
+| APP-02 | Yeni proje ve geliştirme kontrolleri | APP-01 | Frontend, DevOps | Orta |
+| APP-03 | Ortak şirket ve modül sözleşmesi | APP-02 | Mimari, BT uzmanları | Büyük |
+| APP-04 | Mevcut 3B ofisin aktarılması | APP-03 | Frontend, UX | Büyük |
+| APP-05 | Rehber ve sade ekran akışı | APP-03, APP-04 | UX, frontend | Büyük |
+| APP-06 | Yerel kayıt, devam ve yedekleme | APP-03, APP-05 | Frontend, QA | Büyük |
+| APP-07 | Ağ ve iletişim modülü | APP-04, APP-05, APP-06 | Ağ mühendisi | Büyük |
+| APP-08 | Sistem ve sunucu modülü | APP-07 | Sistem mühendisi | Büyük |
+| APP-09 | Kimlik, erişim ve güvenlik modülü | APP-07, APP-08 | IAM, güvenlik | Büyük |
+| APP-10 | Kurumsal uygulamalar modülü | APP-08, APP-09 | Kurumsal uygulamalar | Orta |
+| APP-11 | Veri, yedekleme ve süreklilik modülü | APP-09, APP-10 | Veri, felaket kurtarma | Büyük |
+| APP-12 | Son kullanıcı ve arıza teşhisi modülü | APP-07 - APP-11 | Son kullanıcı hizmetleri | Orta |
+| APP-13 | Tam şirket entegrasyonu ve kalite | APP-06 - APP-12 | QA, UX, güvenlik | Büyük |
+| APP-14 | Statik paket ve yayın önizlemesi | APP-13 | DevOps, QA | Orta |
+| APP-15 | Genel yayın, geri dönüş ve son temizlik | APP-14 | Ana ajan, DevOps, QA | Orta |
+
+### Kilometre taşları
+
+| Kapı | Geçildiğinde elde edilen sonuç | Görev aralığı | Durum |
+| --- | --- | --- | --- |
+| M0 | Kaynaklar ve geri dönüş noktası korundu | APP-01 | Bekliyor |
+| M1 | Yeni uygulama, şirket sözleşmesi ve 3B ofis çalışıyor | APP-02 - APP-04 | Bekliyor |
+| M2 | İlk görev, bağlantı, yerel devam ve JSON yedeği uçtan uca çalışıyor | APP-05, APP-06.3 | Bekliyor |
+| M3 | Bütün BT bölümleri ortak şirket durumuna bağlandı | APP-07 - APP-12 | Bekliyor |
+| M4 | 44 kişinin bütünleşik kabulü ve kalite kontrolleri geçti | APP-13 | Bekliyor |
+| M5 | Tam yayın adayı ücretsiz önizlemede doğrulandı | APP-14 | Bekliyor |
+| M6 | Kalıcı genel yayın, geri dönüş ve son temizlik doğrulandı | APP-15 | Bekliyor |
+
+M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi gösterir; ürün tamamlandı sayılmaz. M5 ve M6 için bütün BT bölümleri, 44 kişinin kabulü ve kalite kapıları zorunludur.
+
+### APP-01 - Kaynak koruma ve başlangıç envanteri
+
+- [ ] **APP-01.1 - Korunacak kaynakları ve aktarımı kesinleştir.**
+  - [ ] APP-01.1.1 - [Şirket Profili](<01 - Şirket ve Organizasyon/00 - Şirket Profili.md>), [Organizasyon Şeması](<01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>) ve [Birim Kataloğu](<01 - Şirket ve Organizasyon/02 - Birim Kataloğu.md>) ile 44 kişi ve kalıcı kimlikleri doğrula.
+  - [ ] APP-01.1.2 - [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>), [sahne verisi](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/ofis-sahnesi.json>) ve [mevcut prototip](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>) için korunacak/taşınacak parçaları kaydet.
+  - [ ] APP-01.1.3 - Mevcut localStorage kayıt biçimini ve JSON dışa aktarmayı örnek kayıtla belgeleyip geçiş test verisini güvenli biçimde hazırla; kişisel tarayıcı kaydını silme.
+- [ ] **APP-01.2 - Yeni çalışma alanını ve temizlik sınırını hazırla.**
+  - [ ] APP-01.2.1 - Kaynak commit'i geri dönüş noktası olarak kaydet ve yeni uygulama klasörünü belirle; eski prototipin yolunu ilk aşamada değiştirme.
+  - [ ] APP-01.2.2 - Yeniden kullanılacak görsel/kütüphane lisanslarını, belge bağlantılarını ve taşınan dosyaların kaynaklarını çıkar.
+  - [ ] APP-01.2.3 - Eski dosyalar için koru/aktar/sonra kaldır listesi oluştur; silmeyi eşdeğerlik doğrulandıktan sonraki APP-15.2 aşamasına bağla.
+
+**Bitiş ölçütü:** Yeni çalışma alanı ve kaynak listesi belli; şirket/ofis verisi ve mevcut kayıtlar kayıpsız korunuyor.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-02 - Yeni proje ve geliştirme kontrolleri
+
+- [ ] **APP-02.1 - Seçilen araçlarla yeni uygulama iskeletini kur.**
+  - [ ] APP-02.1.1 - Paket bildirimi, kilit dosyası ve desteklenen geliştirme ortamını oluştur; kurulum/çalıştırma komutlarını yaz.
+  - [ ] APP-02.1.2 - Arayüz, ortak çekirdek, 3B sahne, rehber, kayıt ve BT modülleri için sorumluluklara göre klasörleri ayır.
+  - [ ] APP-02.1.3 - Giriş ekranını ve yerel geliştirme sunucusunu çalıştır; statik üretim çıktısının da açıldığını kontrol et.
+- [ ] **APP-02.2 - Tekrarlanabilir doğrulama hattını kur.**
+  - [ ] APP-02.2.1 - Tür, lint ve üretim derlemesi komutlarını ekle; temiz kurulumda çalıştır.
+  - [ ] APP-02.2.2 - Simülasyon kuralları için birim, kullanıcı akışı için tarayıcı test altyapısını kur; küçük bir gerçek davranışla doğrula.
+  - [ ] APP-02.2.3 - Bu kontrolleri ücretsiz kota içinde çalışacak CI işine bağla; başarısız kontrolde yayın adımını durdur.
+
+**Bitiş ölçütü:** Temiz kurulumdan aynı statik çıktı üretilebiliyor; tür/lint/test/derleme komutları çalışıyor.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-03 - Ortak şirket ve modül sözleşmesi
+
+- [ ] **APP-03.1 - Tek şirket durumunu ve modül sınırlarını tanımla.**
+  - [ ] APP-03.1.1 - Kişi/oda/masa/cihaz kimliklerini kaynak belgelerle eşleştir; şirket referans verisiyle değişen simülasyon verisini ayır.
+  - [ ] APP-03.1.2 - Ağ, sistem, kimlik, güvenlik, uygulama, veri/yedekleme ve teşhis durumlarını ayrı alanlarda tut; her modülün okuma/yazma sahipliğini yaz.
+  - [ ] APP-03.1.3 - Ortak eylem, sonuç ve değerlendirme sözleşmesini kur; bir modülün başka modülü sıfırlamadığını test et.
+- [ ] **APP-03.2 - Rehber ve kayıt sözleşmesini kur.**
+  - [ ] APP-03.2.1 - Rehber adımına amaç, önkoşul, açıklama, işlem, beklenen sonuç, hata yardımı ve başarı ölçütü alanlarını tanımla.
+  - [ ] APP-03.2.2 - Şirket durumu, rehber adımı/fazı ve kayıt sürümünü birlikte taşıyan veri şemasını ve dönüştürme kurallarını belirle.
+  - [ ] APP-03.2.3 - Ağ erişimi, sunucu hizmeti ve izin kararı arasındaki sınırı uzmanlarla incele; BT tasarım değerleri için kullanıcı karar noktalarını kaydet.
+
+**Bitiş ölçütü:** Ortak tipler ve sınır testleri var; sözleşme örnek modül/adaptör testleriyle arayüzden bağımsız doğrulandı. Bütün gerçek BT modüllerinin tamamlanması bu kapının önkoşulu değildir.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-04 - Mevcut 3B ofisin aktarılması
+
+- [ ] **APP-04.1 - Onaylı ofisi yeni uygulamaya taşı.**
+  - [ ] APP-04.1.1 - Oda, masa, personel ve sistem odası verisini tek kaynaktan yükle; 44 kişiyi sahnede kaynak kimlikleriyle doğrula.
+  - [ ] APP-04.1.2 - Sahne çizimi, kamera ve seçim davranışını ortak şirket durumundan ayır; açma/kapatmada kaynakları temizle.
+  - [ ] APP-04.1.3 - Eski ve yeni sahneyi aynı açıdan karşılaştır; oda/masa seçimlerini ve mevcut görünüm kararlarını doğrula.
+- [ ] **APP-04.2 - Sahneye erişimi ve hata durumlarını tamamla.**
+  - [ ] APP-04.2.1 - Etiketler yanında kişi/birim/oda araması kur; sonuca odaklanırken aktif rehber adımını koru.
+  - [ ] APP-04.2.2 - Seçilen öğenin kısa kartını ve Göreve dön eylemini kur; kart kapatılınca yanlış seçim veya kayıt değişikliği oluşmasın.
+  - [ ] APP-04.2.3 - Yükleniyor, eksik dosya, WebGL desteklenmiyor ve sahne kaybı durumlarını anlaşılır geri bildirimle ele al.
+
+**Bitiş ölçütü:** Onaylı ofis korunuyor; arama, kamera ve seçim çalışıyor; sahne hatası sessiz boş ekran oluşturmuyor.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-05 - Rehber ve sade ekran akışı
+
+- [ ] **APP-05.1 - Rehber merkezli arayüzü uygula.**
+  - [ ] APP-05.1.1 - Başla ve kayıt varsa Kaldığım yerden devam et girişini, bölüm/adım bilgisini tasarla; mevcut kayıtta yeni başlangıç/sıfırlama için yedekleme ve açık kullanıcı eylemi belirle.
+  - [ ] APP-05.1.2 - Öğren ve Uygula fazlarını aynı panelde kur; görev, beklenen sonuç ve durum her adımda görünür olsun.
+  - [ ] APP-05.1.3 - Ayrı Ofis/Ayarlar/Ağ testi sekmelerindeki işlevleri görev içi araçlara taşı; gereksiz ana menü girişlerini kaldır.
+- [ ] **APP-05.2 - Görevden işlemi ve sonucunu yönet.**
+  - [ ] APP-05.2.1 - Yapılandır ve Sonucu dene kartlarını ilgili hedefe bağla; aç/kapat/yeniden aç aynı rehber bağlamını korusun.
+  - [ ] APP-05.2.2 - Aktif adıma uygun araçları öne çıkar; hata durumunda neden ve ilk düzeltme eylemini göster.
+  - [ ] APP-05.2.3 - Dersleri gezmek ile tamamlamak arasını ayır; önkoşulsuz/boş durumda yanlış başarı oluşmadığını test et.
+
+**Bitiş ölçütü:** Kullanıcı tek panelden ne öğreneceğini, ne yapacağını ve sonucu görebiliyor; arama/ayar/test rehberden koparmıyor.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-06 - Yerel kayıt, devam ve yedekleme
+
+- [ ] **APP-06.1 - Birleşik yerel kayıt ve devamı uygula.**
+  - [ ] APP-06.1.1 - IndexedDB kayıt katmanını sürümlü şemayla kur; şirket durumu ve rehber ilerlemesini tutarlı tek kayıt olarak yaz.
+  - [ ] APP-06.1.2 - Sayfa yenileme ve tarayıcıyı yeniden açmada adım/faz/cihaz/bağlantı/ayarların geri geldiğini test et.
+  - [ ] APP-06.1.3 - Depolama reddi, kota, kayıt hatası ve iki açık sekme çakışmasını ele al; kullanıcıya kaydedilmedi durumunu göster.
+- [ ] **APP-06.2 - Yedekleme ve eski kayıt geçişini uygula.**
+  - [ ] APP-06.2.1 - JSON indir/yükle, dosya boyutu/şema/sürüm/kimlik ilişkisi doğrulaması ve geri dönüş kopyası ekle; geçici alanda doğrulanan kaydı atomik uygula.
+  - [ ] APP-06.2.2 - Aynı origin'deki eski localStorage kaydını doğrulanmış aktarım ve tekrar çalıştırma kontrolüyle taşı; farklı origin'den eski uygulamanın JSON çıktısıyla aktar, başarılı yeni kayıt görülmeden eskiyi silme.
+  - [ ] APP-06.2.3 - Ayrı tarayıcı profili ve farklı yayın adresinde kayıtların ayrı kaldığını, JSON ile elle taşındığını test et; kayıt kaybı sınırını arayüzde açıkla.
+- [ ] **APP-06.3 - İlk küçük uçtan uca uygulamayı doğrula.**
+  - [ ] APP-06.3.1 - Mevcut ağ motorunu sınırlı bir adaptörle kullanarak aynı 44 kişilik ofiste tek rehber adımından cihaz yerleştir ve bağlantı kur; ortak duruma ve kayda bağla. Ağ modülünün tam ayrıştırmasını APP-07'de tamamla.
+  - [ ] APP-06.3.2 - Sayfayı yenileyip aynı görev/cihaz/bağlantıya dön; JSON yedeğini ayrı profilde yükleyip aynı sonucu doğrula.
+  - [ ] APP-06.3.3 - Bu dilimi statik üretim önizlemesinde dene; hesap erişimi varsa erken Cloudflare demosunu ayrıca dene ve sınırlı kapsamını yaz. Hesap erişimi yoksa yerel üretim kontrolüyle modül geliştirmesine geç, gerçek yayın kontrolünü APP-14'te açık tut.
+
+**Bitiş ölçütü:** İlk görev/cihaz/bağlantı dilimi statik çıktıda çalışıyor; kapatıp açınca aynı durumdan devam ediyor, yedek geri yükleniyor ve bozuk dosya mevcut kaydı bozmuyor. Bu kapı geçmeden bütün BT modüllerini genişletme.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-07 - Ağ ve iletişim modülü
+
+- [ ] **APP-07.1 - Mevcut ağ motorunu uzman modülüne ayır.**
+  - [ ] APP-07.1.1 - Cihaz/port/kablo/PoE/kapsama ve topoloji kurallarını sahne çizimi ile ders metninden ayır; mevcut doğru davranışlar için karşılaştırma testleri ekle.
+  - [ ] APP-07.1.2 - Fiziksel bağlantı ve adresleme gereksinimlerini kullanıcıya seçeneklerle sun; seçilen VLAN/IP/erişim değerlerini yetkili BT belgesinde kaydet.
+  - [ ] APP-07.1.3 - Bağlantı, IP atama, ağ geçidi erişimi ve paket sonucunu diğer modüllere ortak sözleşmeyle sun.
+- [ ] **APP-07.2 - Ağ rehberini bütün şirkete uygula.**
+  - [ ] APP-07.2.1 - Uç cihaz, kablolama, switch/PoE/Wi-Fi, uplink, VLAN, IP/DHCP ve paket akışını küçük Öğren/Uygula adımlarına ayır.
+  - [ ] APP-07.2.2 - Beklenen istemci IP/maske/ağ geçidini göster; boş topoloji, kopuk kablo, eksik trunk ve dolu havuz örneklerini sınayarak hata yardımını doğrula.
+  - [ ] APP-07.2.3 - 44 çalışanın uygun uç bağlantısını ve ortak yazıcı/AP/telefon gibi ek cihazları değerlendir; çalışan ağ yolunu göster. Güvenlik politikasıyla izin/ret kabulü bu aşamanın önkoşulu değildir; APP-09.2 ve APP-13'te yapılır.
+
+**Bitiş ölçütü:** Ağ rehberi aynı şirketi büyütüyor; bütün çalışanlar kapsanıyor ve simüle edilen Wi-Fi/paket sonuçları gerçek ölçüm gibi sunulmuyor.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-08 - Sistem ve sunucu modülü
+
+- [ ] **APP-08.1 - Sunucu ve servis modelini kur.**
+  - [ ] APP-08.1.1 - Sistem odasında sunucu, kaynak ve servis durumlarını modelle; gerçek işletim sistemi veya sanal makine çalıştırma.
+  - [ ] APP-08.1.2 - DNS, dosya ve uygulama hizmetlerinin sorumluluğunu ağ modülüyle netleştir; hizmet adı/erişim bağımlılıklarını tanımla.
+  - [ ] APP-08.1.3 - Örnek servis ve kaynak kararlarını kullanıcıya sun; seçilen senaryo değerlerini kurumsal teknik kaynakta kaydet.
+- [ ] **APP-08.2 - Sunucu Öğren/Uygula akışını bağla.**
+  - [ ] APP-08.2.1 - Sunucu ekleme, servis başlatma ve istemciden hizmete ulaşma görevlerini hazırla.
+  - [ ] APP-08.2.2 - Servis kapalı, DNS kaydı eksik ve ağ yolu yok durumlarını farklı nedenlerle göster; düzeltme sonrası tekrar dene.
+  - [ ] APP-08.2.3 - Bütün çalışanların ihtiyacına uygun hizmete isimle erişimini kontrol et; önceki ağ ve kayıt durumunu koru.
+
+**Bitiş ölçütü:** Kullanıcı servis durumuyla istemci sonucunun ilişkisini gözlüyor; çalışır/kapalı servis ve ad çözümleme hatası ayırt ediliyor.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-09 - Kimlik, erişim ve güvenlik modülü
+
+- [ ] **APP-09.1 - Simüle kullanıcı ve politika modelini kur.**
+  - [ ] APP-09.1.1 - Çalışanları simülasyon kimlikleri ve gruplarıyla eşleştir; bunu uygulamaya gerçek üyelik/giriş sistemiyle karıştırma.
+  - [ ] APP-09.1.2 - Ağ kuralı, grup üyeliği ve hizmet izni kararlarını ayrı sahiplerle tanımla; aynı kuralı iki modülde çoğaltma.
+  - [ ] APP-09.1.3 - Yetki ve yalıtım seçeneklerini kullanıcıya sun; onaylanan politika beklentilerini yetkili kaynağa bağla.
+- [ ] **APP-09.2 - Yetki ve güvenlik rehberini uygula.**
+  - [ ] APP-09.2.1 - Grup oluşturma, kullanıcı atama, izin verme ve ağ erişimi görevlerini aynı şirketin hizmetlerine bağla.
+  - [ ] APP-09.2.2 - Yetkili kullanıcıya izin, yetkisiz kullanıcıya ret ve misafirden kısıtlı hizmete ret sonuçlarını çalıştır.
+  - [ ] APP-09.2.3 - Kimlik/grup veya ağ kuralı değişince sonucu yeniden hesapla; önceki başarılı testin güncel olmayan başarı göstermesini engelle.
+
+**Bitiş ölçütü:** İzin ve ret gerekçeleri görünür; bütün çalışanların beklenen erişimi var, yasak erişim açık kalmıyor.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-10 - Kurumsal uygulamalar modülü
+
+- [ ] **APP-10.1 - Basit iş uygulaması hizmetlerini modelle.**
+  - [ ] APP-10.1.1 - Şirketin birim ihtiyaçlarına uygun eğitim hizmetlerini seçmek için seçenekleri kullanıcıya sun; gerçek ERP/CRM operasyonu ekleme.
+  - [ ] APP-10.1.2 - Uygulama, sunucu, DNS, kimlik ve veri bağımlılıklarını ortak sözleşmeye bağla.
+  - [ ] APP-10.1.3 - Uygulamanın hazır/erişilemiyor/yetki yok durumları için farklı gözlenebilir sonuçlar üret.
+- [ ] **APP-10.2 - Uygulama erişimini rehberde öğret.**
+  - [ ] APP-10.2.1 - Hizmeti yayımla, ilgili gruba izin ver ve çalışan cihazından aç görevlerini hazırla.
+  - [ ] APP-10.2.2 - Servis kapalı ve yetkisiz kullanıcı örneklerini çalıştır; nedeni doğru modüle yönlendir.
+  - [ ] APP-10.2.3 - Gerekli çalışanların uygulamaya ulaşabildiğini doğrula; gerçek müşteri/satış/ödeme kaydı oluşturma.
+
+**Bitiş ölçütü:** Kullanıcı uygulamanın altyapı bağımlılıklarını ve yetkisini aynı ofiste deneyebiliyor.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-11 - Veri, yedekleme ve süreklilik modülü
+
+- [ ] **APP-11.1 - Eğitim verisi ve yedek döngüsünü modelle.**
+  - [ ] APP-11.1.1 - Simüle dosya/veri nesnesi, sürüm, yedek hedefi ve geri yükleme durumunu tanımla.
+  - [ ] APP-11.1.2 - Yedek kapsamı ve geri dönüş beklentisini kullanıcıya seçeneklerle sun; gerçek depolama satın alma veya bulut hizmeti açma.
+  - [ ] APP-11.1.3 - Şirket içindeki simüle yedeği, uygulamanın JSON kayıt yedeğinden ayrı adlandır ve farklı işlemlerle göster.
+- [ ] **APP-11.2 - Geri yüklemeyi görünür sonuçla öğret.**
+  - [ ] APP-11.2.1 - Örnek veriyi oluştur, yedek al, veriyi boz ve geri yükle adımlarını aynı senaryoya bağla.
+  - [ ] APP-11.2.2 - Yedek yok, eski yedek ve yanlış kapsam durumlarını sınayarak beklenen verinin dönmediğini göster.
+  - [ ] APP-11.2.3 - Doğru geri yüklemede içerik/sürüm ve çalışan erişimini doğrula; yalnız Yedekle düğmesine basmayı başarı sayma.
+
+**Bitiş ölçütü:** Kullanıcı geri dönen veriyi ve hizmet erişimini gözlüyor; iki farklı yedekleme kavramını ayırt edebiliyor.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-12 - Son kullanıcı ve arıza teşhisi modülü
+
+- [ ] **APP-12.1 - Öğretici arıza senaryolarını kur.**
+  - [ ] APP-12.1.1 - Ağ, servis, izin ve veri katmanlarından sınırlı arıza örnekleri seç; gerçek ticket akışı ekleme.
+  - [ ] APP-12.1.2 - Belirti, beklenen kontrol, neden ve düzeltme verisini ayrı rehber adımlarına bağla.
+  - [ ] APP-12.1.3 - Senaryo başlamadan geri dönüş noktası al; arıza ekleme/temizleme diğer kullanıcı ilerlemesini kaybettirmesin.
+- [ ] **APP-12.2 - Teşhis ve çözümü doğrula.**
+  - [ ] APP-12.2.1 - Kullanıcıya belirtiyi incele, uygun kontrolü çalıştır, nedeni düzelt ve tekrar dene akışını uygulat.
+  - [ ] APP-12.2.2 - Yanlış müdahalenin başarı sayılmadığını ve doğru düzeltmenin hizmeti geri getirdiğini test et.
+  - [ ] APP-12.2.3 - Senaryoyu tamamlayıp ana şirket durumuna dön; çözüm kanıtı ile rehber ilerlemesinin kayıt sonrası kaldığını kontrol et.
+
+**Bitiş ölçütü:** Kullanıcı arızayı katmanına göre ayırıyor ve hizmetin düzeldiğini gösteriyor; öğrenme akışı gerçek destek operasyonuna dönüşmüyor.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-13 - Tam şirket entegrasyonu ve kalite
+
+- [ ] **APP-13.1 - Baştan sona bütün şirketi doğrula.**
+  - [ ] APP-13.1.1 - Sıfır kayıttan bütün BT bölümlerini sırayla tamamla; her geçişte önceki modüllerin ve devam kaydının korunduğunu kontrol et.
+  - [ ] APP-13.1.2 - 44 çalışanın her biri için cihaz/bağlantı/IP/ad çözümleme/gerekli servis/yetki sonucunu özetle; eksik kişi veya yinelenen kimlik kabul etme.
+  - [ ] APP-13.1.3 - İzinli WAN/hizmet, yasak misafir/yetkisiz erişim ve bozulmuş veriden geri dönüş kanıtlarını birlikte doğrula.
+- [ ] **APP-13.2 - Kullanılabilirlik ve hata dayanımını tamamla.**
+  - [ ] APP-13.2.1 - Masaüstü/dar ekran, klavyeyle görev tamamlama, dokunmatik kullanım, odak yönetimi, metinli durum ve azaltılmış hareket kontrollerini yap; Chrome, Firefox ve Safari'de dene.
+  - [ ] APP-13.2.2 - Sahne yükleme, kare akışı ve kayıt süresini temsili cihazlarda ölç; belirlenen bütçeleri karşılamayan darboğazları düzelt.
+  - [ ] APP-13.2.3 - JSON içe aktarma, belge gösterimi, uygulama sıfırlama ve statik pakette gizli/özel dosya bulunmamasını güvenlik uzmanına kontrol ettir.
+
+**Bitiş ölçütü:** Bütün modüller ve çalışanlar için uçtan uca test geçti; yayını engelleyen hata yok, bilinen sınırlamalar kayıtlı.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-14 - Statik paket ve yayın önizlemesi
+
+- [ ] **APP-14.1 - Yayımlanacak paketi üret.**
+  - [ ] APP-14.1.1 - Tür/lint/birim/tarayıcı testleri ve üretim derlemesini temiz ortamda geçir; yalnız uygulama çıktısını paketle.
+  - [ ] APP-14.1.2 - Sahne, rehber ve gerekli belge dosyalarını pakete dahil et; Türkçe/boşluklu yolları, doğrudan URL açmayı ve yenilemeyi dene.
+  - [ ] APP-14.1.3 - Backend/API olmadan dosyaların yüklendiğini ağ istekleriyle doğrula; ücretsiz planın güncel dosya/derleme sınırlarına göre paketi kontrol et.
+- [ ] **APP-14.2 - Ücretsiz önizlemeyi doğrula.**
+  - [ ] APP-14.2.1 - Kullanıcının Cloudflare erişimini ve Free planı kontrol et; ücretli ürün/ek hizmet açmadan yayın projesini yapılandır.
+  - [ ] APP-14.2.2 - Derleme komutu, çıktı dizini ve yayın dalını ayarla; önizleme adresinde paketi yayımla.
+  - [ ] APP-14.2.3 - Başla/Devam, arama, görev içi ayar/test, JSON indir/yükle ve tüm modül varlıklarını gerçek önizleme adresinde dene; yerel kaydın farklı adrese kendiliğinden taşınmadığını doğrula.
+
+**Bitiş ölçütü:** Ücretsiz önizleme URL'si ve geçen kontrol kanıtları var; yerel geliştirme sonucu yayın testi yerine geçmiyor.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+### APP-15 - Genel yayın, geri dönüş ve son temizlik
+
+- [ ] **APP-15.1 - Doğrulanan sürümü genel yayına al.**
+  - [ ] APP-15.1.1 - Genel yayın paketini, ücretsiz plan durumunu, bilinen sınırlamaları ve son kontrol sonuçlarını kullanıcıya sun; gerekiyorsa hesap erişimi adımını tamamlat.
+  - [ ] APP-15.1.2 - Doğrulanan sürümü kalıcı ücretsiz yayın adresine al; sürüm/commit/URL/tarihi bu plana kaydet ve aynı origin üzerinde devam/yedekleme testini çalıştır.
+  - [ ] APP-15.1.3 - Önceki çalışan sürüme geri dönüşü ve kayıt sürümü uyumluluğunu dene; sürüm düşüşü desteklenmiyorsa kaydı değiştirmeden JSON ile kurtarma yolunu göster.
+- [ ] **APP-15.2 - Yalnız karşılığı doğrulanmış eski dosyaları temizle.**
+  - [ ] APP-15.2.1 - Kaynak ve çalışan sürüm Git'te erişilebilirken APP-01 envanterindeki gereksiz prototip/kopya/çıktıları tek tek kaldır; şirket belgeleri ve 3B kaynaklarını koru.
+  - [ ] APP-15.2.2 - Kaldırılan veya taşınan dosyaların bütün Markdown, uygulama ve yayın referanslarını düzelt; lisans bildirimlerini koru.
+  - [ ] APP-15.2.3 - Temizlik sonrası derleme ve yayın kontrolünü tekrarla; [README](<../README.md>) kullanım/yedekleme yönergesini ve bu planın kapanış kaydını güncelle.
+
+**Bitiş ölçütü:** Kalıcı URL açılıyor, yerel devam ve yedekleme çalışıyor, ücretsiz kullanım doğrulandı; geri dönüş yolu var ve temizlik kırık bağlantı bırakmadı.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+
+## Açık konular
+
+| Konu | Kararın veya kontrolün yeri | Ele alınacağı görev |
+| --- | --- | --- |
+| BT senaryosu IP/VLAN, servis ve izin değerleri | İlgili yetkili BT belgesi; kullanıcı karar verir | APP-07.1.2, APP-08.1.3, APP-09.1.3 |
+| Eski kayıt biçimi ve yayın origin'i farklılığı | Korunan örnek kayıt ve geçiş testi | APP-01.1.3, APP-06.2, APP-14.2.3 |
+| Hedef ekranlar, temsili cihazlar ve ölçüm bütçesi | Test ölçütleri; sonuçlar bu görevlerde izlenir | APP-04.2, APP-13.2 |
+| Ücretsiz yayın hesabına erişim | Kullanıcının hesabında yayın sırasında doğrulanır | APP-14.2.1 |
+| Dar ekran kullanılabilirliği | Yeni uygulamanın görev akışında doğrulanır | APP-13.2.1 |
 
 ## Aktif devir notu
 
 - **Tarih / Ajan:** 08.12.2026 - Codex.
-- **Alt görev:** Görselde belirtilen üç belgeyi seçilen tarayıcı tabanlı teknoloji ve kayıt yapısına göre güncellemek.
-- **Son doğrulanan sonuç:** [Kapsam](<00 - Proje Kapsamı.md>), [analiz](<03 - Uçtan Uca Ürün Analizi.md>) ve bu planda eski teknoloji seçenekleri ile güncel seçim ayrıldı. Yerel devam, JSON yedekleme, eski kayıt taşıma ve statik yayın kabul ölçütleri kaydedildi; uygulama kodu değiştirilmedi.
-- **Belge doğrulaması:** Üç belgedeki 62 yerel bağlantı ve bölüm hedefi, eski seçim ifadelerinin tutarlılığı ve `git diff --check` kontrolü geçti.
-- **Bekleyen kontrol:** Yeni arayüz, IndexedDB kaydı, içe aktarma, eski kayıt taşıma ve Cloudflare yayını uygulanmadığı için çalışma zamanı doğrulaması yapılmadı.
-- **İlk devam adımı:** Uygulama görevi başladığında ortak şirket/modül/kayıt sözleşmesini ve eski localStorage kayıtlarını koruyan geçişi tasarlamak.
-
-### Önceki devir notları
-
-- **Hedef netleştirmesi:** 08.12.2026 - Codex. Keşif, UX, mimari ve ağ ajanları görev içi araç/modül önerilerini inceledi; harici lab ile ilgili iki eski ifade tarihsel statüye alındı. O teslimde 58 göreli bağlantı, diff biçimi ve altı JavaScript dosyasının sözdizimi kontrolü geçti; bu sonuç yeni framework veya kayıt sistemi için test kanıtı değildir.
-
-- **İlk ürün analizi:** 08.12.2026 - Codex. Dört uzman kaynak incelemesi ve ana ajanın masaüstü Chrome gözlemi tamamlandı; ilk dersin 0/5 görevle sonraki derse geçebildiği gözlendi ve başlangıçtaki Öğren görünümüne dönüldü. İlk belge tesliminde bağımsız doğrulama sonrası 56 yerel bağlantı, JavaScript sözdizimi ve diff biçim kontrolü geçti. Son kullanıcı açıklamalarıyla öneriler güncellendi; önceki kontrol yeni ekran davranışı için kanıt değildir.
-
-- **Üst çubuk ve çalışma paneli:** 08.12.2026 - Codex. Chrome’da kayıtlı sahneyle doğrudan Etiketler düğmesi, kapalı başlayan ölçümler, dört çalışma sekmesi ve tasarım önizlemesini açıp önceki sekmeye dönme denendi. Ayrıntılar [BT Katmanları ekran ve davranış kaydı](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#bt-katmanları-paneli-için-ekran-ve-davranış-önerisi>) bölümündedir. Bu düzenlemenin dar ekran tarayıcı kontrolü hâlâ yapılmadı; ürün analizi bu kontrolün yerine geçmez.
-
-- **Ajan ve skill entegrasyonu:** 08.12.2026 - Codex. Ajan tanımları, skill başlıkları ve göreli bağlantılar statik olarak doğrulandı. İlk çalışma zamanı kontrolü yeni bir Codex sohbetinde bir uzman rol ve bir SyscureCorp skill’i üzerinden yapılacak. Ağ rehberindeki uygulama işi aşağıdaki nottan devam eder.
-
-- **Tarih / Ajan:** 08.12.2026 - Codex.
-- **Alt görev:** Ağ rehberinde rack yerleştirme ve uplink ayarına erişimi iyileştirmek.
-- **Son doğrulanan sonuç:** Tarayıcıda Firewall ve ISP WAN cihazları görev kartından U1 ve U2 konumlarına yerleştirildi. Eksik uplink için 4. derse yönlendirme doğrulandı. Ağ motorunda boş ve örnek ağ ile Access modundaki ve kaldırılmış uplink sınandı.
-- **Bekleyen kontrol:** Dolu rack üzerinde uçtan uca kullanım ve anlaşılabilirlik denemesi.
-- **İlk devam adımı:** #12 kapsamında 6. ve 8. derslerde gözlemlenebilir görev sonuçlarını iyileştirmek. Modül 1B kararları #8 kapsamında izlenir.
-
-## Aşamalar
-
-| # | Aşama | Hedef | Durum |
-| --- | --- | --- | --- |
-| 1 | Kurumsal temel | Şirket, birimler, kadro ve personel tanımları | Tamamlandı |
-| 2 | Ofis ve fiziksel yerleşim | Oda, masa ve teknik hacim taslağı | Tamamlandı; kullanıcı onayladı |
-| 3 | 3B sanal ofis ve portföy | Yerleşimin görsel doğrulaması; kurulum sonrası portföy | Çıktı 1 kullanıcı tarafından onaylandı; Çıktı 2 kurulum sonrası |
-| 4 | BT kuruluş tasarımı | BT ihtiyaçları, roller ve teknik tasarım | Devam ediyor - Önceki çıktılar korunuyor. #15 kapsamında uygulama yapısı seçildi ve belgeler güncellendi; modüler motor, yeni kayıt sistemi ve görev içi araç düzeni henüz uygulanmadı. Modül 1B önceki teknik sıradır. |
-| 5 | Tek hizmetle deneme | Seçilen hizmetin uçtan uca denenmesi | Bekliyor |
-| 6 | Aşamalı kurulum | Hizmetlerin sırayla kurulması, testi ve açılışı | Bekliyor |
-| 7 | Bakım ve iyileştirme | İzleme ve bakım | Bekliyor |
-
-### 3B aşamasının çıktıları
-
-1. **Yerleşim 3B taslağı:** Ofis yerleşimi görsel olarak onaylanır; BT tasarımına geçmeden karar kapısı olur.
-2. **Portföy güncellemesi:** Kurulum sonrası cihaz ve altyapı bilgileri aynı modele işlenir.
-
-3B biçimi ve ayrıntı düzeyi 06.12.2026 tarihinde kullanıcı tarafından onaylanmıştır; uygulama bağlantıları [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) belgesindedir.
-
-Proje geliştirme ve diğer iş birimlerinin derin operasyonları ilk proje veya ilgili ihtiyaç doğduğunda ayrı iş olarak açılır. Ofis yerleşimi ve BT kuruluşunu bekletmez.
-
-## Açık konular
-
-Aşama 1 sonunda kapatılanlar: personel dosyası adlandırma, görev tanımının yeri, yönetici dosyalarının konumu, kod + ad kuralı, 3B aşamasının sırası, 3B görünüm tanımı, kapsam metninin tek kaynağa taşınması, tüm dosya içi çapraz referansların bağlantıya dönüştürülmesi ve Aşama 1 (personel tanımları, birim amaçları, organizasyon doğrulaması) kullanıcı onayı.
-
-Aşama 2 sonunda kapatılanlar: oda tipleri ve komşulukları, mahremiyet için ayrılan odalar, masa yerleşimi ve BT çalışma alanı ile ayrı sistem odasının kullanıcı onayı. Bina ölçüleri verilmedi; 3B taslakta şematik ölçüler kullanılacak.
-
-Aşama 3 (Çıktı 1) kapsamında kapatılanlar: 3B ayrıntı düzeyi kararı (#5 - şematik Çıktı 1 kapsamı; cihaz ve altyapı katmanı Aşama 4-6 sonrasında Çıktı 2'ye işlenecektir), 3B aracı/biçimi seçimi (#6 - etkileşimli Three.js WebGL görüntüleyici, JSON sahne verisi ve PNG görseller) ve Aşama 3 - Çıktı 1 kullanıcı görsel onayı (06.12.2026).
-
-07.12.2026 tarihli görünüm ve ayar düzenlemesi tamamlandı. Sıradaki açık teknik karar, #8 kapsamında ofisin IPv4 alt ağları ve VLAN bölümlemesidir.
-
-Aşama 4 kapsamında kapatılanlar: BT hizmet kapsamı ve öncelik sırası (#7 - 5 katmanlı hizmet kapsamı, 3B tasarım önizlemesi katmanları, departman sırası ve Aşama 5 ilk deneme adayı 06.12.2026 tarihinde onaylandı).
-
-| # | Konu | Açık nokta | Sonraki adım |
-| --- | --- | --- | --- |
-| 8 | BT teknik ilkeler | Ağ, kimlik, sunucu ve yedekleme için mimari/ürün kararları departman turlarıyla ilerleyecek. | Tur 1 olarak [DEP-013 - Ağ ve İletişim Altyapısı](<../70 - Bilgi Teknolojileri Direktörlüğü/03 - Ağ ve İletişim Altyapısı/DEP-013 - Ağ ve İletişim Altyapısı.md>) ile temel ağ ilkeleri. |
-| 9 | Gizlilik sınıfları | Personel, mali, müşteri ve teknik verinin görünürlüğü tanımlı değil. | Tur 3 kapsamında [DEP-014 - Bilgi Güvenliği ve Erişim](<../70 - Bilgi Teknolojileri Direktörlüğü/04 - Bilgi Güvenliği ve Erişim/DEP-014 - Bilgi Güvenliği ve Erişim.md>) ile ele alınacak. |
-| 10 | Belge bakımı | Kod + ad, profil şablonu ve tek kaynak kuralı yeni; sonraki değişikliklerde tutarlılık korunmalı. | Her değişiklikte link, kod + ad ve kaynak tekrarı kontrolü. |
-| 11 | Deney ortamı | Önceki harici lab araştırması mevcut tarayıcı prototipinin gereksinimi değildir; kişi başına gerçek sanal makine istenmiyor. | Ürün simülasyonunu ilerlet; harici lab ancak ayrı talep edilirse ele alınır. |
-| 12 | Etkileşimli rehber | Altıncı dersin adres alma örneği geliştirildi. [İncelemedeki](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#etkileşimli-rehberin-incelemesi>) ilk ekran yoğunluğu ve diğer derslerin başarı ölçütleri açık. | Rack yerleştirme ve uplink hedef seçimi geliştirildi. Kalan derslerde açıklamalar, teknik terimler ve başarı ölçütleri ele alınacak. |
-| 13 | Ajan ve skill keşfi | Bu sohbette explorer, UX tasarımcısı ve ağ mühendisi alt ajanları çalıştırıldı; ilgili skill dosyaları okunarak kullanıldı. Otomatik keşfin bütün rollerde doğrulandığı varsayılmaz. | Sonraki görevlerde ilgili rol ve skill eşleşmesini izlemeyi sürdür. |
-| 14 | BT Katmanları paneli | [BT Katmanları ekran ve davranış önerisi](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#bt-katmanları-paneli-için-ekran-ve-davranış-önerisi>) onaylandı, uygulandı ve doğrulandı. | Menü sadeleştirmesiyle önizleme Tasarım ve belgeler altında. Masaüstü tarayıcı kontrolü tamamlandı. |
-| 15 | Öğren ve Uygula uygulama geçişi | [Teknoloji ve yayın hedefi](<00 - Proje Kapsamı.md#seçilen-uygulama-yapısı>) seçildi. Ortak şirket/modül/kayıt sözleşmesi, eski kayıt taşıma, JSON içe aktarma ve uygulama geçişi açık. | [Analizdeki kabul ölçütleriyle](<03 - Uçtan Uca Ürün Analizi.md#geçişte-doğrulanacak-davranışlar>) mevcut ağ motorunu modüllere taşı; kayıt/devam ve statik yayın paketini doğrula. |
+- **Mevcut alt görev:** Bütün proje belgelerinden kullanılmayan seçenekleri ve geçersiz plan/inceleme kayıtlarını temizlemek.
+- **Son doğrulanan sonuç:** Güncel teknoloji tablosu ve 124 açık uygulama görevi korundu; belgeler güncel kapsam ve görev kaynaklarına bağlandı.
+- **Belge doğrulaması:** 92 Markdown belgesi tarandı; 482 yerel bağlantı/bölüm hedefi ve 124 benzersiz açık görev kutusu doğrulandı. Kullanılmayan teknoloji seçenekleri ve geçersiz aşama/lab planları taramasında eşleşme kalmadı; diff biçim kontrolü geçti.
+- **Bekleyen kontrol:** Bu belge temizliğinde kalan kontrol yoktur. Uygulama kodu veya yayın değiştirilmedi.
+- **İlk devam adımı:** APP-01.1 ile şirket/ofis kaynak envanterini ve korunacak kayıtları hazırlamak.

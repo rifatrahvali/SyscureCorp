@@ -1,6 +1,8 @@
 # SyscureCorp
 
-Yeni kurulmuş bir gayrimenkul geliştirme şirketinin kurumsal ve organizasyonel temel belgeleri ile BT altyapısı kurulum ve 3B portföy çalışması. Proje amacı, şirket modeli ve kapsam: [Proje Kapsamı](<00 - Kurumsal Yönetim/00 - Proje Kapsamı.md>).
+44 kişilik bir şirketin 3B ofisinde, BT birimlerini adım adım Öğren ve Uygula rehberiyle öğreten tarayıcı uygulaması. Proje amacı, şirket modeli ve seçilen yapı: [Proje Kapsamı](<00 - Kurumsal Yönetim/00 - Proje Kapsamı.md>).
+
+Başlangıçtan ücretsiz web yayınına kadar yapılacak bütün görev ve alt görevler [Uygulama planı ve yapılacaklar listesi](<00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) içinde takip edilir. Yeni uygulama henüz geliştirilmedi; mevcut 3B prototip ve şirket belgeleri kaynak olarak korunur.
 
 ## Çekirdek belgeler
 

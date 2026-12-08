@@ -21,5 +21,5 @@
 
 ## İlgili tasarım ve rehberler
 
-- [00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) - Katman 1 (Ağ ve Bağlantı Altyapısı) kapsamı ve Aşama 4 çalışma sırası.
-- [01 - Ağ Departmanı ve Temel Kavramlar](<../00 - BT Kuruluş Tasarımı/Öğrenme Rehberleri/01 - Ağ Departmanı ve Temel Kavramlar.md>) - Modül 1A temel ağ kavramları, görsel diyagramlar ve derin teknik ek.
+- [00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) - Katman 1 (Ağ ve Bağlantı Altyapısı) kapsamı.
+- [01 - Ağ Departmanı ve Temel Kavramlar](<../00 - BT Kuruluş Tasarımı/Öğrenme Rehberleri/01 - Ağ Departmanı ve Temel Kavramlar.md>) - Temel ağ kavramları, görsel diyagramlar ve derin teknik ek.

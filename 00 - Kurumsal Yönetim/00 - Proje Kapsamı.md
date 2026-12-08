@@ -10,13 +10,13 @@ Mevcut 3B ofis içinde, Rehber bölümündeki “Öğren - Uygula” akışıyla
 
 44 kişilik kadrosu, 24 birimi ve rolleri tanımlı şirket senaryosu ile mevcut 3B ofis modeli korunur. Küçük öğrenme adımları bu hedefi küçültmez ve bağımsız örnek şirketlere dönüşmez; uygulanan değişiklikler aynı ofiste birikir.
 
-Kullanıcı 08.12.2026 tarihli açıklamasında “ders” ile mevcut rehber adımlarını kastettiğini belirtti. Ayrı kurs platformu, serbest çalışma menüsü, öğrenci raporlama sistemi veya kişi başına gerçek sanal makine gereksinimi yoktur; uygulamalar kavramın mantığını gösteren tarayıcı simülasyonlarıdır.
+Rehberin her adımı Öğren ve Uygula bölümlerinden oluşur. Uygulamalar kavramın mantığını ve sonucunu aynı şirket ortamında gösteren tarayıcı simülasyonlarıdır.
 
 **Bütçe:** Kullanıcının bütçesi sıfırdır. Bu sürüm ücretsiz statik yayın ve kullanıcının tarayıcısında kayıt yaklaşımını kullanır; ücretli plan, otomatik kullanım aşımı ücreti, backend API veya sunucu veritabanı gerektiren hizmetler eklenmez.
 
 ## Seçilen uygulama yapısı
 
-08.12.2026 tarihinde kullanıcı aşağıdaki yapıya göre belgelerin güncellenmesini istedi. Bu tablo seçilen hedef teknolojilerin tek kaynağıdır; uygulamaya geçiş ve dağıtım henüz yapılmamıştır.
+Bu tablo seçilen hedef teknolojilerin tek kaynağıdır; uygulamaya geçiş ve dağıtım henüz yapılmamıştır.
 
 | Parça | Seçim |
 | --- | --- |
@@ -29,7 +29,7 @@ Kullanıcı 08.12.2026 tarihli açıklamasında “ders” ile mevcut rehber ad�
 | Yayın hedefi | Cloudflare Pages ücretsiz planı |
 | Backend ve merkezi veritabanı | Bu sürümde kullanılmayacak |
 
-Laravel, MySQL ve Next.js önceki değerlendirme seçenekleridir; bu sürümün bağımlılıkları değildir. Seçilen yapının gerekçesi ve geçiş ölçütleri [Uçtan Uca Ürün Analizi](<03 - Uçtan Uca Ürün Analizi.md>) belgesindedir.
+Sıfırdan yayına görevler ve kabul ölçütleri [Çalışma Planı](<00 - Çalışma Planı.md>) belgesindedir.
 
 ## Tarayıcıda kayıt ve devam
 
@@ -40,7 +40,7 @@ Laravel, MySQL ve Next.js önceki değerlendirme seçenekleridir; bu sürümün 
 
 ## Şirket modeli
 
-Bu çalışmada 44 kişilik kadro, 24 birim ve tüm roller tanımlı bir şirket modeli oluşturur. BT dışındaki birimler bu modelin rol tanımlarıdır; bu roller gerçek operasyon yürütmez. Web uygulaması geliştirme ve tarayıcıdaki eğitim simülasyonu mevcut ürünün çalışma ortamlarıdır; harici kontrollü BT labı bu prototipin gereksinimi değildir ve ancak ayrı bir çalışma olarak ele alınır. Simülasyon sonucu gerçek kurulum kanıtı sayılmaz.
+Bu çalışmada 44 kişilik kadro, 24 birim ve tüm roller tanımlı bir şirket modeli oluşturur. BT dışındaki birimler bu modelin rol tanımlarıdır; bu roller gerçek operasyon yürütmez. Uygulama ve BT simülasyonu tarayıcıda çalışır. Simülasyon sonucu gerçek altyapı kurulumu kanıtı sayılmaz.
 
 Kadro ve birim listesi [Organizasyon Şeması](<01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>) ve [Birim Kataloğu](<01 - Şirket ve Organizasyon/02 - Birim Kataloğu.md>) belgelerindedir.
 
@@ -52,7 +52,7 @@ Kadro ve birim listesi [Organizasyon Şeması](<01 - Şirket ve Organizasyon/01 
 
 ## 3B hedefi
 
-44 kişilik ortamın mevcut perspektifli 3B sanal ofis modeli, Öğren ve Uygula akışının ortak çalışma alanıdır. Ekran ve modüler yapı önerileri [Uçtan Uca Ürün Analizi](<03 - Uçtan Uca Ürün Analizi.md>), aşama sırası ve çıktılar [Çalışma Planı](<00 - Çalışma Planı.md>) belgesindedir.
+44 kişilik ortamın mevcut perspektifli 3B sanal ofis modeli, Öğren ve Uygula akışının ortak çalışma alanıdır. Ekran, modüler yapı ve uygulama görevleri [Çalışma Planı](<00 - Çalışma Planı.md>) belgesindedir.
 
 ## Belge sorumlulukları
 
@@ -66,8 +66,7 @@ Kadro ve birim listesi [Organizasyon Şeması](<01 - Şirket ve Organizasyon/01 
 | Kişi görev tanımı ve sınırları | Personel profili |
 | Bina, oda ve masa yerleşimi, teknik hacimler | [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) |
 | BT hizmet kapsamı, öncelik sırası ve tasarım akışı | [00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) |
-| BT öğrenme rehberleri ve deney kılavuzları | [00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) (`70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/` alt klasörleri) |
+| BT öğrenme rehberleri | [00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) (`70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/` alt klasörleri) |
 | Ajan ve skill seçimi, uzman rolleri ve doğrulama yöntemi | [Ajan ve Skill Rehberi](<Ajan ve Skill Rehberi/README.md>) |
-| Aşamalar ve açık konular | [Çalışma Planı](<00 - Çalışma Planı.md>) |
+| Sıfırdan yayına görevler, alt görevler, kabul ölçütleri, aşamalar ve açık konular | [Çalışma Planı](<00 - Çalışma Planı.md>) |
 | Giriş ve gezinme | [README](<../README.md>) |
-| Ürün incelemesi, yeniden kurulum seçenekleri ve önerilerin kanıtları | [Uçtan Uca Ürün Analizi](<03 - Uçtan Uca Ürün Analizi.md>) |

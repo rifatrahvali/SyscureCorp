@@ -15,9 +15,9 @@ Yerleşim, [Organizasyon Şeması](<../01 - Şirket ve Organizasyon/01 - Organiz
 
 ## 3B sanal ofis yerleşim taslağı
 
-Aşama 3 - Çıktı 1 kapsamında, onaylanan kat planındaki oda geometrisi, mahremiyet seviyeleri, 44 isimli masa ve ortak/servis donatıları [ofis-sahnesi.json](<3B Sanal Ofis/ofis-sahnesi.json>) sahne verisine aktarılmış ve etkileşimli [3B Sanal Ofis Görüntüleyici](<3B Sanal Ofis/index.html>) hazırlanmıştır. Görüntüleyiciyi canlı yan panel özetleri ve yerleşik Markdown okuyucu (`belge.html`) ile birlikte tamamen çevrimdışı kullanmak için yerel HTTP sunucusu depo kök dizininden (`SyscureCorp`) `python3 -m http.server 8000` komutuyla başlatılmalı ve tarayıcıda `00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html` yolu açılmalıdır. Sahne içinde `Döndür` / `Kaydır` modu, `WASD` / ok tuşlarıyla zemin düzleminde gezinme, çift tıkla oda veya masaya odaklanma ve yan panelden doğrudan personel profili ya da birim kartına geçme özellikleri yer alır.
+Onaylanan kat planındaki oda geometrisi, mahremiyet seviyeleri, 44 isimli masa ve ortak/servis donatıları [ofis-sahnesi.json](<3B Sanal Ofis/ofis-sahnesi.json>) içinde tutulur. [3B Sanal Ofis Görüntüleyici](<3B Sanal Ofis/index.html>) bu yerleşimin çalışan prototipidir; yeni uygulamaya aktarımı [Çalışma Planı](<../00 - Çalışma Planı.md>) içinde takip edilir.
 
-Bu çıktı yalnız şematik yerleşim doğrulaması içindir: odalar, duvar/cam mahremiyet ayrımı, 44 isimli masa, ortak/servis mobilyaları ve penceresiz sistem odasındaki şematik kabin yer tutucuları gösterilir. Kullanıcı 06.12.2026 tarihinde 3B sanal ofis yerleşim taslağını (Aşama 3 - Çıktı 1) onayladı. BT cihaz, sunucu donanımı ve ağ katmanı Aşama 4-6 kurulumlarının ardından Çıktı 2'de modele işlenecektir.
+Prototipi yerel olarak açmak için depo kökünde `python3 -m http.server 8000` komutu çalıştırılır ve tarayıcıda `00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html` yolu açılır. Yerleşim şematiktir; BT cihazları ve hizmetleri aynı ofisin Öğren ve Uygula simülasyonunda yapılandırılır.
 
 ![SyscureCorp tek katlı ofis 3B genel perspektif taslağı](<3B Sanal Ofis/Tek Katlı Ofis 3B.png>)
 

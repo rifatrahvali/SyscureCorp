@@ -4,7 +4,7 @@
 
 ## Amaç
 
-Şirketin ağ, hesap, sunucu, uygulama ve yedekleme ihtiyaçlarını toplar; tasarım, kontrollü kurulum, test ve kullanıma açılış sırasını belirler. Başlangıçta bu hizmetlerin hiçbiri kurulu değildir. Altı uzmanlık alanı ayrı departman olarak yapılandırılmıştır; her biri için ayrı müdür kadrosu varsayılmaz.
+Şirketin ağ, hesap, sunucu, uygulama ve yedekleme ihtiyaçlarını toplar; simülasyondaki tasarım, yapılandırma ve test ihtiyaçlarını belirler. Başlangıçta bu hizmetlerin hiçbiri kurulu değildir. Altı uzmanlık alanı ayrı departman olarak yapılandırılmıştır; her biri için ayrı müdür kadrosu varsayılmaz.
 
 ## Direktör profili
 
@@ -23,4 +23,4 @@ Görev ve sınırlar profil dosyasındadır.
 
 ## Kuruluş tasarımı
 
-Aşama 4 kapsamındaki 5 katmanlı BT hizmet kapsamı, öncelik sırası, altı departman için "Öğren -> Tasarla -> Dene" çalışma sırası ve ilk deneme adayı [00 - BT Hizmet Kapsamı ve Öncelik Sırası](<00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) belgesinde izlenir.
+Şirket simülasyonundaki 5 katmanlı BT hizmet kapsamı ve sorumlu birimler [00 - BT Hizmet Kapsamı ve Öncelik Sırası](<00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) belgesinde izlenir.
