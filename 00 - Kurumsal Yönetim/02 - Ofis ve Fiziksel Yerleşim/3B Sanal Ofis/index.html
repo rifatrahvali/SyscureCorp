@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SyscureCorp - 3B Sanal Ofis</title>
-  <link rel="stylesheet" href="./styles.css?v=20261208a" />
+  <link rel="stylesheet" href="./styles.css?v=20261208c" />
   <script type="importmap">
     {
       "imports": {
@@ -25,6 +25,7 @@
     </div>
 
     <div class="topbar-right">
+      <button type="button" class="studio-controls-toggle" id="studioControlsToggle" aria-expanded="false" aria-controls="floatingControls" title="Etiketler ve BT katmanları">☰ Görünüm</button>
       <div class="stats-inline" id="statsStrip" aria-label="Özet sayılar">
         <span><strong id="statPeople">44</strong> Çalışan</span>
         <span class="stats-dot" aria-hidden="true">·</span>
@@ -39,46 +40,19 @@
     <div class="viewport-wrap" id="viewportWrap">
       <canvas id="sceneCanvas" aria-label="SyscureCorp 3B sanal ofis görünümü"></canvas>
 
-      <button type="button" class="studio-controls-toggle" id="studioControlsToggle" aria-expanded="false" aria-controls="floatingControls" title="Kamera, etiket ve BT katmanlarını aç/kapat">☰ Görünüm</button>
+      <div class="movement-hud" role="group" aria-label="Kamera hareketi">
+        <button type="button" class="movement-btn" data-move-code="KeyW" aria-label="İleri hareket et">↑</button>
+        <button type="button" class="movement-btn" data-move-code="KeyA" aria-label="Sola hareket et">←</button>
+        <button type="button" class="movement-btn" data-move-code="KeyS" aria-label="Geri hareket et">↓</button>
+        <button type="button" class="movement-btn" data-move-code="KeyD" aria-label="Sağa hareket et">→</button>
+      </div>
 
-      <div class="floating-controls" id="floatingControls">
-        <section class="control-card" aria-label="Kamera açıları">
-          <div class="card-title">Kamera Açıları</div>
-          <div class="preset-grid" id="presetButtons">
-            <button type="button" class="preset-btn is-active" data-preset="overview">Genel Perspektif</button>
-            <button type="button" class="preset-btn" data-preset="bt">BT ve Sistem Odası</button>
-            <button type="button" class="preset-btn" data-preset="entrance">Giriş ve Ortak Alanlar</button>
-            <button type="button" class="preset-btn" data-preset="exec">Yönetici Koridoru</button>
-            <button type="button" class="preset-btn" data-preset="top">Üstten Görünüm</button>
-          </div>
-        </section>
-
-        <section class="control-card" aria-label="Görünüm ve BT katmanları">
-          <div class="card-title">Katmanlar</div>
-          <label class="layer-toggle">
-            <input type="checkbox" id="layerLabels" checked />
-            <span>Etiketler</span>
-          </label>
-
-          <details class="it-layers-box" id="itLayersBox">
-            <summary class="it-layers-summary">
-              <span>BT Katmanları (Taslak)</span>
-            </summary>
-            <div class="it-layers-toolbar">
-              <span class="it-draft-note">Şematik önizleme</span>
-              <button type="button" class="mini-reset-btn" id="toggleAllItBtn">Tümü</button>
-            </div>
-            <div class="it-layer-list" id="itLayerList"></div>
-          </details>
-        </section>
-
-        <div class="orbit-hud" id="orbitHud" role="toolbar" aria-label="Döndürme ve yakınlaştırma">
-          <button type="button" class="hud-btn hud-icon" id="hudRotateLeft" title="Sola 45° döndür" aria-label="Sola 45° döndür">⟲</button>
-          <button type="button" class="hud-btn hud-icon" id="hudRotateRight" title="Sağa 45° döndür" aria-label="Sağa 45° döndür">⟳</button>
-          <span class="hud-sep" aria-hidden="true"></span>
-          <button type="button" class="hud-btn hud-icon" id="hudZoomIn" title="Yakınlaş" aria-label="Yakınlaş">＋</button>
-          <button type="button" class="hud-btn hud-icon" id="hudZoomOut" title="Uzaklaş" aria-label="Uzaklaş">－</button>
-        </div>
+      <div class="orbit-hud" id="orbitHud" role="toolbar" aria-label="Döndürme ve yakınlaştırma">
+        <button type="button" class="hud-btn view-angle-btn is-active" data-view-angle="45" aria-pressed="true" aria-label="45 derece bakış">45°</button>
+        <button type="button" class="hud-btn view-angle-btn" data-view-angle="90" aria-pressed="false" aria-label="Üstten 90 derece bakış">90°</button>
+        <button type="button" class="hud-btn hud-icon" id="hudRotateRight" title="Sağa 45° döndür" aria-label="Sağa 45° döndür">⟳</button>
+        <button type="button" class="hud-btn hud-icon" id="hudZoomIn" title="Yakınlaş" aria-label="Yakınlaş">＋</button>
+        <button type="button" class="hud-btn hud-icon" id="hudZoomOut" title="Uzaklaş" aria-label="Uzaklaş">－</button>
       </div>
 
       <div class="hover-tooltip" id="hoverTooltip" hidden></div>
@@ -172,10 +146,26 @@
         <a href="./belge.html?doc=..%2FOfis%20Yerle%C5%9Fimi.md" target="_blank" rel="noopener" class="footer-link">Ofis Yerleşimi Belgesi</a>
         <a href="./belge.html?doc=..%2F..%2F..%2F70%20-%20Bilgi%20Teknolojileri%20Direkt%C3%B6rl%C3%BC%C4%9F%C3%BC%2F00%20-%20BT%20Kurulu%C5%9F%20Tasar%C4%B1m%C4%B1%2F00%20-%20BT%20Hizmet%20Kapsam%C4%B1%20ve%20%C3%96ncelik%20S%C4%B1ras%C4%B1.md" target="_blank" rel="noopener" class="footer-link">BT Tasarım ve Rehberler</a>
         <a href="../Tek%20Katl%C4%B1%20Ofis%20Plan%C4%B1.svg" target="_blank" rel="noopener" class="footer-link">2B Şematik Plan (SVG)</a>
+        <div class="floating-controls" id="floatingControls">
+          <section class="control-card" aria-label="Görünüm ve BT katmanları">
+            <label class="layer-toggle">
+              <input type="checkbox" id="layerLabels" checked />
+              <span>Etiketler</span>
+            </label>
+            <details class="it-layers-box" id="itLayersBox">
+              <summary class="it-layers-summary"><span>BT Katmanları (Taslak)</span></summary>
+              <div class="it-layers-toolbar">
+                <span class="it-draft-note">Şematik önizleme</span>
+                <button type="button" class="mini-reset-btn" id="toggleAllItBtn">Tümü</button>
+              </div>
+              <div class="it-layer-list" id="itLayerList"></div>
+            </details>
+          </section>
+        </div>
       </div>
     </aside>
   </main>
 
-  <script type="module" src="./viewer.js?v=20261208b"></script>
+  <script type="module" src="./viewer.js?v=20261208d"></script>
 </body>
 </html>

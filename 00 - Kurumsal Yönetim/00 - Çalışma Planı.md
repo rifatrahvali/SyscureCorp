@@ -19,6 +19,7 @@ Tur 1 rehberinin altıncı dersinde IP, SVI ve DHCP anlatımı ve görev sıras�
 - **Hazır:** Şirket profili, organizasyon şeması, birim kataloğu, birim belgeleri ve personel dosyaları (kullanıcı incelemesiyle onaylandı).
 - **Tamamlanan:** Aşama 2 isimli kat planı ve Aşama 3 - Çıktı 1 sade 3B sanal ofis haritası ile yerleşik belge okuyucu ([Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>)) kullanıcı tarafından onaylandı. Aşama 4 kapsamında #7 BT hizmet kapsamı ve öncelik sırası ([00 - BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>)), 3B görüntüleyicide 5 renkli BT hizmet katmanı tasarım önizlemesi, 3B Ağ Mühendisliği Stüdyosunun görünüm ve ayar düzenlemesi ve Tur 1 - Modül 1A öğrenme rehberi ([01 - Ağ Departmanı ve Temel Kavramlar](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/Öğrenme Rehberleri/01 - Ağ Departmanı ve Temel Kavramlar.md>)) tamamlandı.
 - **Rehber incelemesi:** Sekiz adım değerlendirildi; altıncı dersin öğretim ve görev sırası geliştirildi. Kalan bulgular [etkileşimli rehber incelemesi](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md#etkileşimli-rehberin-incelemesi>) bölümündedir.
+- **Görünüm düzeni:** Üst menü, sahne köşeleri ve alt panel denetimleri kullanıcı görsellerine göre yeniden yerleştirildi. Bakış 45° ve üstten 90° seçeneklerine sınırlandı; ok tuşları WASD hareketine bağlandı. Güncel düzen [BT Hizmet Kapsamı ve Öncelik Sırası](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) belgesindedir.
 - **Sıradaki:** Aşama 4 Tur 1 kapsamında adım adım Network 101 dersleri (Fiziksel kablolama, Patch Panel ve Switch temelleri -> IP, Subnetting ve VLAN) ile sadeleştirilmiş 3B Ağ Mühendisliği Stüdyosu ve harici lab deney kılavuzları. Aşama 3 - Çıktı 2 (cihaz ve altyapı portföy katmanı) kurulum sonrası aynı 3B modele işlenecektir.
 
 ## Sabit kararlar
@@ -54,10 +55,10 @@ Tur 1 rehberinin altıncı dersinde IP, SVI ve DHCP anlatımı ve görev sıras�
 ## Aktif devir notu
 
 - **Tarih / Ajan:** 08.12.2026 - Codex, çok ajanlı geliştirme.
-- **Alt görev:** Altıncı dersin IP, SVI ve DHCP anlatımını ve ilk görevini geliştirmek.
-- **Son doğrulanan sonuç:** Boş binada dersin Öğren ve Uygula ekranları tarayıcıda incelendi. İlk görev bilgisayar yerleştirmeyi istiyor; ilerleme 0/2. JavaScript sözdizimi ve değişiklik biçimi kontrolleri geçti.
-- **Bekleyen kontrol:** İlk kez kullanan biriyle anlaşılabilirlik denemesi açık.
-- **İlk devam adımı:** Etkileşimli rehberin ilk ekranındaki görünür işlem yoğunluğunu ve kalan görev doğrulama bulgularını ele almak. Modül 1B kararları #8 kapsamında izlenir.
+- **Alt görev:** 3B görünümde bakışı iki sabit açıya indirmek ve ok tuşlarını WASD hareketine bağlamak.
+- **Son doğrulanan sonuç:** Tarayıcıda 45° ve üstten 90° geçişi, seçili düğme durumu ve dikey sürüklemede eğimin sabit kalması incelendi. JavaScript sözdizimi ve değişiklik biçimi denetimleri geçti.
+- **Bekleyen kontrol:** Kullanıcının yeni hareket hissini değerlendirmesi açık.
+- **İlk devam adımı:** Rehberin ilk ekran yoğunluğunu ve dördüncü ile sekizinci derslerin başarı koşullarını ayrı alt görevlerde ele almak. Modül 1B kararları #8 kapsamında izlenir.
 
 ## Aşamalar
 

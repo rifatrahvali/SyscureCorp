@@ -94,8 +94,8 @@ controls.screenSpacePanning = false;
 controls.rotateSpeed = 0.52;
 controls.panSpeed = 0.85;
 controls.zoomSpeed = 0.72;
-controls.maxPolarAngle = Math.PI * 0.46;
-controls.minPolarAngle = 0.08;
+controls.maxPolarAngle = Math.PI / 4;
+controls.minPolarAngle = Math.PI / 4;
 controls.minDistance = 120;
 controls.maxDistance = 2600;
 
@@ -119,6 +119,7 @@ let deskMeshById = new Map();
 let selectedEntry = null;
 let hoveredEntry = null;
 let cameraAnim = null;
+let viewPolarAngle = Math.PI / 4;
 let activeDetailSeq = 0;
 let itLayersCtrl = null;
 let studioCtrl = null;
@@ -1270,8 +1271,17 @@ function renderRoomDetail(room) {
 }
 
 function animateCameraTo(targetPos, targetLookAt, instant = false) {
+  const offset = targetPos.clone().sub(targetLookAt);
+  const distance = offset.length();
+  const horizontal = Math.hypot(offset.x, offset.z);
+  const azimuth = horizontal > 0.001 ? Math.atan2(offset.x, offset.z) : Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
+  const adjustedPos = targetLookAt.clone().add(new THREE.Vector3(
+    distance * Math.sin(viewPolarAngle) * Math.sin(azimuth),
+    distance * Math.cos(viewPolarAngle),
+    distance * Math.sin(viewPolarAngle) * Math.cos(azimuth)
+  ));
   if (instant) {
-    camera.position.copy(targetPos);
+    camera.position.copy(adjustedPos);
     controls.target.copy(targetLookAt);
     controls.update();
     cameraAnim = null;
@@ -1279,7 +1289,7 @@ function animateCameraTo(targetPos, targetLookAt, instant = false) {
   }
   cameraAnim = {
     startPos: camera.position.clone(),
-    endPos: targetPos.clone(),
+    endPos: adjustedPos,
     startTarget: controls.target.clone(),
     endTarget: targetLookAt.clone(),
     startTime: performance.now(),
@@ -1287,13 +1297,22 @@ function animateCameraTo(targetPos, targetLookAt, instant = false) {
   };
 }
 
+function setViewAngle(degrees) {
+  viewPolarAngle = degrees === 90 ? 0.005 : Math.PI / 4;
+  controls.minPolarAngle = 0;
+  controls.maxPolarAngle = Math.PI;
+  animateCameraTo(camera.position.clone(), controls.target.clone());
+  document.querySelectorAll('[data-view-angle]').forEach((button) => {
+    const active = Number(button.dataset.viewAngle) === degrees;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+
 function applyPreset(name, instant = false) {
   if (!sceneData) return;
   const presets = getPresets(sceneData.meta.footprint);
   const preset = presets[name] || presets.overview;
-  document.querySelectorAll('.preset-btn').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.preset === name);
-  });
   animateCameraTo(preset.pos, preset.target, instant);
 }
 
@@ -1629,10 +1648,34 @@ function isTypingTarget(target) {
 }
 
 function setupKeyboardAndPointerModes() {
-  document.getElementById('hudRotateLeft')?.addEventListener('click', () => orbitYawBy(45));
+  document.querySelectorAll('[data-view-angle]').forEach((button) => {
+    button.addEventListener('click', () => setViewAngle(Number(button.dataset.viewAngle)));
+  });
   document.getElementById('hudRotateRight')?.addEventListener('click', () => orbitYawBy(-45));
   document.getElementById('hudZoomIn')?.addEventListener('click', () => zoomByFactor(0.76));
   document.getElementById('hudZoomOut')?.addEventListener('click', () => zoomByFactor(1.32));
+
+  document.querySelectorAll('[data-move-code]').forEach((button) => {
+    button.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      button.setPointerCapture(event.pointerId);
+      cameraAnim = null;
+      controls.minPolarAngle = viewPolarAngle;
+      controls.maxPolarAngle = viewPolarAngle;
+      pressedKeys.add(button.dataset.moveCode);
+      button.classList.add('is-pressed');
+      applyKeyboardMovement(0.12);
+      clampControlsTarget();
+      controls.update();
+    });
+    const release = () => {
+      pressedKeys.delete(button.dataset.moveCode);
+      button.classList.remove('is-pressed');
+    };
+    button.addEventListener('pointerup', release);
+    button.addEventListener('pointercancel', release);
+    button.addEventListener('lostpointercapture', release);
+  });
 
   const controlsToggleBtn = document.getElementById('studioControlsToggle');
   const floatingControlsEl = document.getElementById('floatingControls');
@@ -1647,6 +1690,8 @@ function setupKeyboardAndPointerModes() {
 
   controls.addEventListener('start', () => {
     cameraAnim = null;
+    controls.minPolarAngle = viewPolarAngle;
+    controls.maxPolarAngle = viewPolarAngle;
   });
 
   renderer.domElement.addEventListener(
@@ -1708,7 +1753,10 @@ function setupKeyboardAndPointerModes() {
     if (moveCodes.has(ev.code)) {
       ev.preventDefault();
       cameraAnim = null;
+      controls.minPolarAngle = viewPolarAngle;
+      controls.maxPolarAngle = viewPolarAngle;
       pressedKeys.add(ev.code);
+      document.querySelector(`[data-move-code="${ev.code}"]`)?.classList.add('is-pressed');
     }
   });
 
@@ -1722,10 +1770,12 @@ function setupKeyboardAndPointerModes() {
       applyEffectivePointerMode();
     }
     pressedKeys.delete(ev.code);
+    document.querySelector(`[data-move-code="${ev.code}"]`)?.classList.remove('is-pressed');
   });
 
   window.addEventListener('blur', () => {
     pressedKeys.clear();
+    document.querySelectorAll('[data-move-code]').forEach((button) => button.classList.remove('is-pressed'));
     if (spacePanActive || altOrbitActive) {
       spacePanActive = false;
       altOrbitActive = false;
@@ -1793,10 +1843,6 @@ function applyKeyboardMovement(dt) {
 }
 
 function setupControls() {
-  document.querySelectorAll('.preset-btn').forEach((btn) => {
-    btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
-  });
-
   layerLabelsInput?.addEventListener('change', () => {
     labelsGroup.visible = layerLabelsInput.checked;
   });
@@ -3091,7 +3137,11 @@ function animate(now) {
     const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     camera.position.lerpVectors(cameraAnim.startPos, cameraAnim.endPos, ease);
     controls.target.lerpVectors(cameraAnim.startTarget, cameraAnim.endTarget, ease);
-    if (t >= 1) cameraAnim = null;
+    if (t >= 1) {
+      cameraAnim = null;
+      controls.minPolarAngle = viewPolarAngle;
+      controls.maxPolarAngle = viewPolarAngle;
+    }
   } else {
     applyKeyboardMovement(dt);
   }

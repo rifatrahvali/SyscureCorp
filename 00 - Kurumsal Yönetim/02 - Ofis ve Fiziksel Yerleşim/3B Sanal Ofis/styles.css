@@ -1214,9 +1214,7 @@ body.hud-clean .studio-controls-toggle {
 
 /* ---- Studio Collapsible Left Camera Toggle ---- */
 .studio-controls-toggle {
-  position: absolute;
-  top: 14px;
-  left: 14px;
+  position: static;
   z-index: 16;
   appearance: none;
   padding: 6px 11px;
@@ -1245,15 +1243,97 @@ body.hud-clean .studio-controls-toggle {
 
 /* ---- Camera controls inside the view panel ---- */
 .orbit-hud {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 16;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
+  width: auto;
   gap: 3px;
   padding: 3px;
   border-radius: 6px;
   border: 1px solid var(--border);
-  background: rgba(251, 249, 243, 0.94);
+  background: rgba(251, 249, 243, 0.80);
+  backdrop-filter: blur(8px);
+}
+
+.movement-hud {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 16;
+  display: grid;
+  grid-template-columns: repeat(3, 34px);
+  grid-template-rows: repeat(3, 34px);
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid rgba(195, 205, 197, 0.75);
+  border-radius: 50%;
+  background: rgba(251, 249, 243, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.movement-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--teal-dark);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.movement-btn:hover,
+.movement-btn:focus-visible,
+.movement-btn:active {
+  background: var(--work-tint);
+  border-color: var(--teal-dark);
+}
+
+.movement-btn.is-pressed {
+  background: var(--teal-dark);
+  color: #fff;
+  border-color: var(--teal-dark);
+  box-shadow: 0 0 0 3px rgba(35, 76, 73, 0.18);
+  transform: scale(0.94);
+}
+
+.view-angle-btn {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.view-angle-btn.is-active {
+  background: var(--teal-dark);
+  color: #fff;
+}
+
+.movement-btn[data-move-code="KeyW"] { grid-area: 1 / 2; }
+.movement-btn[data-move-code="KeyA"] { grid-area: 2 / 1; }
+.movement-btn[data-move-code="KeyS"] { grid-area: 3 / 2; }
+.movement-btn[data-move-code="KeyD"] { grid-area: 2 / 3; }
+
+body.mode-studio .inspector-footer .floating-controls.is-open {
+  position: static;
+  display: flex;
+  flex: 1 0 100%;
+  width: 100%;
+  max-height: 35vh;
+  overflow-y: auto;
+  box-shadow: none;
+  background: transparent;
+}
+
+body.hud-clean .movement-hud {
+  display: none;
 }
 
 .hud-btn {
@@ -1320,7 +1400,7 @@ body.hud-clean .studio-controls-toggle {
   bottom: 14px;
   transform: translateX(-50%);
   z-index: 15;
-  max-width: calc(100% - 88px);
+  max-width: calc(100% - 260px);
   padding: 6px 9px;
   border-radius: 10px;
   background: rgba(251, 249, 243, 0.96);
@@ -2596,6 +2676,23 @@ body.hud-clean .legend-bar {
 }
 
 @media (max-width: 520px) {
+  .movement-hud {
+    grid-template-columns: repeat(3, 28px);
+    grid-template-rows: repeat(3, 28px);
+    left: 8px;
+    bottom: 8px;
+  }
+
+  .orbit-hud {
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .studio-dock {
+    bottom: 116px;
+    max-width: calc(100% - 24px);
+  }
+
   .studio-compact-header {
     padding: 12px 14px 10px;
   }
