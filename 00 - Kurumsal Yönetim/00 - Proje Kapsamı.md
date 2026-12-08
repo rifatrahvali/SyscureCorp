@@ -16,7 +16,7 @@ Rehberin her adımı Öğren ve Uygula bölümlerinden oluşur. Uygulamalar kavr
 
 ## Seçilen uygulama yapısı
 
-Bu tablo seçilen hedef teknolojilerin tek kaynağıdır; uygulamaya geçiş ve dağıtım henüz yapılmamıştır.
+Bu tablo seçilen hedef teknolojilerin tek kaynağıdır. Uygulama iskeleti kuruldu; özelliklerin aktarım ve yayın durumu [Çalışma Planı](<00 - Çalışma Planı.md>) belgesinde izlenir.
 
 | Parça | Seçim |
 | --- | --- |

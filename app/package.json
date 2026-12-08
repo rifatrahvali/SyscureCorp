@@ -1,0 +1,41 @@
+{
+  "name": "syscurecorp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings .",
+    "test:unit": "vitest run",
+    "test:e2e": "npm run build && playwright test",
+    "verify": "npm run typecheck && npm run lint && npm run test:unit && npm run test:e2e",
+    "build:verified": "npm run verify",
+    "reference:generate": "node scripts/company-reference.mjs",
+    "predev": "npm run reference:generate",
+    "prebuild": "npm run reference:generate",
+    "pretypecheck": "npm run reference:generate",
+    "pretest:unit": "npm run reference:generate"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "oxlint": "1.97.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

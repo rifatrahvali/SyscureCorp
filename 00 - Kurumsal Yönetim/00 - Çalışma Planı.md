@@ -1,6 +1,6 @@
 # SyscureCorp - Çalışma Planı
 
-**Son güncelleme:** 08.12.2026
+**Son güncelleme:** 09.12.2026
 **Plan sürümü:** 1 - Sıfırdan uygulama geliştirme ve yayın.
 
 ## Projenin amacı
@@ -11,13 +11,13 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 
 ## Şimdiki hedef
 
-Temel alt ajan talimatlarının değerlendirilmesi ve geliştirilmesi tamamlandı. İş akışı [Ajan ve Skill Rehberi](<Ajan ve Skill Rehberi/README.md>) üzerinden yürütülür; ilk uygulama görevi **APP-01.1 - Korunacak kaynakları ve aktarımı kesinleştir** olacaktır. Uygulama görevleri başlatılmadı, yayın yapılmadı.
+**APP-03.2 - Rehber ve kayıt sözleşmesini kur** tamamlandı ve bağımsız doğrulama geçti; APP-03 iş paketi kapandı. Kullanıcının görev görev ilerleme isteğiyle burada duruldu. Sıradaki görev **APP-04.1 - Onaylı ofisi yeni uygulamaya taşı** henüz başlatılmadı.
 
 ## Durum
 
-- **Plan:** Keşif, mimari, sistem/BT, QA ve proje yönetimi girdileriyle hazırlandı; bağımsız doğrulama tamamlandı. 15 iş paketi, 31 ana görev ve 93 alt görev olmak üzere 124 açık kutu vardır.
-- **Yeni uygulama:** Başlanmadı. Bütün uygulama kutuları açık; eski prototip sonuçları yeni uygulama başarısı sayılmaz.
-- **Temel alt ajanlar:** Keşif, uygulama ve doğrulama talimatlarına görev sözleşmesi, skill/uzman seçimi, dosya sınırı, kanıt ve devir kuralları eklendi. Model ve oturum izin ayarları korundu; yeni tanımlarla çalışma zamanı denemesi yapılmadı.
+- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 24'ü tamamlandı (APP-01–APP-03 ana/alt görevleri), 100'ü açıktır.
+- **Yeni uygulama:** İskelet, doğrulama hattı, ortak şirket/modül çekirdeği ve rehber/kayıt sözleşmesi hazır; APP-03 tamamlandı. Ofis aktarımı beklediğinden M1 açık. Sözleşmeler henüz arayüz ve kalıcı depoya bağlı değil; uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
+- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1 ve APP-03.2'yi güncel talimatları okuyarak bağımsız kontrol etti; explorer/worker çalışma zamanı denemesi ve bütün rollerde otomatik keşif doğrulanmadı.
 - **Kaynak:** Şirket/ofis belgeleri, sahne verisi ve çalışan prototip yeni uygulamanın aktarım kaynaklarıdır.
 - **Yayın:** Cloudflare hesabı ve ücretsiz plan erişimi kontrol edilmedi. Yayın URL'si, başarılı yapı sürümü ve geri dönüş sürümü henüz yok.
 
@@ -66,7 +66,7 @@ Bölüm sahibi işi yürütür; QA/doğrulayıcı teslimi bağımsız kontrol ed
 
 | Kapı | Geçildiğinde elde edilen sonuç | Görev aralığı | Durum |
 | --- | --- | --- | --- |
-| M0 | Kaynaklar ve geri dönüş noktası korundu | APP-01 | Bekliyor |
+| M0 | Kaynaklar ve geri dönüş noktası korundu | APP-01 | Tamamlandı - APP-01.2 bağımsız kontrolü geçti |
 | M1 | Yeni uygulama, şirket sözleşmesi ve 3B ofis çalışıyor | APP-02 - APP-04 | Bekliyor |
 | M2 | İlk görev, bağlantı, yerel devam ve JSON yedeği uçtan uca çalışıyor | APP-05, APP-06.3 | Bekliyor |
 | M3 | Bütün BT bölümleri ortak şirket durumuna bağlandı | APP-07 - APP-12 | Bekliyor |
@@ -78,48 +78,146 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 
 ### APP-01 - Kaynak koruma ve başlangıç envanteri
 
-- [ ] **APP-01.1 - Korunacak kaynakları ve aktarımı kesinleştir.**
-  - [ ] APP-01.1.1 - [Şirket Profili](<01 - Şirket ve Organizasyon/00 - Şirket Profili.md>), [Organizasyon Şeması](<01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>) ve [Birim Kataloğu](<01 - Şirket ve Organizasyon/02 - Birim Kataloğu.md>) ile 44 kişi ve kalıcı kimlikleri doğrula.
-  - [ ] APP-01.1.2 - [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>), [sahne verisi](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/ofis-sahnesi.json>) ve [mevcut prototip](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>) için korunacak/taşınacak parçaları kaydet.
-  - [ ] APP-01.1.3 - Mevcut localStorage kayıt biçimini ve JSON dışa aktarmayı örnek kayıtla belgeleyip geçiş test verisini güvenli biçimde hazırla; kişisel tarayıcı kaydını silme.
-- [ ] **APP-01.2 - Yeni çalışma alanını ve temizlik sınırını hazırla.**
-  - [ ] APP-01.2.1 - Kaynak commit'i geri dönüş noktası olarak kaydet ve yeni uygulama klasörünü belirle; eski prototipin yolunu ilk aşamada değiştirme.
-  - [ ] APP-01.2.2 - Yeniden kullanılacak görsel/kütüphane lisanslarını, belge bağlantılarını ve taşınan dosyaların kaynaklarını çıkar.
-  - [ ] APP-01.2.3 - Eski dosyalar için koru/aktar/sonra kaldır listesi oluştur; silmeyi eşdeğerlik doğrulandıktan sonraki APP-15.2 aşamasına bağla.
+- [x] **APP-01.1 - Korunacak kaynakları ve aktarımı kesinleştir.**
+  - [x] APP-01.1.1 - [Şirket Profili](<01 - Şirket ve Organizasyon/00 - Şirket Profili.md>), [Organizasyon Şeması](<01 - Şirket ve Organizasyon/01 - Organizasyon Şeması.md>) ve [Birim Kataloğu](<01 - Şirket ve Organizasyon/02 - Birim Kataloğu.md>) ile 44 kişi ve kalıcı kimlikleri doğrula.
+  - [x] APP-01.1.2 - [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>), [sahne verisi](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/ofis-sahnesi.json>) ve [mevcut prototip](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>) için korunacak/taşınacak parçaları kaydet.
+  - [x] APP-01.1.3 - Mevcut localStorage kayıt biçimini ve JSON dışa aktarmayı örnek kayıtla belgeleyip geçiş test verisini güvenli biçimde hazırla; kişisel tarayıcı kaydını silme.
+- [x] **APP-01.2 - Yeni çalışma alanını ve temizlik sınırını hazırla.**
+  - [x] APP-01.2.1 - Kaynak commit'i geri dönüş noktası olarak kaydet ve yeni uygulama klasörünü belirle; eski prototipin yolunu ilk aşamada değiştirme.
+  - [x] APP-01.2.2 - Yeniden kullanılacak görsel/kütüphane lisanslarını, belge bağlantılarını ve taşınan dosyaların kaynaklarını çıkar.
+  - [x] APP-01.2.3 - Eski dosyalar için koru/aktar/sonra kaldır listesi oluştur; silmeyi eşdeğerlik doğrulandıktan sonraki APP-15.2 aşamasına bağla.
+
+#### APP-01.1 doğrulama ve aktarım envanteri
+
+08.12.2026 - Başlangıç commit'i `9ff0677`; çalışma ağacı görev başında temizdi. Bu envanter aktarılacak sorumlulukları gösterir; dosya taşıma, yeniden yazma ve kayıt göçü yapılmadı.
+
+| Kaynak | Korunacak bilgi ve aktarım sınırı |
+| --- | --- |
+| Şirket profili, organizasyon şeması ve birim kataloğu | Yetkili şirket/personel/birim kaynağı olarak kalır. Personel listesi veya görev tanımları ikinci belgeye kopyalanmaz. |
+| [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>) ve [sahne verisi](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/ofis-sahnesi.json>) | Oda/masa/kişi/birim kimlikleri ve yerleşim korunur. Sahne verisi 29 oda, 44 isimli masa ve 45 ortak/teknik donatı içerir. |
+| [Sahne üreticisi](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/sahne-olustur.py>) | Kaynak çizim ve belgelerden sahne üretme ilişkisi korunur; bu görevde yeniden çalıştırılıp çıktı değiştirilmedi. |
+| [Giriş sayfası](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>), [görüntüleyici](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/viewer.js>) ve [stiller](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/styles.css>) | Sahne, kamera, seçim ve arama davranışı aktarım referansıdır; yeni rehber kabuğu mevcut DOM düzeninden ayrılarak kurulacak. |
+| [Stüdyo](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/build-studio.js>) | Cihaz yerleştirme/bağlama ile sekiz ağ adımının açıklamaları korunacak; ders içeriği, çizim ve kayıt sorumlulukları ayrılacak. |
+| [Ağ motoru](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/network-engine.js>) | Katalog, topoloji, VLAN/DHCP, paket ve değerlendirme kuralları ağ modülüne aktarılacak. Mevcut örnek değerler yeni BT tasarım kararı sayılmayacak. |
+| [Hizmet katmanları](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/it-layers.js>) | Şematik hizmet gösterimi ve sahne ilişkisi aktarım kaynağıdır; ölçülmüş veya çalışan hizmet sonucu olarak kullanılmaz. |
+| [Markdown işleyici](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/markdown.js>) ve [belge okuyucu](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/belge.html>) | Göreli belge bağlantıları ve kaynak içeriği korunur; statik yayın paketine alınacak içerik ayrıca belirlenir. |
+
+**Şirket/sahne kontrolü:** Organizasyon şeması, katalog, sahne ve bağlı profil dosyaları otomatik karşılaştırıldı. 44 kişinin kimliği/adı/birimi, 24 birimin kodu/adı ve 68 sahne-belge bağlantısı eşleşti; odası bulunmayan masa veya donatı saptanmadı.
+
+**Mevcut kayıt biçimi:** [Stüdyo](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/build-studio.js>) `syscurecorp_network_studio_v2` anahtarına sürüm 2 JSON yazar. Alanlar `version`, `scaleMode`, `rfBand`, `nodes`, `links`, `vlans`, `acls`, `activeFault`, `packetTestCount` ve `lastPacketTestOk` şeklindedir. Rehber adımı `uiState` içinde, Öğren/Uygula fazı görüntüleyicinin belleğindeki `guidePhaseByStep` içinde tutulur; bunlar mevcut kayda yazılmadığından eski kayıttan aynen geri getirilemez. Yeni kayıt sözleşmesinde ikisi de açık alan olmalıdır.
+
+**JSON dışa aktarma:** `exportJson()` dış zarfı `exportedAt`, `studio` ve `evaluation` alanlarını içerir; indirilen dosya adı `syscurecorp-ag-tasarimi.json` olur. Ham localStorage verisi doğrudan durum nesnesidir; dışa aktarılan dosyada bu nesne `studio` altındadır. `evaluation` türetilmiş çıktıdır ve JSON bazı bellek yapılarını tam taşımaz; aktarımda durumdan yeniden hesaplanmalıdır. Mevcut uygulamada JSON içe aktarma bulunmadı.
+
+**Geçiş test verisi:** [Sentetik localStorage v2 örneği](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/test-verileri/localstorage-v2-ornek.json>), mevcut motorun `buildReferenceStarterState(scene, 'guided-demo')` örneğinden üretildi. 20 düğüm, 17 bağlantı, 7 VLAN ve 5 ACL içerir; kişisel tarayıcı kaydı veya onaylanmış hedef ağ tasarımı değildir. Bellek içi depolama ile gerçek `createBuildStudio` yüklemesi ve `exportJson()` çıktısının `studio` alanı bu veriyle birebir karşılaştırıldı; 1 okuma ve 0 depolama yazmasıyla geçti. Gelecekte aktarım testi bu ham nesneyi ve dışa aktarma zarfını ayrı ele almalıdır.
+
+**Sınır:** Kaynak/kimlik ve bellek içi kayıt-dışa aktarma kontrolleri yapıldı. Kişisel browser deposuna erişilmedi; yeni uygulama, IndexedDB, görsel tarayıcı akışı veya gerçek aktarım testi çalıştırılmadı.
+
+#### APP-01.2 çalışma alanı ve koruma sınırları
+
+**Çalışma alanı:** Yeni uygulama depo kökündeki [app](<../app/README.md>) klasöründe geliştirilecek. Bu görevde yalnız klasör ve yönlendirme belgesi oluşturuldu; kaynak kod, paket bildirimi, bağımlılık veya üretim çıktısı eklenmedi. Böylece şirket belgelerinin yolu ve mevcut prototip adresi değişmedi.
+
+**Geri dönüş noktası:** Uygulama kaynaklarının mevcut Git kaydı `9ff0677292ea03ff8af14adeb266ae90705e18a1` olarak kaydedildi. APP-01.1 plan değişikliği ve sentetik test verisi görev başlangıcında çalışma ağacındaydı; bu commit'in parçası oldukları varsayılmadı. Kayıt örneği yerinde ve değişmeden korundu; bu görevde commit/tag veya push yapılmadı.
+
+| Sınıf | Kaynak ve işlem sınırı |
+| --- | --- |
+| Koru | Yetkili şirket/personel/birim belgeleri, [Ofis Yerleşimi](<02 - Ofis ve Fiziksel Yerleşim/Ofis Yerleşimi.md>), [kaynak SVG](<02 - Ofis ve Fiziksel Yerleşim/Tek Katlı Ofis Planı.svg>) ve ona bağlı PNG görselleri kendi konumlarında kalır. Ajan/skill yönergeleri korunur. |
+| Aktar | APP-01.1 envanterindeki görüntüleyici, stüdyo, ağ kuralları, rehber içeriği ve belge okuyucu sorumlulukları ilgili uygulama görevlerinde taşınır. Bu aşamada kaynak dosyalar app içine kopyalanmaz veya taşınmaz. |
+| Türet | Yeni uygulamanın ihtiyaç duyduğu sahne/rehber/yayın verisi yetkili kaynaklardan üretilir. Göreli belge yolları yeni dizinden ayrıca eşlenir; sahne dosyasını kopyalamak bağlantıları otomatik düzeltmez. |
+| Test kaynağı | [Sentetik kayıt](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/test-verileri/localstorage-v2-ornek.json>) güvenli aktarım testi için korunur. Kişisel tarayıcı kaydı test verisi olarak silinmez veya üzerine yazılmaz. |
+| Sonradan kaldırılabilir | Karşılıkları yeni uygulamada doğrulanan prototip giriş/arayüz/kod dosyaları ve kullanılmayan kopyalar yalnız APP-15.2'de adaydır. İçe aktarma, sahne eşdeğerliği, lisans ve bütün referans kontrolleri geçmeden silinmez; aday listesi silme kararı değildir. |
+
+**Kütüphane ve varlık kaynağı:** [Three.js lisansı](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/vendor/three/LICENSE>) MIT bildirimidir; yerel modül başlığı da aynı lisansı ve `170` sürüm işaretini taşır. [OrbitControls](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/vendor/three/addons/controls/OrbitControls.js>) aynı Three.js modülüne bağlıdır. Aktarım sırasında telif/lisans bildirimi korunacak; npm bağımlılığına geçilirse mevcut vendor ancak ilgili kontrollerden sonra kaldırılabilecek. Proje SVG/PNG/JSON varlıkları depo kaynaklarıdır; incelenen uygulama giriş/stil/görüntüleyici/Markdown dosyalarında harici font veya uzaktan varlık URL'si bulunmadı. Depoda bu proje varlıklarına ait ayrı bir lisans bildirimi tespit edilmedi; üçüncü taraf yeni varlık eklenirse kaynağı ve lisansı kaydedilir.
+
+**Belge ve üretim ilişkileri:** [Sahne üreticisi](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/sahne-olustur.py>) kaynak SVG, organizasyon şeması ve birim kataloğunu okur; JSON çıktısını mevcut prototip dizinine yazar. [Prototip girişi](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/index.html>) ofis/kapsam belgelerine ve kaynak SVG'ye bağlanır; sahne de personel/birim belgelerine 68 göreli bağlantı taşır. Statik yayın paketi bu ilişkilerin gereken kısmını APP-14.1'de içermeli; bütün depoyu yayın kökü yapmak gerekmez.
+
+**Silme koşulu:** Kaynağın Git'te erişilebilirliği, yeni uygulamadaki karşılığı, kayıt aktarımı ve güncel import/dosya/bölüm bağlantıları birlikte doğrulanır. Lisans ve kaynak çizimler korunur; bu görevde hiçbir dosya silinmedi.
 
 **Bitiş ölçütü:** Yeni çalışma alanı ve kaynak listesi belli; şirket/ofis verisi ve mevcut kayıtlar kayıpsız korunuyor.
 
-**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** APP-01.1 kaynak ve örnek kayıt kontrolleri yukarıdadır. APP-01.2'yi verifier rolü bağımsız kontrol etti: 16 prototip/test dosyasının SHA-256 değeri değişmedi; şirket/ofis izlenen kaynaklarında fark yok, çalışma alanında yalnız README var. İlgili üç belgedeki 51 göreli bağlantı/bölüm hedefi ve diff biçim kontrolü geçti; kalan bulgu yok. APP-01 iş paketi ve M0 tamamlandı. Kişisel tarayıcı kaydına erişilmedi; uygulama veya tarayıcı çalışma zamanı testi yapılmadı.
 
 ### APP-02 - Yeni proje ve geliştirme kontrolleri
 
-- [ ] **APP-02.1 - Seçilen araçlarla yeni uygulama iskeletini kur.**
-  - [ ] APP-02.1.1 - Paket bildirimi, kilit dosyası ve desteklenen geliştirme ortamını oluştur; kurulum/çalıştırma komutlarını yaz.
-  - [ ] APP-02.1.2 - Arayüz, ortak çekirdek, 3B sahne, rehber, kayıt ve BT modülleri için sorumluluklara göre klasörleri ayır.
-  - [ ] APP-02.1.3 - Giriş ekranını ve yerel geliştirme sunucusunu çalıştır; statik üretim çıktısının da açıldığını kontrol et.
-- [ ] **APP-02.2 - Tekrarlanabilir doğrulama hattını kur.**
-  - [ ] APP-02.2.1 - Tür, lint ve üretim derlemesi komutlarını ekle; temiz kurulumda çalıştır.
-  - [ ] APP-02.2.2 - Simülasyon kuralları için birim, kullanıcı akışı için tarayıcı test altyapısını kur; küçük bir gerçek davranışla doğrula.
-  - [ ] APP-02.2.3 - Bu kontrolleri ücretsiz kota içinde çalışacak CI işine bağla; başarısız kontrolde yayın adımını durdur.
+- [x] **APP-02.1 - Seçilen araçlarla yeni uygulama iskeletini kur.**
+  - [x] APP-02.1.1 - Paket bildirimi, kilit dosyası ve desteklenen geliştirme ortamını oluştur; kurulum/çalıştırma komutlarını yaz.
+  - [x] APP-02.1.2 - Arayüz, ortak çekirdek, 3B sahne, rehber, kayıt ve BT modülleri için sorumluluklara göre klasörleri ayır.
+  - [x] APP-02.1.3 - Giriş ekranını ve yerel geliştirme sunucusunu çalıştır; statik üretim çıktısının da açıldığını kontrol et.
+- [x] **APP-02.2 - Tekrarlanabilir doğrulama hattını kur.**
+  - [x] APP-02.2.1 - Tür, lint ve üretim derlemesi komutlarını ekle; temiz kurulumda çalıştır.
+  - [x] APP-02.2.2 - Simülasyon kuralları için birim, kullanıcı akışı için tarayıcı test altyapısını kur; küçük bir gerçek davranışla doğrula.
+  - [x] APP-02.2.3 - Bu kontrolleri ücretsiz kullanım sınırını koruyan CI işine bağla; doğrulanmış yayın hazırlığı komutunu başarısız kontrolde durdur. Gerçek yayın bağımlılığını APP-14.2.2'de doğrula.
 
 **Bitiş ölçütü:** Temiz kurulumdan aynı statik çıktı üretilebiliyor; tür/lint/test/derleme komutları çalışıyor.
 
-**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+#### APP-02.1 kurulum ve çalışma kanıtı
+
+08.12.2026 - [Uygulama çalışma alanı ve komutları](<../app/README.md>), [paket bildirimi](<../app/package.json>) ve [kilit dosyası](<../app/package-lock.json>) oluşturuldu. Doğrulanan ortam Node.js 26.12.1 ve npm 11.20.0; React 19.3.1, TypeScript 7.0.2 ve Vite 8.4.2 kuruldu. Ürün/teknoloji kararının yetkili kaynağı kapsam belgesidir; bu sürümler yalnız gerçekleştirilen kurulumun kanıtıdır.
+
+- **Tekrarlanabilir kurulum:** `npm ci --offline --cache /private/tmp/syscurecorp-npm-cache --no-audit --no-fund` önceden indirilen paketlerle geçti. npm, macOS için isteğe bağlı fsevents kurulum betiğinin onaylanmadığını bildirdi; kurulum, sunucu ve derlemeyi engellemedi. Temiz önbellekle internetten kurulum ayrıca çalıştırılmadı.
+- **Tür ve üretim:** `npm run build` geçti; TypeScript kontrolünden sonra yalnız HTML/CSS/JavaScript içeren statik `dist` çıktı. Node modülleri ve üretim çıktısı Git dışında tutulur; kullanıcı tarayıcısı için backend oluşturulmadı.
+- **Sorumluluk ayrımı:** Uygulama kabuğu, ortak arayüz, çekirdek, sahne, rehber, kayıt ve BT modüllerinin klasörleri ayrıldı. Kabuk dışındaki klasörler yalnız yer tutucudur; ortak sözleşme veya BT davranışı uygulanmış sayılmaz.
+- **Geliştirme ve üretim gözlemi:** Ana ajan CUA/IAB ile `127.0.0.1:5173` ve `127.0.0.1:4173` adreslerinde giriş başlığını/metnini gördü; boş ekran veya Vite hata katmanı yoktu. İki sayfanın hata/uyarı kayıtları boştu; üretim sayfası yenilenince tekrar açıldı.
+- **Dar ekran ve klavye:** Geliştirme ekranında Tab + Enter ile İçeriğe geç bağlantısı ana içeriğe odaklandı. Üretim ekranında 390 × 844 görünümde metinler okundu ve belge genişliği görünüm genişliğiyle aynıydı; geçici görünüm ayarı geri alındı. Bu kontrol 3B ofis veya bütün tarayıcıların kullanılabilirlik kabulü değildir.
+- **Sınır:** Giriş ekranı iskelettir; Başla/Devam, rehber, 3B ofis, kayıt ve BT modülleri henüz yok. Lint, otomatik test ve CI hattı APP-02.2'de açıktır. Yayın veya hesap yapılandırması yapılmadı.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Verifier, paket/kilit/ortam uyumunu ve klasör ayrımını bağımsız kontrol etti; üretim derlemesini çalıştırdı, kendi geçici tarayıcı sekmesinde geliştirme ve üretim ekranını açtı, hata/uyarı saptamadı. Korunan 16 prototip/test dosyasının SHA-256 değerleri değişmedi. Dört ilgili belgedeki 70 göreli dosya yolu doğrulandı; ana ajan bölüm hedeflerini de kontrol etti. Diff biçim kontrolü geçti; kalan bulgu yok. Temiz kurulumu ana ajan çalıştırdı; verifier ayrıca tekrarlamadı. APP-02.1 kapandı; APP-02.2 kanıtı aşağıdadır.
+
+#### APP-02.2 doğrulama hattı kanıtı
+
+08.12.2026 - Komutlar ve kullanım sınırları [uygulama yönergesinde](<../app/README.md#geliştirme-kontrolleri>); bağımlılık sürümleri [paket bildiriminde](<../app/package.json>) ve [kilit dosyasında](<../app/package-lock.json>) izlenir. Oxlint 1.97.0, Vitest 5.1.2 ve Playwright 1.65.2 kuruldu. Mevcut TypeScript sürümüne destek vermeyen lint eklentisi eklenmedi; tür kontrolü TypeScript'te, lint kontrolü Oxlint'te kaldı.
+
+- **Temiz kurulum ve komutlar:** `npm ci --offline --cache /private/tmp/syscurecorp-npm-cache --no-audit --no-fund` geçti; indirilen npm önbelleği kullanıldı. `npm run verify` tür → lint → birim → statik derleme → tarayıcı sırasını başarıyla tamamladı. fsevents isteğe bağlı kurulum betiği ve terminal renk değişkeni uyarıları kontrolü engellemedi.
+- **Gerçek kural:** [Birim testi](<../app/tests/unit/network-cidr.test.js>) mevcut motoru salt okunur olarak içe aktarır; CIDR'den ağ/yayın/ağ geçidi/havuz hesabı, küçük havuz ve bozuk girdi reddi için 6 kontrol geçti. Bu test yeni ağ modülü değildir; örnek adresler kullanıcıya ait BT tasarım kararı sayılmaz.
+- **Gerçek tarayıcı:** [Chromium testi](<../app/tests/e2e/entry.spec.ts>) statik üretim ekranını açtı, Tab + Enter ile ana içeriğe geçti ve yenileme sonrası tekrar gördü; sayfa/konsol/ağ hatası saptamadı. Ayrı 4273 önizleme sunucusu ve geçici test bağlamı kullanıldı; kişisel tarayıcı kaydına erişilmedi.
+- **Hata kapısı:** Geçici başarısız birim testiyle `npm run build:verified` çıkış kodu 1 verdi; statik derleme ve tarayıcı adımına geçmedi. Deneme dosyası aynı işlemde kaldırıldı; hata bastırma veya boş testte başarı seçeneği eklenmedi.
+- **CI yapılandırması:** [Uygulama kontrolleri](<../.github/workflows/app-checks.yml>) aynı komutu standart Linux'ta, tek iş ve 10 dakika sınırıyla çalıştırır. Genel depo koşulu özel depoda işi başlatmaz; yazma izni, cache/artifact yükleme ve dağıtım adımı yoktur. YAML yerelde ayrıştırıldı. Başarısız adımı yoksayan ayar bulunmaz.
+- **Ücretsiz kullanım dayanağı:** Genel depoda standart GitHub çalıştırıcıları [resmi kullanım belgesine](https://docs.github.com/en/actions/concepts/billing-and-usage) göre ücretsizdir. Özel depo kotasına güvenerek ücret riski alınmaz; depo görünürlüğü değiştirilmedi.
+- **Sınır ve yayın bağımlılığı:** Commit/push ve uzak GitHub işi çalıştırılmadı; hesap kotası/erişimi sınanmadı. Bu görevde hazırlanan CI yapılandırması ile yerelde gözlenen test sonucu ayrıdır. APP-14'te gerçek yayın başarılı `validate` sonucuna ve doğrulanmış derleme komutuna bağlanacak; Cloudflare'ın bağımsız otomatik yayını şimdiden engellenmiş sayılmaz.
+
+**Plan sırası açıklığı:** Bağımsız incelemede APP-02.2.3'ün “yayın adımını durdur” ifadesinin henüz bulunmayan gerçek dağıtımı kapsıyor gibi okunabildiği görüldü. Ölçüt bu aşamadaki doğrulanmış yayın hazırlığı komutuna netleştirildi; gerçek yayın bağımlılığı APP-14.2.2'ye açıkça yazıldı. Uzak CI veya Cloudflare kabulü yapılmış sayılmaz.
+
+**APP-02.2 bağımsız doğrulama:** Verifier nihai `npm run verify` komutunu çalıştırdı; tür/lint, 6 birim testi, statik derleme ve 1 Chromium akışı geçti. Paket/kilit/engine uyumu, korunan 16 kaynak dosyasının SHA-256 değerleri, 78 göreli dosya/bölüm bağlantısı ve diff biçimi geçti. Negatif testin kaydı incelendi; verifier bu denemeyi yeniden çalıştırmadı. İncelenen kapsamda kalan kod bulgusu yok. APP-02.2 ve APP-02 yerel geliştirme kalite kapısı tamamlandı; uzak yürütme ve gerçek yayın kontrolleri APP-14'te açık.
+
 
 ### APP-03 - Ortak şirket ve modül sözleşmesi
 
-- [ ] **APP-03.1 - Tek şirket durumunu ve modül sınırlarını tanımla.**
-  - [ ] APP-03.1.1 - Kişi/oda/masa/cihaz kimliklerini kaynak belgelerle eşleştir; şirket referans verisiyle değişen simülasyon verisini ayır.
-  - [ ] APP-03.1.2 - Ağ, sistem, kimlik, güvenlik, uygulama, veri/yedekleme ve teşhis durumlarını ayrı alanlarda tut; her modülün okuma/yazma sahipliğini yaz.
-  - [ ] APP-03.1.3 - Ortak eylem, sonuç ve değerlendirme sözleşmesini kur; bir modülün başka modülü sıfırlamadığını test et.
-- [ ] **APP-03.2 - Rehber ve kayıt sözleşmesini kur.**
-  - [ ] APP-03.2.1 - Rehber adımına amaç, önkoşul, açıklama, işlem, beklenen sonuç, hata yardımı ve başarı ölçütü alanlarını tanımla.
-  - [ ] APP-03.2.2 - Şirket durumu, rehber adımı/fazı ve kayıt sürümünü birlikte taşıyan veri şemasını ve dönüştürme kurallarını belirle.
-  - [ ] APP-03.2.3 - Ağ erişimi, sunucu hizmeti ve izin kararı arasındaki sınırı uzmanlarla incele; BT tasarım değerleri için kullanıcı karar noktalarını kaydet.
+- [x] **APP-03.1 - Tek şirket durumunu ve modül sınırlarını tanımla.**
+  - [x] APP-03.1.1 - Kişi/oda/masa/cihaz kimliklerini kaynak belgelerle eşleştir; şirket referans verisiyle değişen simülasyon verisini ayır.
+  - [x] APP-03.1.2 - Ağ, sistem, kimlik, güvenlik, uygulama, veri/yedekleme ve teşhis durumlarını ayrı alanlarda tut; her modülün okuma/yazma sahipliğini yaz.
+  - [x] APP-03.1.3 - Ortak eylem, sonuç ve değerlendirme sözleşmesini kur; bir modülün başka modülü sıfırlamadığını test et.
+- [x] **APP-03.2 - Rehber ve kayıt sözleşmesini kur.**
+  - [x] APP-03.2.1 - Rehber adımına amaç, önkoşul, açıklama, işlem, beklenen sonuç, hata yardımı ve başarı ölçütü alanlarını tanımla.
+  - [x] APP-03.2.2 - Şirket durumu, rehber adımı/fazı ve kayıt sürümünü birlikte taşıyan veri şemasını ve dönüştürme kurallarını belirle.
+  - [x] APP-03.2.3 - Ağ erişimi, sunucu hizmeti ve izin kararı arasındaki sınırı uzmanlarla incele; BT tasarım değerleri için kullanıcı karar noktalarını kaydet.
 
 **Bitiş ölçütü:** Ortak tipler ve sınır testleri var; sözleşme örnek modül/adaptör testleriyle arayüzden bağımsız doğrulandı. Bütün gerçek BT modüllerinin tamamlanması bu kapının önkoşulu değildir.
 
-**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+#### APP-03.1 ortak şirket ve modül kanıtı
+
+08.12.2026 - Mimari seçenek, kaynak ilişkileri, okuma/yazma sahipliği ve sınırlar [çekirdek sözleşmesinde](<../app/src/core/README.md>) tutulur. Kişi/birim listeleri ikinci bir belgede elle çoğaltılmadı; IP/VLAN, sunucu veya erişim politikası seçilmedi.
+
+- **Gerçek kaynak eşlemesi:** [Referans üreticisi](<../app/scripts/company-reference.mjs>) organizasyon, birim kataloğu ve sahne dosyasını okuyarak 44 kişi, 24 birim, 29 oda, 44 masa ve 45 donatıyı eşledi. Kimlik/ad/birim uyuşmazlığı, yinelenen kimlik ve eksik ilişki derlemeyi durdurur. Üretilmiş JSON Git dışında tutulur, geliştirme/tür/birim/derleme öncesi yeniden üretilir ve kaynak özetini taşır; yetkili kaynak değildir.
+- **Cihaz sınırı:** Sabit donatı ile kullanıcının eklediği cihaz ayrı tutuldu. [Cihaz sözleşmesi](<../app/src/core/device-reference.ts>) mevcut `uid` değerlerini korur; oda, varsa masa ve kişi ilişkilerini sınar. Korunan sentetik kaydın 20 cihazı bu kontrolden geçti; 5 koridor/oda dışı cihazın mevcut null oda değeri koordinatlı yerleşim olarak korundu. Eksik koordinat ve oda dışı masa çakışması ayrıca reddedildi. Bu kanıt kayıt aktarımı veya çalışan ağ simülasyonu değildir.
+- **Ortak durum ve işlemler:** [Çekirdek](<../app/src/core/company-contract.ts>) yedi BT alanını ayırır; her modülün açık merge işlemi yalnız kendi alanını günceller. Başka modüle ait/desteklenmeyen işlem, geçersiz veya kopyalanamayan veri mevcut durumu değiştirmez. İç modül adaptörleri için sözleşmedir; güvenilmeyen eklenti sandbox'ı veya tamamlanmış BT modeli değildir.
+- **Değerlendirme:** İşlem başarısı öğrenme başarısından ayrıldı. Her değerlendirme kendi şirket/modül revizyon bağlamını taşır; boş/eski/yanlış modül sonucu başarı sayılmaz. Bağımsız incelemenin bulduğu eski bağımlı sonucu yeniden geçerli sayma boşluğu düzeltildi; ağ sonucu yenilenip eski sistem sonucu bırakıldığında başarı oluşmadığı sınandı.
+- **Test kapsamı:** Kaynak uyumu ve bozuk ilişki reddi, yedi hedef modülde diğer altı alanın korunması, payload referansının ayrılması, hatalı işlemde değişmeme, cihaz kimlikleri ve değerlendirme güncelliği test edildi. Arayüz değişmedi ve çekirdek giriş ekranına henüz bağlanmadı.
+- **Geliştirme hattı:** Kaynak üretimi paket komutlarına bağlandı; CI yol filtreleri yetkili kaynak ve örnek kayıt değişikliklerini de kapsar. Yeni bağımlılık, backend veya yayın hizmeti eklenmedi. Uzak CI/yayın bu görevin kanıtı değildir.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Verifier güncel diskte tür/lint ve 4 dosyada 37 birim testini bağımsız çalıştırdı; kaynak eşleme, modül koruma, hatada değişmeme, cihaz ilişkileri ve değerlendirme bağlamı geçti. İnceleme sırasında bulunan değerlendirme ve koridor cihazı temsil sorunları düzeltildi ve tekrar sınandı; kalan bulgu yok. Korunan 16 kaynak dosyasının SHA-256 değerleri değişmedi; Bağımsız kontrolde 88 belge/bölüm bağlantısı ve diff biçimi geçti; ana ajan son plan güncellemesinden sonra 93 bağlantıyı yeniden doğruladı ve son kodla üretim derlemesini de geçirdi. Bağımsız tam hat Chromium testiyle ara kodda geçti; son çekirdek düzeltmeleri sonrası tür/lint/birim ve derleme tekrarlandı, arayüz değişmediği için Chromium yeniden çalıştırılmadı. APP-03.1 kapandı; APP-03.2 kanıtı aşağıdadır. Gerçek BT modülü, kayıt aktarımı veya 3B entegrasyon kabulü yapılmış sayılmaz.
+
+#### APP-03.2 rehber ve birleşik kayıt kanıtı
+
+09.12.2026 - [Rehber ve kayıt sözleşmesi](<../app/src/guide/README.md>) alanların, sürüm kurallarının, uzman sınır incelemesinin ve kullanıcı karar noktalarının açıklamasıdır. Bu görevde gerçek içerik kataloğu, rehber paneli, IndexedDB yazımı veya kayıt aktarımı kurulmadı.
+
+- **Adım sözleşmesi:** [Rehber tipleri](<../app/src/guide/guide-contract.ts>) amaç, önkoşul, açıklama, işlem, beklenen sonuç, yardım ve başarı ölçütünü taşır. Katalog kimlikleri/bağımlılıkları, aktif adım/faz ve tamamlanma geçmişi doğrulanır; bilinmeyen, yinelenen veya önkoşulu eksik adım reddedilir.
+- **Gerçek tamamlanma koşulu:** Başarı, adaptör sonucunun içindeki ölçüt kimliğiyle de eşleşen güncel kanıt ister. `completeGuideStep` yalnız aktif Uygula adımında bu kanıtla geçmişi günceller; düğme/işlem başarısı veya faz değişimi tek başına yeterli değildir. Kaydedilmiş tamamlanma kimlikleri geçmiş bilgisidir, güncel hizmet başarısı için yeniden değerlendirme gerekir.
+- **Tek kayıt adayı:** [Kayıt sözleşmesi](<../app/src/storage/save-contract.ts>) biçim/sürüm 1, katalog revizyonu, şirketin bütün modül durumları ve rehberin adım/faz/geçmiş bilgisini birlikte taşır. Saf fonksiyonlar yalnız ayrılmış aday veya açıklamalı hata döndürür; mevcut duruma ve tarayıcı deposuna yazmaz.
+- **Uyumluluk ve dönüşüm:** Bozuk veri, bilinmeyen sürüm, farklı şirket kaynağı ve farklı rehber revizyonu sessizce uygulanmaz. Eski ham v2 ve dışa aktarma zarfı `legacy-needs-migration` olarak tanınır; gerçek alan eşlemesi APP-06'da yapılacaktır. Eski kayıtta bulunmayan rehber adımı uydurulmaz, özgün kayıt silinmez.
+- **İşlem/kayıt uyumu:** [Ortak JSON denetimi](<../app/src/core/json-value.ts>) hem işlemde hem kayıtta kullanılır. Map/Date/fonksiyon/undefined, sonlu olmayan sayı, döngü ve gizli alan kayıpsızmış gibi kabul edilmez; modül değerlerinin derinliği iki tarafta aynı seviyeden ölçülür. Başarılı JSON işlemleri sonrası kayıt üretimi sınır derinlikleriyle sınandı.
+- **Uzman incelemesi:** Ağ ve sistem uzmanları yetkili BT kapsamını salt okunur inceledi. Ağ yolu, DNS/servis durumu, kimlik/grup, güvenlik izni ve uygulama hazır oluşu ayrı tutuldu. Ağ başarısının servis/izin adımını tamamlamadığı negatif test eklendi. IP/VLAN kararları APP-07, servis/DNS APP-08, grup/izin APP-09'da kullanıcıya bırakıldı; yeni teknik değer seçilmedi.
+- **Kontrol sınırı:** Genel kayıt zarfı ayrıntılı gelecek BT alanlarının semantiğini doğrulamaz; bu iş ilgili adaptörlere aittir. Dosya boyutu/kota, iki sekme, atomik IndexedDB ve JSON içe aktarma arayüzü APP-06'da sınanacaktır. Harici lab, gerçek altyapı veya yayın sonucu iddia edilmez.
+
+**APP-03.2 bağımsız doğrulama:** Verifier nihai diskte tür/lint ve 6 dosyada 81 birim testini bağımsız çalıştırdı. Ölçüt kimliği, JSON işlem/kayıt uyumu ve derinlik sınırı bulguları düzeltildi ve yeniden doğrulandı; kalan bulgu yok. Korunan 16 kaynak dosyası aynı; bağımsız kontrolde 101 belge/bölüm bağlantısı ve diff biçimi geçti, son belge güncellemesi sonrası ana ajan bağlantıları yeniden kontrol etti. Ana ajanın son üretim derlemesi geçti. Ara kodda bağımsız tam hat ve Chromium akışı geçti; son değişiklikler arayüz dışı olduğu için nihai tür/lint/birim/derleme tekrarlandı, tarayıcı tekrarlanmadı. APP-03.2 ve APP-03 iş paketi tamamlandı; M1 ofis aktarımını bekliyor.
 
 ### APP-04 - Mevcut 3B ofisin aktarılması
 
@@ -283,7 +381,7 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
   - [ ] APP-14.1.3 - Backend/API olmadan dosyaların yüklendiğini ağ istekleriyle doğrula; ücretsiz planın güncel dosya/derleme sınırlarına göre paketi kontrol et.
 - [ ] **APP-14.2 - Ücretsiz önizlemeyi doğrula.**
   - [ ] APP-14.2.1 - Kullanıcının Cloudflare erişimini ve Free planı kontrol et; ücretli ürün/ek hizmet açmadan yayın projesini yapılandır.
-  - [ ] APP-14.2.2 - Derleme komutu, çıktı dizini ve yayın dalını ayarla; önizleme adresinde paketi yayımla.
+  - [ ] APP-14.2.2 - Derleme komutu, çıktı dizini ve yayın dalını ayarla; yayını başarılı CI doğrulamasına ve doğrulanmış derleme komutuna bağla, başarısız kontrolde gerçek yayının durduğunu sına; önizleme adresinde paketi yayımla.
   - [ ] APP-14.2.3 - Başla/Devam, arama, görev içi ayar/test, JSON indir/yükle ve tüm modül varlıklarını gerçek önizleme adresinde dene; yerel kaydın farklı adrese kendiliğinden taşınmadığını doğrula.
 
 **Bitiş ölçütü:** Ücretsiz önizleme URL'si ve geçen kontrol kanıtları var; yerel geliştirme sonucu yayın testi yerine geçmiyor.
@@ -312,14 +410,15 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 | BT senaryosu IP/VLAN, servis ve izin değerleri | İlgili yetkili BT belgesi; kullanıcı karar verir | APP-07.1.2, APP-08.1.3, APP-09.1.3 |
 | Eski kayıt biçimi ve yayın origin'i farklılığı | Korunan örnek kayıt ve geçiş testi | APP-01.1.3, APP-06.2, APP-14.2.3 |
 | Hedef ekranlar, temsili cihazlar ve ölçüm bütçesi | Test ölçütleri; sonuçlar bu görevlerde izlenir | APP-04.2, APP-13.2 |
+| Uzak CI çalıştırması ve yayın kapısı | Yerel yapılandırma hazır; GitHub yürütmesi ve gerçek yayın bağımlılığı yayın hazırlığında doğrulanır | APP-14.1, APP-14.2 |
 | Ücretsiz yayın hesabına erişim | Kullanıcının hesabında yayın sırasında doğrulanır | APP-14.2.1 |
 | Dar ekran kullanılabilirliği | Yeni uygulamanın görev akışında doğrulanır | APP-13.2.1 |
 
 ## Aktif devir notu
 
-- **Tarih / Ajan:** 08.12.2026 - Codex.
-- **Mevcut alt görev:** Üç temel alt ajan tanımını projenin görev ve doğrulama ihtiyacına göre geliştirmek.
-- **Son doğrulanan sonuç:** Rol talimatları ve ajan rehberi güncellendi; üç TOML taslağı ayrıştırıldı, model/reasoning/kimlik alanlarının korunduğu kontrol edildi. 124 uygulama görevi açık kaldı; uygulama kodu ve yayın değiştirilmedi.
-- **Statik doğrulama:** Diskteki üç TOML ayrıştırıldı; kimlik/model/reasoning ve ana ajan yapılandırmasının korunması, 37 yerel bağlantı/bölüm hedefi, 124 benzersiz açık görev ve diff biçim kontrolü geçti.
-- **Bekleyen kontrol:** Yeni rol talimatlarıyla gerçek görev/bağımsız doğrulama çalışma zamanı denemesi bu oturumda yapılmadı; statik kontrol bu davranışın kanıtı değildir.
-- **İlk devam adımı:** APP-01.1 ile şirket/ofis kaynak envanterini ve korunacak kayıtları hazırlamak.
+- **Tarih / Ajan:** 09.12.2026 - Codex.
+- **Mevcut alt görev:** APP-03.2 - Rehber ve kayıt sözleşmesini kur; tamamlandı, tek görev sonunda duruldu.
+- **Son doğrulanan sonuç:** Adım/önkoşul/güncel ölçüt kanıtı ve kontrollü tamamlanma geçişi; şirket+rehber tek zarf sürüm 1; bozuk/uyumsuz/eski kayıt için açık hata kuralları hazır. Ağ/sistem uzmanlarının sınır görüşleri ve kullanıcı karar noktaları kaydedildi. Kalıcı kayıt, eski kayıt göçü ve arayüz entegrasyonu yapılmadı.
+- **Son kontrol:** Nihai tür/lint ve 81 birim testi bağımsız geçti; ana ajan son derlemeyi geçirdi. Ara kodda Chromium akışı da geçti, son arayüz dışı düzeltmeler sonrası tekrarlanmadı. 16 korunan kaynak aynı; son belge bağlantıları ve diff biçimi geçerli. 24 kutu tamamlandı, 100 açık; APP-03 kapandı, M1 açık.
+- **Bekleyen kontrol:** APP-03.2 için kalan bulgu yok. Gerçek içerik/panel APP-05, IndexedDB/aktarım APP-06, BT adaptörleri ilgili modül görevlerinde; uzak CI ve gerçek yayın kapısı APP-14'te sınanacak.
+- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-04.1 - Onaylı ofisi yeni uygulamaya taşı görevini ele almak.

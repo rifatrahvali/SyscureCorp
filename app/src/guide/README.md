@@ -1,0 +1,60 @@
+# Rehber ve kayıt sözleşmesi
+
+Bu belge [rehber tiplerinin](<guide-contract.ts>) ve [kayıt sözleşmesinin](<../storage/save-contract.ts>) kullanım sınırlarını açıklar. Şirket/modül tiplerinin kaynağı [ortak çekirdek](<../core/README.md>), görevlerin kaynağı [Çalışma Planı](<../../../00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) belgesidir. Buradaki örnekler test verisidir; yayınlanmış ders kataloğu henüz yoktur.
+
+## Öğren ve Uygula adımı
+
+Her adım kimlik, başlık, ilgili BT modülü, tek öğrenme amacı, önkoşul adımları, kavram açıklaması, uygulanacak işlem, beklenen gözlem, hata yardımı ve `checkId` başarı ölçütünü taşır. Katalog kendi revizyonunu taşır; kimlikleri yinelenemez, önkoşulları bulunmalıdır ve bağımlılık döngüsü olamaz.
+
+`createGuideProgress` doğrulanan katalogdaki ilk önkoşulsuz adımı Öğren fazında başlatır. İlerleme aktif adımı, Öğren/Uygula fazını ve tamamlanmış adımların geçmişini taşır. Bilinmeyen adım, yinelenen tamamlanma kaydı veya tamamlanmamış önkoşulla ilerleme kabul edilmez. Serbestçe derslere göz atma ile aktif görevi yürütmenin arayüz ayrımı APP-05'te kurulacaktır.
+
+`evaluateGuideStep` ilgili adım ve `checkId` ile eşleşen, doğru modüle ait, başarılı ve güncel şirket/modül revizyon bağlamını taşıyan kanıt ister. Ölçüt kimliği yalnız dış etikette değil, adaptörün ürettiği `CheckEvaluation` sonucunda da taşınır; farklı bir kontrolün başarılı sonucu etiketi değiştirilerek kullanılamaz. Bir düğmeye basmak, işlemin `ok` dönmesi veya Uygula fazına geçmek başarı değildir. Kanıt yoksa sonuç başarısızdır. `completeGuideStep` bu kanıtı geçerli aktif adım ve Uygula fazıyla birlikte kontrol ederek tamamlanma geçmişine ekler; başarısız girişte aynı ilerlemeyi geri verir. Önkoşul kontrolü ilerleme doğrulamasında ayrıca yapılır; arayüz tamamla işlemini bu geçişe bağlamalıdır.
+
+Kaydedilen tamamlanmış adım kimlikleri geçmişi taşır; güncel BT hizmetinin hâlâ çalıştığına dair kanıt sayılmaz. Değerlendirme sonuçları kayıt zarfında başarı kaynağı olarak saklanmaz; devam edildiğinde ilgili adaptör güncel şirket durumundan yeniden değerlendirme üretmelidir. Bu adaptörler ve gerçek içerikler ilgili BT görevlerinde geliştirilecektir.
+
+## Birleşik kayıt
+
+[SaveRecord](<../storage/save-contract.ts>) ilk kayıt sürümüdür: biçim işareti ve sürüm, katalog revizyonu, şirket durumu ve rehber ilerlemesi tek zarfı oluşturur. Şirket referans revizyonu ve yedi modülün revizyon/değer alanları birlikte taşınır. Sabit kadro/oda listesi kayda kopyalanmaz; yetkili kaynaklardan türetilen referansla eşlenir.
+
+| Alternatif | Sonuç |
+| --- | --- |
+| Şirket ve ilerlemeyi ayrı kayıtlar halinde tutmak | Birinin yazılıp diğerinin yazılamaması, yanlış adımdan devam etme riski yaratır. |
+| Tek sürümlü şirket/rehber zarfı | Tek aday bütün olarak doğrulanır; gelecekte IndexedDB işlemi ve JSON yedeği aynı yapıyı kullanabilir. |
+
+İkinci yaklaşım seçildi. `createSaveRecord` doğrulanmış ve kaynak nesneden ayrılmış bir aday üretir; `readSaveRecord` bir JSON metnini veya nesneyi mevcut duruma yazmadan kontrol eder. Sonuç `ok` ise aday kullanılabilir; hata durumunda neden kodu döner. Mevcut kaydı değiştirecek işlem bu katmanda bulunmaz.
+
+JSON dışı değerler (Map, Date, fonksiyon, sınıf örneği, undefined, sonlu olmayan sayılar, döngü ve gizli alanlar) sessizce dönüştürülmez. İşlem ve kayıt katmanı aynı JSON denetimini kullanır; modül değerlerindeki derinlik sınırı da aynı seviyeden ölçülür. Böylece kabul edilen bir JSON işlem yalnız zarf katmanları eklendi diye kaydedilemez duruma gelmez. Biçim/sürüm, zorunlu alanlar, modül adları, negatif/kesirli/geçersiz revizyon, şirket/katalog uyumu ve rehber ilişkileri doğrulanır. Modülün `values` içindeki ayrıntılı BT anlamını ilgili adaptör doğrular; bu genel zarf her BT modülünün gelecekteki şemasını peşinen uygulamaz. Dosya boyutu/kota, iki sekme çakışması ve atomik depolama APP-06'da ele alınacaktır.
+
+| Girdi | Davranış |
+| --- | --- |
+| Geçerli mevcut sürüm | Şirket ve rehber korunarak ayrılmış aday döner. |
+| Bozuk/eksik veri | `invalid`; mevcut durum değişmez. |
+| Bilinmeyen kayıt sürümü | `unsupported-version`; otomatik sürüm düşürme yapılmaz. |
+| Farklı şirket kaynağı | `incompatible-reference`; açık kimlik eşlemesi gerekir. |
+| Farklı rehber revizyonu | `incompatible-guide`; açık adım eşlemesi gerekir. |
+| Eski ham localStorage v2 veya dışa aktarmanın studio alanı | `legacy-needs-migration`; yalnız eski biçim tanınır, yeni kayıt olarak kabul edilmez. |
+
+Bu sürümde geçmiş bir birleşik kayıt şeması bulunmadığından uydurma bir sürüm dönüştürücüsü eklenmedi. Sonraki sürüm geçişi kaynak/hedef sürüm için açık, testli dönüştürücü gerektirir. Eski ağ kaydı için gerçek alan eşleme ve IndexedDB aktarımı APP-06'da yapılacak; rehber adımı eski kayıtta bulunmadığı için aktarımda uydurulmayacak. Başarılı yeni kayıt doğrulanana kadar özgün veri korunmalıdır. Bu görevde kişisel tarayıcı kaydı okunmadı veya yazılmadı.
+
+## Ağ, servis ve izin sınırı
+
+Ağ ve sistem uzmanlarının salt okunur incelemesi, [BT hizmet kapsamı](<../../../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) ile aşağıdaki ayrımı doğruladı. Bunlar uygulama sorumluluklarıdır; BT ürün/topoloji/izin değeri seçimi değildir.
+
+| Sonuç | Sorumlu modül ve sınır |
+| --- | --- |
+| Fiziksel bağlantı, IP/DHCP, paket yolu | Ağ; servis açık veya kullanıcı yetkili sonucu üretmez. |
+| Sunucu, DNS ve altyapı servisi durumu | Sistem; ağ yolu, ad çözümleme ve servis kapalı nedenlerini ayırır. |
+| Simülasyon kullanıcısı ve grup üyeliği | Kimlik; gerçek uygulama üyeliği veya dış kimlik sağlayıcısı değildir. |
+| Ağ erişim politikası ve kaynak izni | Güvenlik; bağlantı sonucundan ve grup bilgisinden ayrı izin kararı verir. Ağ motorundaki paket/ACL uygulama ayrıntısı APP-07/APP-09 adaptörlerinde tek sahiplikle bağlanacaktır. |
+| Eğitim uygulamasının hazır/erişilebilir olması | Uygulamalar; ağ, servis ve izin bağımlılıklarını tüketir, diğer modüllere doğrudan yazmaz. |
+| Arızanın hangi katmanda olduğu | Teşhis; gözlem ve yönlendirme üretir, düzeltmeyi ilgili modül işlemi üzerinden yapar. |
+
+Servis veya izin dersinde yalnız başarılı ağ kanıtı kabul edilmez. Dosya servisi altyapısı sistemin, kullanıcıya görünen paylaşım/hizmet davranışı ilgili uygulama adaptörünün, grup ve kaynak izinleri kimlik/güvenliğin sorumluluğudur; aynı kural iki modülde çoğaltılmaz. Bu ayrıntılar APP-03'te gerçek BT motoru uygulanmış sayılmaz.
+
+IP/VLAN ve ağ erişim değerleri APP-07'de, sunucu/servis/DNS kararları APP-08'de, grup/izin/politika beklentileri APP-09'da kullanıcı tarafından seçilecektir. Bilinen onaylı değerler ilgili yetkili belgelerden doğrulanarak kullanılacak; bu sözleşme yeni senaryo değeri atamaz.
+
+## Doğrulama ve devam
+
+[Rehber testleri](<../../tests/unit/guide-contract.test.ts>) adım/önkoşul/faz/kanıt ayrımını, [kayıt testleri](<../../tests/unit/save-contract.test.ts>) JSON gidiş dönüşünü, bozuk/sürümsüz/uyumsuz veri reddini ve mevcut veriyi korumayı sınar. Kanıtlar arayüzden bağımsız bellek testidir; tarayıcıda kalıcı kayıt, gerçek BT labı veya canlı yayın testi değildir.
+
+Sonraki uygulamalar aynı sözleşmeyi kullanarak rehber panelini ve IndexedDB katmanını bağlayacaktır. Birden çok kaydın tutarlılığı, yedekten dönme, eski kaydın gerçek aktarımı ve bozuk içe aktarmanın mevcut kaydı bozmaması ayrıca uçtan uca sınanmalıdır.

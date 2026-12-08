@@ -2,7 +2,9 @@
 
 44 kişilik bir şirketin 3B ofisinde, BT birimlerini adım adım Öğren ve Uygula rehberiyle öğreten tarayıcı uygulaması. Proje amacı, şirket modeli ve seçilen yapı: [Proje Kapsamı](<00 - Kurumsal Yönetim/00 - Proje Kapsamı.md>).
 
-Başlangıçtan ücretsiz web yayınına kadar yapılacak bütün görev ve alt görevler [Uygulama planı ve yapılacaklar listesi](<00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) içinde takip edilir. Yeni uygulama henüz geliştirilmedi; mevcut 3B prototip ve şirket belgeleri kaynak olarak korunur.
+Başlangıçtan ücretsiz web yayınına kadar yapılacak bütün görev ve alt görevler [Uygulama planı ve yapılacaklar listesi](<00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) içinde takip edilir. Yeni uygulamanın başlangıç iskeleti kuruldu; mevcut 3B prototip ve şirket belgeleri kaynak olarak korunur.
+
+Yeni uygulamanın çalışma alanı ve yerelde çalıştırma yönergesi [app](<app/README.md>) klasöründedir. Ofis, rehber, BT modülleri ve yerel kayıt henüz yeni uygulamaya aktarılmadı.
 
 ## Çekirdek belgeler
 

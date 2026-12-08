@@ -1,0 +1,52 @@
+name: Uygulama kontrolleri
+
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - '.github/workflows/app-checks.yml'
+      - '**/network-engine.js'
+      - '00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/**'
+      - '**/ofis-sahnesi.json'
+      - '**/test-verileri/localstorage-v2-ornek.json'
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - '.github/workflows/app-checks.yml'
+      - '**/network-engine.js'
+      - '00 - Kurumsal Yönetim/01 - Şirket ve Organizasyon/**'
+      - '**/ofis-sahnesi.json'
+      - '**/test-verileri/localstorage-v2-ornek.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    # Sıfır bütçe: standart genel depo çalıştırıcısı; özel depoda iş hiç başlamaz.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: app/.node-version
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Tür, lint, birim, derleme ve tarayıcı kontrolü
+        run: npm run verify
+    # Yayın yoktur. APP-14'te eklenecek yayın bu işin başarısına bağlı olmalıdır.
+    # Kota/depolama tüketimini azaltmak için cache veya artifact yüklenmez.

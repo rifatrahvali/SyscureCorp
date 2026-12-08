@@ -1,0 +1,653 @@
+{
+  "version": 2,
+  "scaleMode": "standard",
+  "rfBand": "5ghz",
+  "nodes": [
+    {
+      "uid": "mdf-patch",
+      "modelId": "pas-patch48",
+      "roomId": "room-06",
+      "x": 1874.5,
+      "y": 153.82,
+      "label": "MDF Patch Panel 48P",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      }
+    },
+    {
+      "uid": "sw-access-1",
+      "modelId": "sw-c9200l-48p",
+      "roomId": "room-06",
+      "x": 1874.5,
+      "y": 153.82,
+      "label": "Access-SW-01 (9200L-48P)",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      }
+    },
+    {
+      "uid": "core-1",
+      "modelId": "core-c9500-16x",
+      "roomId": "room-06",
+      "x": 1874.5,
+      "y": 153.82,
+      "label": "Core-SW-01 (9500-16X)",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": true,
+        "natEnabled": false
+      }
+    },
+    {
+      "uid": "fw-1",
+      "modelId": "fw-secure-3105",
+      "roomId": "room-06",
+      "x": 1874.5,
+      "y": 153.82,
+      "label": "NGFW-3105",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": true,
+        "natEnabled": true
+      }
+    },
+    {
+      "uid": "wan-1",
+      "modelId": "wan-isp-ont",
+      "roomId": "room-06",
+      "x": 1874.5,
+      "y": 153.82,
+      "label": "ISP-Metro-WAN",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": true,
+        "natEnabled": false
+      }
+    },
+    {
+      "uid": "ep-p004",
+      "modelId": "ep-cad",
+      "roomId": "room-01",
+      "x": 48.6667,
+      "y": 89.17,
+      "label": "P004 Ayşe Demir",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "deskId": "P004",
+      "slot": "primary",
+      "vlanId": 20
+    },
+    {
+      "uid": "ep-p005",
+      "modelId": "ep-cad",
+      "roomId": "room-01",
+      "x": 160,
+      "y": 89.17,
+      "label": "P005 Ece Yılmaz",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "deskId": "P005",
+      "slot": "primary",
+      "vlanId": 20
+    },
+    {
+      "uid": "ep-p026-voip",
+      "modelId": "ep-voip",
+      "roomId": "room-09",
+      "x": 480,
+      "y": 420.17,
+      "label": "P026 Özge Tekin",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "deskId": "P026",
+      "slot": "voip",
+      "vlanId": 50
+    },
+    {
+      "uid": "ep-p026",
+      "modelId": "ep-desktop",
+      "roomId": "room-09",
+      "x": 447,
+      "y": 415.17,
+      "label": "P026 Özge Tekin",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "deskId": "P026",
+      "slot": "primary",
+      "vlanId": 30
+    },
+    {
+      "uid": "ep-p027",
+      "modelId": "ep-desktop",
+      "roomId": "room-09",
+      "x": 555,
+      "y": 415.17,
+      "label": "P027 Mert Uslu",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "deskId": "P027",
+      "slot": "primary",
+      "vlanId": 30
+    },
+    {
+      "uid": "ep-p028",
+      "modelId": "ep-desktop",
+      "roomId": "room-09",
+      "x": 663,
+      "y": 415.17,
+      "label": "P028 Ceren Ateş",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "deskId": "P028",
+      "slot": "primary",
+      "vlanId": 30
+    },
+    {
+      "uid": "ep-p032",
+      "modelId": "ep-voip",
+      "roomId": "room-20",
+      "x": 1430.5,
+      "y": 610.67,
+      "label": "P032 Pelin Taş",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "deskId": "P032",
+      "slot": "voip",
+      "vlanId": 50
+    },
+    {
+      "uid": "ep-p022",
+      "modelId": "ep-laptop",
+      "roomId": "room-17",
+      "x": 278.1667,
+      "y": 596.17,
+      "label": "P022 Seda Yavuz",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "deskId": "P022",
+      "slot": "secondary",
+      "vlanId": 40
+    },
+    {
+      "uid": "ep-p041",
+      "modelId": "ep-desktop",
+      "roomId": "room-05",
+      "x": 1693,
+      "y": 77.17,
+      "label": "P041 Merve Kılıç",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "deskId": "P041",
+      "slot": "primary",
+      "vlanId": 10
+    },
+    {
+      "uid": "ep-p039-dect",
+      "modelId": "ep-dect",
+      "roomId": "room-14",
+      "x": 1750.5,
+      "y": 420.17,
+      "label": "P039 Dilan Şen",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "deskId": "P039",
+      "slot": "voip",
+      "vlanId": 50
+    },
+    {
+      "uid": "ap-dect-1",
+      "modelId": "ap-dect-base",
+      "roomId": null,
+      "x": 1180,
+      "y": 283,
+      "label": "DECT-Baz-01 (1.9 GHz)",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "vlanId": 50
+    },
+    {
+      "uid": "ep-mfp-1",
+      "modelId": "ep-mfp",
+      "roomId": null,
+      "x": 1005,
+      "y": 283,
+      "label": "Koridor Ortak MFP",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "vlanId": 40
+    },
+    {
+      "uid": "ap-west",
+      "modelId": "ap-c9120",
+      "roomId": null,
+      "x": 520,
+      "y": 495,
+      "label": "AP-Bati (9120AXI)",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "vlanId": 40
+    },
+    {
+      "uid": "ap-east",
+      "modelId": "ap-c9120",
+      "roomId": null,
+      "x": 1320,
+      "y": 495,
+      "label": "AP-Dogu (9120AXI)",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "vlanId": 40
+    },
+    {
+      "uid": "ap-lobby",
+      "modelId": "ap-c9120",
+      "roomId": null,
+      "x": 600,
+      "y": 707,
+      "label": "AP-Giris-Toplanti (9120AXI)",
+      "config": {
+        "stpEnabled": true,
+        "lacpEnabled": false,
+        "svisEnabled": false,
+        "natEnabled": false
+      },
+      "vlanId": 99
+    }
+  ],
+  "links": [
+    {
+      "id": "lnk-patch-sw",
+      "fromUid": "mdf-patch",
+      "toUid": "sw-access-1",
+      "cableType": "cat6a",
+      "mode": "trunk",
+      "vlanId": 10,
+      "allowedVlans": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        99,
+        100
+      ],
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-sw-core",
+      "fromUid": "sw-access-1",
+      "toUid": "core-1",
+      "cableType": "om4",
+      "mode": "trunk",
+      "vlanId": 10,
+      "allowedVlans": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        99,
+        100
+      ],
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-core-fw",
+      "fromUid": "core-1",
+      "toUid": "fw-1",
+      "cableType": "om4",
+      "mode": "trunk",
+      "vlanId": 100,
+      "allowedVlans": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        99,
+        100
+      ],
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-fw-wan",
+      "fromUid": "fw-1",
+      "toUid": "wan-1",
+      "cableType": "cat6a",
+      "mode": "access",
+      "vlanId": 100,
+      "allowedVlans": null,
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-ep-p004",
+      "fromUid": "ep-p004",
+      "toUid": "mdf-patch",
+      "cableType": "cat6a",
+      "mode": "access",
+      "vlanId": 20,
+      "allowedVlans": null,
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-ep-p005",
+      "fromUid": "ep-p005",
+      "toUid": "mdf-patch",
+      "cableType": "cat6a",
+      "mode": "access",
+      "vlanId": 20,
+      "allowedVlans": null,
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-ep-p026-voip",
+      "fromUid": "ep-p026-voip",
+      "toUid": "mdf-patch",
+      "cableType": "cat6",
+      "mode": "access",
+      "vlanId": 30,
+      "allowedVlans": null,
+      "lacpGroup": 0,
+      "voiceVlan": 50
+    },
+    {
+      "id": "lnk-p026-daisy",
+      "fromUid": "ep-p026",
+      "toUid": "ep-p026-voip",
+      "cableType": "cat6",
+      "mode": "access",
+      "vlanId": 30,
+      "allowedVlans": null,
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-ep-p027",
+      "fromUid": "ep-p027",
+      "toUid": "mdf-patch",
+      "cableType": "cat6",
+      "mode": "access",
+      "vlanId": 30,
+      "allowedVlans": null,
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-ep-p028",
+      "fromUid": "ep-p028",
+      "toUid": "mdf-patch",
+      "cableType": "cat6",
+      "mode": "access",
+      "vlanId": 30,
+      "allowedVlans": null,
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-ep-p032",
+      "fromUid": "ep-p032",
+      "toUid": "mdf-patch",
+      "cableType": "cat6",
+      "mode": "access",
+      "vlanId": 50,
+      "allowedVlans": null,
+      "lacpGroup": 0,
+      "voiceVlan": 50
+    },
+    {
+      "id": "lnk-ep-p041",
+      "fromUid": "ep-p041",
+      "toUid": "mdf-patch",
+      "cableType": "cat6",
+      "mode": "access",
+      "vlanId": 10,
+      "allowedVlans": null,
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-dect-1",
+      "fromUid": "ap-dect-1",
+      "toUid": "sw-access-1",
+      "cableType": "cat6",
+      "mode": "access",
+      "vlanId": 50,
+      "allowedVlans": null,
+      "lacpGroup": 0,
+      "voiceVlan": 50
+    },
+    {
+      "id": "lnk-mfp-1",
+      "fromUid": "ep-mfp-1",
+      "toUid": "mdf-patch",
+      "cableType": "cat6",
+      "mode": "access",
+      "vlanId": 40,
+      "allowedVlans": null,
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-ap-west",
+      "fromUid": "ap-west",
+      "toUid": "sw-access-1",
+      "cableType": "cat6a",
+      "mode": "trunk",
+      "vlanId": 40,
+      "allowedVlans": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        99,
+        100
+      ],
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-ap-east",
+      "fromUid": "ap-east",
+      "toUid": "sw-access-1",
+      "cableType": "cat6a",
+      "mode": "trunk",
+      "vlanId": 40,
+      "allowedVlans": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        99,
+        100
+      ],
+      "lacpGroup": 0
+    },
+    {
+      "id": "lnk-ap-lobby",
+      "fromUid": "ap-lobby",
+      "toUid": "sw-access-1",
+      "cableType": "cat6a",
+      "mode": "trunk",
+      "vlanId": 99,
+      "allowedVlans": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        99,
+        100
+      ],
+      "lacpGroup": 0
+    }
+  ],
+  "vlans": [
+    {
+      "id": 10,
+      "name": "BT ve Yönetim",
+      "subnet": "10.10.10.0/28",
+      "gateway": "10.10.10.1",
+      "dhcp": true,
+      "color": "#34677a"
+    },
+    {
+      "id": 20,
+      "name": "Teknik CAD-BIM",
+      "subnet": "10.10.20.0/27",
+      "gateway": "10.10.20.1",
+      "dhcp": true,
+      "color": "#21655e"
+    },
+    {
+      "id": 30,
+      "name": "Finans ve İK",
+      "subnet": "10.10.30.0/28",
+      "gateway": "10.10.30.1",
+      "dhcp": true,
+      "color": "#77643c"
+    },
+    {
+      "id": 40,
+      "name": "Ticari ve Genel Ofis",
+      "subnet": "10.10.40.0/27",
+      "gateway": "10.10.40.1",
+      "dhcp": true,
+      "color": "#45627c"
+    },
+    {
+      "id": 50,
+      "name": "VoIP Ses",
+      "subnet": "10.10.50.0/28",
+      "gateway": "10.10.50.1",
+      "dhcp": true,
+      "color": "#d97706"
+    },
+    {
+      "id": 99,
+      "name": "Misafir Wi-Fi",
+      "subnet": "10.10.99.0/26",
+      "gateway": "10.10.99.1",
+      "dhcp": true,
+      "color": "#6d4aff"
+    },
+    {
+      "id": 100,
+      "name": "Sistem Odası Sunucular",
+      "subnet": "10.10.100.0/28",
+      "gateway": "10.10.100.1",
+      "dhcp": true,
+      "color": "#a45539"
+    }
+  ],
+  "acls": [
+    {
+      "id": "acl-10",
+      "name": "Misafir -> Kurumsal Ic Ag Engeli",
+      "srcVlan": 99,
+      "dstVlan": 30,
+      "protocol": "any",
+      "action": "deny",
+      "enabled": true
+    },
+    {
+      "id": "acl-20",
+      "name": "Misafir -> Sunucular Engeli",
+      "srcVlan": 99,
+      "dstVlan": 100,
+      "protocol": "any",
+      "action": "deny",
+      "enabled": true
+    },
+    {
+      "id": "acl-30",
+      "name": "Ic DNS Sorgu Izni (UDP 53)",
+      "srcVlan": "any",
+      "dstVlan": 100,
+      "protocol": "udp/53",
+      "action": "permit",
+      "enabled": true
+    },
+    {
+      "id": "acl-40",
+      "name": "Kurumsal -> Sunucular HTTPS/SMB",
+      "srcVlan": "any",
+      "dstVlan": 100,
+      "protocol": "any",
+      "action": "permit",
+      "enabled": true
+    },
+    {
+      "id": "acl-50",
+      "name": "Tum VLAN -> Internet (WAN) Cikis",
+      "srcVlan": "any",
+      "dstVlan": "wan",
+      "protocol": "any",
+      "action": "permit",
+      "enabled": true
+    }
+  ],
+  "activeFault": null,
+  "packetTestCount": 0,
+  "lastPacketTestOk": false
+}
