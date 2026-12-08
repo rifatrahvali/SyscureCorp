@@ -505,6 +505,7 @@ export function createItLayersController(THREE, sceneData) {
         const core = new THREE.Mesh(pulseGeo, pulseMat);
         const halo = new THREE.Mesh(new THREE.SphereGeometry(7, 12, 12), pulseHaloMat);
         pulseGroup.add(halo, core);
+        pulseGroup.position.copy(built.curvePath.getPointAt((idx * 0.17) % 1));
         group.add(pulseGroup);
         pulses.push({
           mesh: pulseGroup,
@@ -567,15 +568,29 @@ export function createItLayersController(THREE, sceneData) {
       data: layerData,
       group,
       pulses,
+      emphasisRemaining: 0,
+      emphasisMaterials: [branchMat, trunkMat],
     });
   }
+
+  const motionPreference = typeof window !== 'undefined' ? window.matchMedia?.('(prefers-reduced-motion: reduce)') : null;
 
   return {
     rootGroup,
     layers: computedLayers,
     setLayerVisible(id, visible) {
       const entry = layerMap.get(id);
-      if (entry) entry.group.visible = Boolean(visible);
+      if (entry) {
+        entry.group.visible = Boolean(visible);
+        if (!visible) {
+          entry.emphasisRemaining = 0;
+          entry.emphasisMaterials.forEach((mat, i) => { mat.emissiveIntensity = i ? 0.42 : 0.28; });
+        }
+      }
+    },
+    emphasizeLayer(id, reducedMotion = false) {
+      const entry = layerMap.get(id);
+      if (entry && !reducedMotion) entry.emphasisRemaining = 1.8;
     },
     isLayerVisible(id) {
       return Boolean(layerMap.get(id)?.group.visible);
@@ -584,8 +599,14 @@ export function createItLayersController(THREE, sceneData) {
       return layerMap.get(id)?.data || null;
     },
     update(dt) {
+      const reducedMotion = Boolean(motionPreference?.matches);
       for (const entry of layerMap.values()) {
         if (!entry.group.visible) continue;
+        entry.emphasisRemaining = reducedMotion ? 0 : Math.max(0, entry.emphasisRemaining - dt);
+        const boost = entry.emphasisRemaining > 0 ? 0.65 * entry.emphasisRemaining / 1.8 : 0;
+        entry.emphasisMaterials.forEach((mat, i) => { mat.emissiveIntensity = (i ? 0.42 : 0.28) + boost; });
+        for (const p of entry.pulses) p.mesh.visible = !reducedMotion;
+        if (reducedMotion) continue;
         for (const p of entry.pulses) {
           p.phase = (p.phase + dt * p.speed) % 1;
           const pt = p.curvePath.getPointAt(p.phase);

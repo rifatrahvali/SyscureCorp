@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060"><defs><style>text{font-family:Arial,sans-serif;fill:#243b3b}.muted{fill:#627573}.small{font-size:15px}.body{font-size:18px}.title{font-size:26px;font-weight:700}.bold{font-weight:700}.blue{fill:#1d6fa5}</style></defs>
+<rect x="0" y="0" width="1600" height="1060" fill="#e9efec" stroke="none" rx="0"/>
+<text x="32" y="42" class="title">BT Katmanları / Ekran taslağı</text>
+<text x="1050" y="40" class="small bold">ÖNERİ · 08.12.2026 · Uygulanmadı</text>
+<rect x="24" y="65" width="1552" height="834" fill="#f6f8f5" stroke="#cbd7d1" rx="18"/>
+<rect x="24" y="65" width="1552" height="64" fill="#ffffff" stroke="none" rx="18"/>
+<text x="48" y="105" class="body bold">SYSCURECORP  /  3B Sanal Ofis</text>
+<rect x="1164" y="78" width="166" height="38" fill="#284e49" stroke="#b6c7c3" rx="8"/>
+<text x="1178" y="103" class="small bold" style="fill:#ffffff">BT Katmanları</text>
+<rect x="1344" y="78" width="206" height="38" fill="#ffffff" stroke="#b6c7c3" rx="8"/>
+<text x="1358" y="103" class="small bold">Görünüm ve kamera</text>
+<text x="48" y="163" class="body bold">Ağ ve Bağlantı gösteriliyor</text>
+<text x="48" y="189" class="small muted">Şematik hizmet kapsamı · Henüz kurulu değil</text>
+<rect x="750" y="145" width="350" height="54" fill="#ffffff" stroke="#cad5cf" rx="10"/>
+<text x="769" y="167" class="small bold">Görünüm örneği: genel kadraj</text>
+<text x="769" y="188" class="small muted">Kamera yalnız “Katmanı kadraja al” ile değişir.</text>
+<rect x="60" y="265" width="1020" height="464" fill="#dfe6e0" stroke="#a3b5ad" rx="4"/>
+<rect x="62.0" y="267.0" width="174.5" height="124.52000000000001" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="65.0" y="270.0" width="168.5" height="118.52000000000001" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="240.5" y="267.0" width="215.3" height="124.52000000000001" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="243.5" y="270.0" width="209.3" height="118.52000000000001" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="459.8" y="267.0" width="154.1" height="124.52000000000001" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="462.8" y="270.0" width="148.1" height="118.52000000000001" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="617.9" y="267.0" width="80.15" height="124.52000000000001" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="620.9" y="270.0" width="74.15" height="118.52000000000001" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="702.05" y="267.0" width="276.5" height="124.52000000000001" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="705.05" y="270.0" width="270.5" height="118.52000000000001" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="982.5500000000001" y="267.0" width="95.45" height="124.52000000000001" fill="#e2e7e1" stroke="#a9b7af" rx="2"/>
+<rect x="62.0" y="427.14" width="103.10000000000001" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="65.0" y="430.14" width="97.10000000000001" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="169.10000000000002" y="427.14" width="92.9" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="172.10000000000002" y="430.14" width="86.9" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="266.0" y="427.14" width="169.4" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="269.0" y="430.14" width="163.4" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="439.40000000000003" y="427.14" width="110.75" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="442.40000000000003" y="430.14" width="104.75" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="594.95" y="427.14" width="103.10000000000001" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="597.95" y="430.14" width="97.10000000000001" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="702.05" y="427.14" width="115.85000000000001" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="705.05" y="430.14" width="109.85000000000001" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="821.9" y="427.14" width="82.7" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="824.9" y="430.14" width="76.7" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="908.6" y="427.14" width="69.95" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="911.6" y="430.14" width="63.95" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="982.5500000000001" y="427.14" width="95.45" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="985.5500000000001" y="430.14" width="89.45" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="62.0" y="519.45" width="103.10000000000001" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="65.0" y="522.45" width="97.10000000000001" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="169.10000000000002" y="519.45" width="182.15" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="172.10000000000002" y="522.45" width="176.15" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="355.25" y="519.45" width="194.9" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="358.25" y="522.45" width="188.9" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="594.95" y="519.45" width="121.46000000000001" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="597.95" y="522.45" width="115.46000000000001" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="720.41" y="519.45" width="119.93" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="723.41" y="522.45" width="113.93" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="844.34" y="519.45" width="115.85000000000001" height="88.31" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="847.34" y="522.45" width="109.85000000000001" height="82.31" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="964.19" y="519.45" width="113.81" height="88.31" fill="#e2e7e1" stroke="#a9b7af" rx="2"/>
+<rect x="62.0" y="643.38" width="168.38" height="83.21000000000001" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="65.0" y="646.38" width="162.38" height="77.21000000000001" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="234.38" y="643.38" width="115.85000000000001" height="83.21000000000001" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="237.38" y="646.38" width="109.85000000000001" height="77.21000000000001" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="354.23" y="643.38" width="119.93" height="83.21000000000001" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="357.23" y="646.38" width="113.93" height="77.21000000000001" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="478.16" y="643.38" width="188.27" height="83.21000000000001" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="481.16" y="646.38" width="182.27" height="77.21000000000001" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="670.4300000000001" y="643.38" width="220.4" height="83.21000000000001" fill="#eff7fb" stroke="#a9b7af" rx="2"/>
+<rect x="673.4300000000001" y="646.38" width="214.4" height="77.21000000000001" fill="none" stroke="#a2c8df" rx="2"/>
+<rect x="894.83" y="643.38" width="85.25" height="83.21000000000001" fill="#e2e7e1" stroke="#a9b7af" rx="2"/>
+<rect x="984.08" y="643.38" width="93.92" height="83.21000000000001" fill="#e2e7e1" stroke="#a9b7af" rx="2"/>
+<rect x="97.74000000000001" y="467.725" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="642.165" y="335.38" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="97.74000000000001" y="564.88" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="76.660017" y="301.46500000000003" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="133.44" y="301.46500000000003" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="190.219983" y="301.46500000000003" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="76.660017" y="345.325" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="133.44" y="345.325" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="190.219983" y="345.325" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="253.1625" y="301.46500000000003" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="305.9475" y="301.46500000000003" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="358.7325" y="301.46500000000003" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="411.5175" y="301.46500000000003" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="261.96000000000004" y="345.325" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="332.34000000000003" y="345.325" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="402.72" y="345.325" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="471.06" y="301.46500000000003" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="521.04" y="301.46500000000003" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="571.02" y="301.46500000000003" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="483.555" y="345.325" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="558.5250000000001" y="345.325" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="185.03501699999998" y="560.0350000000001" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="244.365" y="560.0350000000001" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="303.694983" y="560.0350000000001" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="639.87" y="564.88" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="279.81" y="467.725" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="334.89" y="467.725" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="389.97" y="467.725" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="605.955" y="467.725" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="655.425" y="467.725" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="847.44" y="472.57" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="764.565" y="564.88" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="733.71" y="295.345" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="436.89" y="564.88" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="199.74" y="472.57" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="478.96500000000003" y="472.57" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="744.165" y="477.41499999999996" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="1014.465" y="477.41499999999996" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="927.765" y="467.725" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="824.49" y="295.345" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="915.27" y="295.345" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="733.71" y="339.205" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="824.49" y="339.205" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<rect x="915.27" y="339.205" width="31.62" height="21.0834" fill="#d2c8af" stroke="none" rx="2"/>
+<polyline points="149.2,329.3 221.2,329.3 221.2,393.5 221.2,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="149.25" cy="329.26" r="4" fill="#1d6fa5"/>
+<polyline points="348.1,329.3 440.5,329.3 440.5,393.5 440.5,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="348.15" cy="329.26" r="4" fill="#1d6fa5"/>
+<polyline points="536.9,329.3 598.6,329.3 598.6,393.5 598.6,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="536.85" cy="329.26" r="4" fill="#1d6fa5"/>
+<polyline points="658.0,329.3 682.7,329.3 682.7,393.5 682.7,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="657.975" cy="329.26" r="4" fill="#1d6fa5"/>
+<polyline points="840.3,329.3 963.2,329.3 963.2,393.5 963.2,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="840.3000000000001" cy="329.26" r="4" fill="#1d6fa5"/>
+<polyline points="113.6,471.3 149.8,471.3 149.8,425.1 149.8,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="113.55000000000001" cy="471.295" r="4" fill="#1d6fa5"/>
+<polyline points="215.6,471.3 246.7,471.3 246.7,425.1 246.7,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="215.55" cy="471.295" r="4" fill="#1d6fa5"/>
+<polyline points="350.7,471.3 420.1,471.3 420.1,425.1 420.1,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="350.7" cy="471.295" r="4" fill="#1d6fa5"/>
+<polyline points="494.8,471.3 534.8,471.3 534.8,425.1 534.8,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="494.77500000000003" cy="471.295" r="4" fill="#1d6fa5"/>
+<polyline points="646.5,471.3 682.7,471.3 682.7,425.1 682.7,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="646.5" cy="471.295" r="4" fill="#1d6fa5"/>
+<polyline points="760.0,471.3 802.6,471.3 802.6,425.1 802.6,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="759.975" cy="471.295" r="4" fill="#1d6fa5"/>
+<polyline points="863.2,471.3 889.3,471.3 889.3,425.1 889.3,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="863.25" cy="471.295" r="4" fill="#1d6fa5"/>
+<polyline points="943.6,471.3 963.2,471.3 963.2,425.1 963.2,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="943.575" cy="471.295" r="4" fill="#1d6fa5"/>
+<polyline points="1030.3,471.3 1062.7,471.3 1062.7,425.1 1062.7,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="1030.275" cy="471.295" r="4" fill="#1d6fa5"/>
+<polyline points="113.6,563.6 149.8,563.6 149.8,609.8 149.8,619.5 568.5,619.5 568.5,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="113.55000000000001" cy="563.605" r="4" fill="#1d6fa5"/>
+<polyline points="260.2,563.6 335.9,563.6 335.9,609.8 335.9,619.5 568.5,619.5 568.5,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="260.175" cy="563.605" r="4" fill="#1d6fa5"/>
+<polyline points="452.7,563.6 534.8,563.6 534.8,609.8 534.8,619.5 568.5,619.5 568.5,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="452.7" cy="563.605" r="4" fill="#1d6fa5"/>
+<polyline points="655.7,563.6 701.1,563.6 701.1,609.8 701.1,619.5 568.5,619.5 568.5,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="655.6800000000001" cy="563.605" r="4" fill="#1d6fa5"/>
+<polyline points="780.4,563.6 825.0,563.6 825.0,609.8 825.0,619.5 568.5,619.5 568.5,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="780.375" cy="563.605" r="4" fill="#1d6fa5"/>
+<polyline points="902.3,563.6 944.9,563.6 944.9,609.8 944.9,619.5 568.5,619.5 568.5,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="902.265" cy="563.605" r="4" fill="#1d6fa5"/>
+<polyline points="146.2,685.0 215.0,685.0 215.0,641.4 215.0,619.5 568.5,619.5 568.5,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="146.19" cy="684.985" r="4" fill="#1d6fa5"/>
+<polyline points="292.3,685.0 334.9,685.0 334.9,641.4 334.9,619.5 568.5,619.5 568.5,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="292.305" cy="684.985" r="4" fill="#1d6fa5"/>
+<polyline points="414.2,685.0 458.8,685.0 458.8,641.4 458.8,619.5 568.5,619.5 568.5,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="414.195" cy="684.985" r="4" fill="#1d6fa5"/>
+<polyline points="572.3,685.0 562.6,685.0 562.6,641.4 562.6,619.5 568.5,619.5 568.5,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="572.295" cy="684.985" r="4" fill="#1d6fa5"/>
+<polyline points="780.6,685.0 875.5,685.0 875.5,641.4 875.5,619.5 568.5,619.5 568.5,403.2 1064.7,403.2 1064.7,374.6 1029.0,374.6 1029.0,341.5" fill="none" stroke="#1d6fa5" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="780.63" cy="684.985" r="4" fill="#1d6fa5"/>
+<circle cx="274.20000000000005" cy="409.33000000000004" r="12" fill="#eaf5fc" stroke="#1d6fa5" stroke-width="2"/>
+<circle cx="274.20000000000005" cy="409.33000000000004" r="5" fill="#1d6fa5"/>
+<circle cx="572.55" cy="409.33000000000004" r="12" fill="#eaf5fc" stroke="#1d6fa5" stroke-width="2"/>
+<circle cx="572.55" cy="409.33000000000004" r="5" fill="#1d6fa5"/>
+<circle cx="835.2" cy="409.33000000000004" r="12" fill="#eaf5fc" stroke="#1d6fa5" stroke-width="2"/>
+<circle cx="835.2" cy="409.33000000000004" r="5" fill="#1d6fa5"/>
+<circle cx="325.2" cy="625.5699999999999" r="12" fill="#eaf5fc" stroke="#1d6fa5" stroke-width="2"/>
+<circle cx="325.2" cy="625.5699999999999" r="5" fill="#1d6fa5"/>
+<circle cx="753.6" cy="625.5699999999999" r="12" fill="#eaf5fc" stroke="#1d6fa5" stroke-width="2"/>
+<circle cx="753.6" cy="625.5699999999999" r="5" fill="#1d6fa5"/>
+<rect x="1019.0" y="319.5" width="20" height="43" fill="#1d6fa5" stroke="none" rx="3"/>
+<rect x="815" y="225" width="265" height="38" fill="#1d6fa5" stroke="none" rx="8"/>
+<text x="830" y="250" class="small bold" style="fill:#fff">3   Sistem odası / Kabin 1</text>
+<polyline points="1000,263 1028,320" fill="none" stroke="#1d6fa5" stroke-width="2" stroke-linejoin="round"/>
+<rect x="70" y="225" width="282" height="38" fill="#ffffff" stroke="#87b8d6" rx="8"/>
+<text x="85" y="250" class="small bold">1   Oda → koridor → kabin rotası</text>
+<polyline points="210,263 210,325" fill="none" stroke="#1d6fa5" stroke-width="2" stroke-linejoin="round"/>
+<rect x="410" y="739" width="266" height="38" fill="#ffffff" stroke="#87b8d6" rx="8"/>
+<text x="425" y="764" class="small bold">2   Şematik Wi-Fi AP işareti</text>
+<polyline points="510,739 325.2,625.57" fill="none" stroke="#1d6fa5" stroke-width="2" stroke-linejoin="round"/>
+<rect x="48" y="795" width="1052" height="78" fill="#e7f1f8" stroke="#b9d4e6" rx="10"/>
+<text x="68" y="824" class="body bold">Sahnede şimdi: 25 oda rotası + 5 Wi-Fi AP işareti + Kabin 1 hedefi</text>
+<text x="68" y="851" class="small muted">Mavi hat = hizmet kapsamı rotası. AP halkası = konum işareti. Sayılar mevcut sahne verisinden.</text>
+<rect x="1124" y="145" width="432" height="728" fill="#ffffff" stroke="#ccd8d2" rx="12"/>
+<text x="1146" y="180" class="title">BT Katmanları</text>
+<text x="1146" y="206" class="small muted">Bir katmanı açın; ofisteki etkisini görün.</text>
+<text x="1146" y="234" class="small bold">1 katman görünür</text>
+<text x="1390" y="234" class="small blue">Tümünü gizle</text>
+<rect x="1140" y="252" width="400" height="209" fill="#edf6fc" stroke="#1d6fa5" rx="10"/>
+<circle cx="1163" cy="278" r="6" fill="#1d6fa5"/>
+<text x="1180" y="284" class="body bold">1. Ağ ve Bağlantı</text>
+<text x="1452" y="284" class="small bold">AÇIK</text>
+<text x="1158" y="314" class="small">Mavi oda rotaları ve Wi-Fi AP işaretleri</text>
+<text x="1158" y="341" class="small bold">25 oda · 5 AP işareti · Kabin 1</text>
+<rect x="1156" y="357" width="212" height="38" fill="#284e49" stroke="#b6c7c3" rx="8"/>
+<text x="1170" y="382" class="small bold" style="fill:#ffffff">Katmanı kadraja al</text>
+<rect x="1378" y="357" width="146" height="38" fill="#ffffff" stroke="#b6c7c3" rx="8"/>
+<text x="1392" y="382" class="small bold">Ayrıntılar</text>
+<text x="1158" y="425" class="small blue">Yalnız bunu göster</text>
+<text x="1397" y="425" class="small blue">Katmanı gizle</text>
+<rect x="1140" y="475" width="400" height="67" fill="#fafcf9" stroke="#d9e1db" rx="8"/>
+<circle cx="1162" cy="498" r="5" fill="#6d4aff"/>
+<text x="1178" y="504" class="body bold">2. Kimlik ve Sunucu</text>
+<text x="1468" y="503" class="small muted">GİZLİ</text>
+<text x="1158" y="528" class="small muted">Çalışma odaları → Kabin 2</text>
+<rect x="1140" y="552" width="400" height="67" fill="#fafcf9" stroke="#d9e1db" rx="8"/>
+<circle cx="1162" cy="575" r="5" fill="#0e9f6e"/>
+<text x="1178" y="581" class="body bold">3. Son Kullanıcı ve Dosya</text>
+<text x="1468" y="580" class="small muted">GİZLİ</text>
+<text x="1158" y="605" class="small muted">Oda rotaları + ortak yazıcı + CAD/BIM vurgusu</text>
+<rect x="1140" y="629" width="400" height="67" fill="#fafcf9" stroke="#d9e1db" rx="8"/>
+<circle cx="1162" cy="652" r="5" fill="#d97706"/>
+<text x="1178" y="658" class="body bold">4. İş Uygulamaları</text>
+<text x="1468" y="657" class="small muted">GİZLİ</text>
+<text x="1158" y="682" class="small muted">İlgili iş birimlerinin odaları → Kabin 2</text>
+<rect x="1140" y="706" width="400" height="67" fill="#fafcf9" stroke="#d9e1db" rx="8"/>
+<circle cx="1162" cy="729" r="5" fill="#dc2626"/>
+<text x="1178" y="735" class="body bold">5. Yedekleme ve İzleme</text>
+<text x="1468" y="734" class="small muted">GİZLİ</text>
+<text x="1158" y="759" class="small muted">Kritik oda rotaları + kabinler arası köprü</text>
+<text x="1148" y="814" class="small blue">Tümünü göster</text>
+<text x="1148" y="846" class="small muted">Şematik önizleme · Simülasyon ölçümlerinden ayrı</text>
+<text x="32" y="938" class="body bold">Aynı panelin diğer durumları</text>
+<rect x="24" y="957" width="490" height="78" fill="#fff" stroke="#c4d3ca" rx="10"/>
+<text x="42" y="985" class="body bold">Tümü kapalı</text>
+<text x="42" y="1013" class="small muted">“Bir katman açın” · Ofis ve simülasyon korunur.</text>
+<rect x="534" y="957" width="510" height="78" fill="#fff" stroke="#c4d3ca" rx="10"/>
+<text x="552" y="985" class="body bold">Birden fazla açık</text>
+<text x="552" y="1013" class="small muted">Renkler korunur · Son açılan kısa süre vurgulanır.</text>
+<rect x="1064" y="957" width="512" height="78" fill="#fff" stroke="#c4d3ca" rx="10"/>
+<text x="1082" y="985" class="body bold">Paneli kapatıp açma</text>
+<text x="1082" y="1013" class="small muted">Katman görünürlüğü ve mevcut kamera korunur.</text>
+</svg>

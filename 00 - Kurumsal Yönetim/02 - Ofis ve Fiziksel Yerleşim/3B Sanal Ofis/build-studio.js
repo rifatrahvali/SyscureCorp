@@ -201,9 +201,9 @@ export const GUIDED_STEP_META = [
     defaultTool: 'select',
     focusRoomId: 'room-09',
     tab: 'packet',
-    ctaLabel: 'Paket/CLI -> Canlı Paket Testini Başlat →',
-    goalTr: 'Üstten Paket/CLI sekmesine geçip Paket Test alt sekmesinden bir uç cihazdan İnternet (8.8.8.8 - WAN) hedefine Paketi Gönder ▶ yapın; CLI & Arıza alt sekmesinden show komutlarını deneyin.',
-    learnTr: 'Tesisatı kurduktan sonra musluğu açıp suyun gerçekten aktığını test etmek gibi, bir bilgisayardan internete gerçek bir test paketi gönderiyoruz. Paket tüm cihazlardan sorunsuz geçiyorsa ağımız kullanıma hazırdır; CLI ekranından da cihazların iç durumunu okuyabiliriz.',
+    ctaLabel: 'Ağ testi → Canlı Paket Testini Başlat →',
+    goalTr: 'Üstten Ağ testi sekmesine geçip Paket Test alt sekmesinden bir uç cihazdan İnternet (8.8.8.8 - WAN) hedefine Paketi Gönder ▶ yapın; CLI & Arıza alt sekmesinden show komutlarını deneyin.',
+    learnTr: 'Simülasyonda bir uç cihazdan hedefe test paketi gönderin. Paket testi, paketin hedefe ulaşıp ulaşmadığını ve takıldığı adımı gösterir. CLI ile seçili cihazın durumunu ve ayarlarını inceleyebilirsiniz.',
     conceptsTr: [
       { term: 'OSI L1-L7 Paket Testi', desc: 'Bir cihazdan hedefe sanal paket yollayıp kablodan güvenlik duvarına kadar her adımı canlı kontrol eden test.' },
       { term: 'Cisco IOS-XE CLI', desc: 'Ağ cihazlarının iç durumunu komut yazarak doğrudan inceleyebildiğiniz metin yönetim ekranı.' },
