@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Sync Codex agent TOML definitions (.codex/agents/*.toml) to Antigravity
-subagent Markdown definitions (.agents/agents/*.md).
+(.agents/agents/*.md) and OpenCode (.opencode/agents/*.md) definitions.
 
 Usage:
-  python3 .agents/sync_agents.py          # Generate/update .agents/agents/*.md
-  python3 .agents/sync_agents.py --check  # Verify .agents/agents/*.md matches .codex/agents/*.toml
+  python3 .agents/sync_agents.py          # Generate/update .agents/agents/*.md and .opencode/agents/*.md
+  python3 .agents/sync_agents.py --check  # Verify both targets match .codex/agents/*.toml
 """
 
 from __future__ import annotations
@@ -16,6 +16,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CODEX_DIR = ROOT / ".codex" / "agents"
 AGY_DIR = ROOT / ".agents" / "agents"
+OPENCODE_DIR = ROOT / ".opencode" / "agents"
+
+OPENCODE_FAST_MODEL = "opencode/deepseek-v4.1-flash-free"
+OPENCODE_MAIN_MODEL = "opencode/muse-ember-1.1"
 
 READ_ONLY_TOOLS = [
     "read_file",
@@ -148,6 +152,73 @@ def render_agent_md(agent: dict[str, str]) -> str:
     return "\n".join(lines)
 
 
+def render_opencode_agent_md(agent: dict[str, str]) -> str:
+    name = agent["name"].strip()
+    description = agent["description"].strip()
+    instructions = agent["developer_instructions"].strip()
+    model = OPENCODE_FAST_MODEL if name == "explorer" else OPENCODE_MAIN_MODEL
+
+    lines = [
+        "---",
+        f"description: {json.dumps(description, ensure_ascii=False)}",
+        "mode: subagent",
+        f"model: {model}",
+    ]
+    if name in ("explorer", "verifier"):
+        lines.extend(
+            [
+                "permission:",
+                "  edit: deny",
+                "  write: deny",
+            ]
+        )
+    lines.extend(
+        [
+            "---",
+            "",
+            f"<!-- Kaynak: .codex/agents/{name}.toml (python3 .agents/sync_agents.py ile üretilir) -->",
+            "",
+            instructions,
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def verify_target(target_dir: pathlib.Path, label: str, expected: dict[str, str]) -> list[str]:
+    if not target_dir.is_dir():
+        return [f"Hata: {target_dir} klasörü yok ({label})."]
+    actual_files = {p.name for p in target_dir.glob("*.md")}
+    expected_files = set(expected.keys())
+
+    missing = sorted(expected_files - actual_files)
+    extra = sorted(actual_files - expected_files)
+    mismatched = sorted(
+        fname
+        for fname in (expected_files & actual_files)
+        if (target_dir / fname).read_text(encoding="utf-8") != expected[fname]
+    )
+
+    errors: list[str] = []
+    if missing:
+        errors.append(f"Eksik {label} ajanları: {', '.join(missing)}")
+    if extra:
+        errors.append(f"Fazla {label} ajanları: {', '.join(extra)}")
+    if mismatched:
+        errors.append(f"İçeriği güncel olmayan {label} ajanları: {', '.join(mismatched)}")
+    return errors
+
+
+def write_target(target_dir: pathlib.Path, expected: dict[str, str]) -> None:
+    target_dir.mkdir(parents=True, exist_ok=True)
+    for fname, content in expected.items():
+        (target_dir / fname).write_text(content, encoding="utf-8")
+
+    for existing in target_dir.glob("*.md"):
+        if existing.name not in expected:
+            existing.unlink()
+
+
 def main(argv: list[str]) -> int:
     check_only = "--check" in argv
     if not CODEX_DIR.is_dir():
@@ -159,7 +230,8 @@ def main(argv: list[str]) -> int:
         print(f"Hata: {CODEX_DIR} altında .toml dosyası yok.", file=sys.stderr)
         return 1
 
-    expected: dict[str, str] = {}
+    expected_agy: dict[str, str] = {}
+    expected_opencode: dict[str, str] = {}
     for toml_path in toml_files:
         parsed = parse_simple_toml(toml_path.read_text(encoding="utf-8"), toml_path)
         for required in ("name", "description", "developer_instructions"):
@@ -168,45 +240,30 @@ def main(argv: list[str]) -> int:
         name = parsed["name"].strip()
         if name != toml_path.stem:
             raise ValueError(f"{toml_path}: name ({name}) dosya adıyla ({toml_path.stem}) uyuşmuyor")
-        expected[f"{name}.md"] = render_agent_md(parsed)
+        expected_agy[f"{name}.md"] = render_agent_md(parsed)
+        expected_opencode[f"{name}.md"] = render_opencode_agent_md(parsed)
 
     if check_only:
-        if not AGY_DIR.is_dir():
-            print(f"Hata: {AGY_DIR} klasörü yok.", file=sys.stderr)
+        errors = verify_target(AGY_DIR, "Antigravity", expected_agy)
+        errors.extend(verify_target(OPENCODE_DIR, "OpenCode", expected_opencode))
+        if errors:
+            for err in errors:
+                print(err, file=sys.stderr)
             return 1
-        actual_files = {p.name for p in AGY_DIR.glob("*.md")}
-        expected_files = set(expected.keys())
 
-        missing = sorted(expected_files - actual_files)
-        extra = sorted(actual_files - expected_files)
-        mismatched = sorted(
-            fname
-            for fname in (expected_files & actual_files)
-            if (AGY_DIR / fname).read_text(encoding="utf-8") != expected[fname]
+        print(
+            f"OK: {len(expected_agy)} Antigravity ve {len(expected_opencode)} OpenCode alt ajanı "
+            ".codex/agents/*.toml ile tam eşleşiyor."
         )
-
-        if missing or extra or mismatched:
-            if missing:
-                print("Eksik Antigravity ajanları:", ", ".join(missing), file=sys.stderr)
-            if extra:
-                print("Fazla Antigravity ajanları:", ", ".join(extra), file=sys.stderr)
-            if mismatched:
-                print("İçeriği güncel olmayan ajanlar:", ", ".join(mismatched), file=sys.stderr)
-            return 1
-
-        print(f"OK: {len(expected)} Antigravity alt ajanı .codex/agents/*.toml ile tam eşleşiyor.")
         return 0
 
-    AGY_DIR.mkdir(parents=True, exist_ok=True)
-    for fname, content in expected.items():
-        (AGY_DIR / fname).write_text(content, encoding="utf-8")
+    write_target(AGY_DIR, expected_agy)
+    write_target(OPENCODE_DIR, expected_opencode)
 
-    # Remove stale .md files if any
-    for existing in AGY_DIR.glob("*.md"):
-        if existing.name not in expected:
-            existing.unlink()
-
-    print(f"Üretildi: {len(expected)} Antigravity alt ajanı -> {AGY_DIR.relative_to(ROOT)}")
+    print(
+        f"Üretildi: {len(expected_agy)} Antigravity ({AGY_DIR.relative_to(ROOT)}) ve "
+        f"{len(expected_opencode)} OpenCode ({OPENCODE_DIR.relative_to(ROOT)}) alt ajanı"
+    )
     return 0
 
 
