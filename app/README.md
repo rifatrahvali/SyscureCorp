@@ -82,4 +82,4 @@ Uygulama kabuğu ve arayüzden bağımsız ortak şirket çekirdeği hazırdır.
 
 Kimlik eşlemesi, mimari tercih ve modül okuma/yazma sahipliği [çekirdek sözleşmesinde](<src/core/README.md>) açıklanır. `npm run reference:generate` yetkili şirket/sahne kaynaklarını doğrular ve Git dışında tutulan referans verisini üretir. Geliştirme, tür kontrolü, birim testi ve derleme öncesinde bu komut otomatik çalışır; temiz checkout'ta üretilmiş dosya elle hazırlanmaz. Kaynak uyuşmazlığında komut hata verir.
 
-Ortak çekirdeğe ek olarak [rehber ve birleşik kayıt sözleşmesi](<src/guide/README.md>) hazırdır. [3B ofis aktarımı](<src/scene/README.md>) uygulama sahnesi, kamera ve seçimi açıklar. Rehber/kayıt sözleşmeleri henüz arayüze veya kalıcı depolamaya bağlanmadı; IndexedDB ve ayrıntılı BT davranışları sonraki görevlerdedir.
+Ortak çekirdeğe ek olarak [rehber ve birleşik kayıt sözleşmesi](<src/guide/README.md>) hazırdır. [3B ofis aktarımı](<src/scene/README.md>) uygulama sahnesi, kamera ve seçimi açıklar. Rehber/kayıt sözleşmeleri arayüze ve IndexedDB ile kalıcı kayda bağlandı (APP-05/APP-06.1); JSON yedekleme APP-06.2'dedir, ayrıntılı BT davranışları sonraki görevlerdedir.

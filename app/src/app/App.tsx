@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { companyReference, companyReferenceRevision } from '../core/company-reference';
 import { createInitialSimulation } from '../core/company-contract';
 import { OfficeScene } from '../scene/OfficeScene';
@@ -8,6 +8,8 @@ import sceneData from '../scene/generated/office-scene.json';
 import { createGuideProgress, type GuidePhase, type GuideProgress } from '../guide/guide-contract';
 import { orientationCatalog } from '../guide/orientation-catalog';
 import { evaluateOrientationAttempt, type OrientationAttemptAction } from '../guide/orientation-evidence';
+import { loadSave, storeSave } from '../storage/indexeddb-save';
+import { createSaveRecord, type SaveContext } from '../storage/save-contract';
 import { GuidePanel, type GuideAttemptOutcome } from './GuidePanel';
 
 type SceneStatus = 'loading' | 'ready' | 'error' | 'closed';
@@ -21,7 +23,20 @@ const statusText: Record<SceneStatus, string> = {
 
 const phaseLabel: Record<GuidePhase, string> = { learn: 'Öğren', apply: 'Uygula' };
 
-const simulationState = createInitialSimulation(companyReferenceRevision);
+const SAVE_CONTEXT: SaveContext = {
+  reference: companyReference,
+  referenceRevision: companyReferenceRevision,
+  catalog: orientationCatalog,
+};
+
+type SaveStatus = 'loading' | 'none' | 'idle' | 'saving' | 'saved' | 'error' | 'conflict';
+
+const saveStatusText: Partial<Record<SaveStatus, string>> = {
+  saving: 'Kaydediliyor…',
+  saved: 'Kayıt güncel',
+  error: 'Kaydedilemedi',
+  conflict: 'Kayıt çakışması',
+};
 const officeSearchIndex = buildOfficeSearchIndex(sceneData);
 const roomNameById = new Map(
   officeSearchIndex.filter(item => item.entry.kind === 'room').map(item => [item.entry.id, item.entry.name]),
@@ -30,6 +45,12 @@ const roomNameById = new Map(
 export function App() {
   const [entered, setEntered] = useState(false);
   const [guideProgress, setGuideProgress] = useState<GuideProgress | null>(null);
+  const [simulationState, setSimulationState] = useState(() => createInitialSimulation(companyReferenceRevision));
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>('loading');
+  const [saveMessage, setSaveMessage] = useState('');
+  const lastSequenceRef = useRef(0);
+  const hydratedRef = useRef(false);
+  const skipNextSaveRef = useRef(false);
   const [selection, setSelection] = useState<OfficePickEntry | null>(null);
   const [cardOpen, setCardOpen] = useState(false);
   const [sceneOpen, setSceneOpen] = useState(true);
@@ -53,6 +74,80 @@ export function App() {
     : '';
   const stepCompleted = Boolean(activeStep && guideProgress?.completedStepIds.includes(activeStep.id));
   const highlightSearchTool = guideProgress?.phase === 'apply' && !stepCompleted;
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const loaded = await loadSave(SAVE_CONTEXT);
+      if (cancelled) return;
+      if (loaded.status === 'ok') {
+        skipNextSaveRef.current = true;
+        lastSequenceRef.current = loaded.sequence;
+        setSimulationState(loaded.record.company);
+        setGuideProgress(loaded.record.guide);
+        setSaveStatus('idle');
+      } else if (loaded.status === 'none') {
+        setSaveStatus('none');
+      } else {
+        if (loaded.status === 'invalid' && typeof loaded.sequence === 'number') lastSequenceRef.current = loaded.sequence;
+        setSaveStatus('error');
+        setSaveMessage(loaded.status === 'invalid' ? `Kayıtlı ilerleme okunamadı: ${loaded.message}` : loaded.message);
+      }
+      hydratedRef.current = true;
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    if (!hydratedRef.current || !guideProgress) return;
+    if (skipNextSaveRef.current) {
+      skipNextSaveRef.current = false;
+      return;
+    }
+    let cancelled = false;
+    const recordResult = createSaveRecord(simulationState, guideProgress, SAVE_CONTEXT);
+    (async () => {
+      await Promise.resolve();
+      if (cancelled) return;
+      if (!recordResult.ok) {
+        setSaveStatus('error');
+        setSaveMessage(recordResult.message);
+        return;
+      }
+      setSaveStatus('saving');
+      const stored = await storeSave(recordResult.record, lastSequenceRef.current);
+      if (cancelled) return;
+      if (stored.ok) {
+        lastSequenceRef.current = stored.sequence;
+        setSaveStatus('saved');
+        setSaveMessage('');
+      } else {
+        setSaveStatus(stored.conflict ? 'conflict' : 'error');
+        setSaveMessage(stored.message);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [guideProgress, simulationState]);
+
+  const forceSave = async () => {
+    if (!guideProgress) return;
+    const recordResult = createSaveRecord(simulationState, guideProgress, SAVE_CONTEXT);
+    if (!recordResult.ok) {
+      setSaveStatus('error');
+      setSaveMessage(recordResult.message);
+      return;
+    }
+    setSaveStatus('saving');
+    const stored = await storeSave(recordResult.record, lastSequenceRef.current, true);
+    if (stored.ok) {
+      lastSequenceRef.current = stored.sequence;
+      setSaveStatus('saved');
+      setSaveMessage('');
+    } else {
+      setSaveStatus('error');
+      setSaveMessage(stored.message);
+    }
+  };
 
   const clearSelection = () => {
     setSelection(null);
@@ -78,7 +173,7 @@ export function App() {
   };
 
   const startFresh = () => {
-    // Yeni başlangıç bu oturumdaki ilerlemeyi açıkça sıfırlar; kalıcı kayıt APP-06'dadır.
+    // Yeni başlangıç kayıtlı ilerlemeyi açıkça sıfırlar; yeni ilerleme IndexedDB'ye yazılır.
     setAttempt(null);
     setGuideProgress(createGuideProgress(orientationCatalog));
     clearSelection();
@@ -175,6 +270,14 @@ export function App() {
           <section className="entry-panel" aria-label="Giriş">
             <h1>Öğren ve Uygula</h1>
             <p className="intro">{companyReference.people.length} kişilik şirketin 3B ofisinde öğren, uygula ve sonucu gör.</p>
+            {(saveStatus === 'error' || saveStatus === 'conflict') && (
+              <div className="save-banner" role="alert">
+                <p>{saveMessage}</p>
+                {saveStatus === 'conflict' && guideProgress && (
+                  <button type="button" onClick={forceSave}>Bu sekmenin ilerlemesini kaydet</button>
+                )}
+              </div>
+            )}
             {guideProgress && activeStep ? (
               <>
                 <p className="entry-progress">
@@ -185,8 +288,8 @@ export function App() {
                   <button type="button" onClick={startFresh}>İlerlemeyi sıfırlayıp yeniden başla</button>
                 </div>
                 <p className="entry-note">
-                  Yeniden başlama, bu oturumdaki ilerlemeyi sıfırlar. Kalıcı kayıt ve JSON yedekleme APP-06'da bağlanacak;
-                  bu sürüm ilerlemeyi tarayıcıda saklamaz, sayfa yenilenirse başlangıç ekranına dönülür.
+                  Yeniden başlama, kayıtlı ilerlemeyi sıfırlar. İlerleme bu tarayıcıda saklanır; sayfayı yenileseniz
+                  veya tarayıcıyı kapatıp açsanız bile kaldığınız yerden devam edebilirsiniz. JSON yedekleme APP-06.2'de bağlanacak.
                 </p>
               </>
             ) : (
@@ -196,7 +299,8 @@ export function App() {
                   <button type="button" disabled>Kaldığım yerden devam et</button>
                 </div>
                 <p className="entry-note">
-                  Henüz kayıtlı ilerleme yok. Kalıcı kayıt APP-06'da bağlanacak; başlanan ilerleme bu oturumda sürer.
+                  Henüz kayıtlı ilerleme yok. Başladığınızda ilerleme bu tarayıcıda saklanır; sayfayı yenileseniz bile
+                  kaldığınız yerden devam edebilirsiniz. JSON yedekleme APP-06.2'de bağlanacak.
                 </p>
               </>
             )}
@@ -210,9 +314,18 @@ export function App() {
               </div>
               <div className="intro-side">
                 <output className="scene-status">{statusText[sceneStatus]}</output>
+                {saveStatusText[saveStatus] && <output className="save-status">{saveStatusText[saveStatus]}</output>}
                 <button type="button" className="scene-toggle" onClick={exitToEntry}>Başlangıca dön</button>
               </div>
             </div>
+            {(saveStatus === 'error' || saveStatus === 'conflict') && (
+              <div className="save-banner" role="alert">
+                <p>{saveMessage}</p>
+                {saveStatus === 'conflict' && (
+                  <button type="button" onClick={forceSave}>Bu sekmenin ilerlemesini kaydet</button>
+                )}
+              </div>
+            )}
 
             <div className="workspace-layout">
               <GuidePanel

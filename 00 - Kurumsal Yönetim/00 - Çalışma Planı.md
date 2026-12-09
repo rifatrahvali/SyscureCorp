@@ -11,13 +11,13 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 
 ## Şimdiki hedef
 
-**APP-05.2 - Görevden işlemi ve sonucunu yönet** tamamlandı; bağımsız verifier kontrolü geçti ve APP-05 paket kapısı kapandı. Sıradaki görev **APP-06.1 - Birleşik yerel kayıt ve devamı uygula** henüz başlatılmadı.
+**APP-06.1 - Birleşik yerel kayıt ve devamı uygula** yeniden açıldı. 09.12.2026 Codex kontrolünde normal devam akışı geçti; bozuk kaydın üzerine yazılması ve tek sekmede yanlış çakışma bulguları kapanışı engelliyor. APP-06.2 henüz başlatılmadı; önce APP-06.1.3 düzeltilecek.
 
 ## Durum
 
-- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 40'ı tamamlandı (APP-01–APP-05 ana/alt görevleri), 84'ü açıktır.
-- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi, onaylı 3B ofis ile arama/kart/hata durumları, rehber merkezli giriş/panel akışı ve işlem-sonuç kanıtı hazır; M1 tamamlandı, APP-05 paketi kapandı. Rehber ilerlemesi henüz kalıcı kayda bağlı değil (oturum belleğinde); uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
-- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2, APP-05.1 ve APP-05.2'yi güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. OpenCode verifier modeli, kullanıcının onayıyla `sync_agents.py` eşlemesinde hızlı modele (`deepseek-v4.1-flash-free`) alındı; Codex/Antigravity setleri değişmedi.
+- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 42'si tamamlandı, 82'si açıktır. APP-06.1 ana görevi ve APP-06.1.3, Codex yeniden kontrol bulguları nedeniyle açıldı.
+- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi, onaylı 3B ofis ile arama/kart/hata durumları, rehber merkezli giriş/panel akışı, işlem-sonuç kanıtı ve IndexedDB ile normal kalıcı devam akışı hazır; APP-06.1 hata/çakışma düzeltmeleri bekliyor; M1 tamamlandı, APP-05 paketi kapandı. JSON yedek ve eski kayıt göçü APP-06.2'dedir; uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
+- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2, APP-05.1, APP-05.2 ve APP-06.1'i güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. OpenCode verifier modeli, kullanıcının onayıyla `sync_agents.py` eşlemesinde hızlı modele (`deepseek-v4.1-flash-free`) alındı; Codex/Antigravity setleri değişmedi.
 - **Kaynak:** Şirket/ofis belgeleri, sahne verisi ve çalışan prototip yeni uygulamanın aktarım kaynaklarıdır.
 - **Yayın:** Cloudflare hesabı ve ücretsiz plan erişimi kontrol edilmedi. Yayın URL'si, başarılı yapı sürümü ve geri dönüş sürümü henüz yok.
 
@@ -290,8 +290,8 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 ### APP-06 - Yerel kayıt, devam ve yedekleme
 
 - [ ] **APP-06.1 - Birleşik yerel kayıt ve devamı uygula.**
-  - [ ] APP-06.1.1 - IndexedDB kayıt katmanını sürümlü şemayla kur; şirket durumu ve rehber ilerlemesini tutarlı tek kayıt olarak yaz.
-  - [ ] APP-06.1.2 - Sayfa yenileme ve tarayıcıyı yeniden açmada adım/faz/cihaz/bağlantı/ayarların geri geldiğini test et.
+  - [x] APP-06.1.1 - IndexedDB kayıt katmanını sürümlü şemayla kur; şirket durumu ve rehber ilerlemesini tutarlı tek kayıt olarak yaz.
+  - [x] APP-06.1.2 - Sayfa yenileme ve tarayıcıyı yeniden açmada adım/faz/cihaz/bağlantı/ayarların geri geldiğini test et.
   - [ ] APP-06.1.3 - Depolama reddi, kota, kayıt hatası ve iki açık sekme çakışmasını ele al; kullanıcıya kaydedilmedi durumunu göster.
 - [ ] **APP-06.2 - Yedekleme ve eski kayıt geçişini uygula.**
   - [ ] APP-06.2.1 - JSON indir/yükle, dosya boyutu/şema/sürüm/kimlik ilişkisi doğrulaması ve geri dönüş kopyası ekle; geçici alanda doğrulanan kaydı atomik uygula.
@@ -304,7 +304,28 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 
 **Bitiş ölçütü:** İlk görev/cihaz/bağlantı dilimi statik çıktıda çalışıyor; kapatıp açınca aynı durumdan devam ediyor, yedek geri yükleniyor ve bozuk dosya mevcut kaydı bozmuyor. Bu kapı geçmeden bütün BT modüllerini genişletme.
 
-**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Önceki verifier sonucu aşağıda tarihsel kayıt olarak korunur. Codex yeniden kontrolü iki yeni bulgu üretti; APP-06.1 ve APP-06.1.3 yeniden açıldı. APP-06 paket kapısı geçilmedi.
+
+#### APP-06.1 önceki uygulama kanıtı (yeniden kontrol bulguları aşağıda)
+
+09.12.2026 - Ana ajan uyguladı; verifier rolü iki turda bağımsız kontrol etti (giriş metni, bozuk kayıt mesajı ve belge düzeltmeleri yeniden doğrulandı).
+
+- **Kayıt katmanı:** [IndexedDB katmanı](<../app/src/storage/indexeddb-save.ts>) sürümlü tek kaydı sıra numaralı zarfla saklar; yazma öncesi kayıt sözleşmesi doğrulaması zorunludur. Açılışta geçerli kayıt yüklenir, bozuk kayıt uygulanmadan bildirilir; güvenli tam sayı olmayan zarf sırası ayrıca bozuk kayıt olarak ele alınır.
+- **Devam:** İlerleme değişimleri otomatik yazılır ("Kayıt güncel" göstergesi). Sayfa yenileme ve tarayıcıyı yeniden açmada adım/faz/tamamlanma geri gelir; girişte **Kaldığım yerden devam et** etkinleşir. Bu dilimde cihaz/bağlantı durumu henüz üretilmediği için zarf bu alanları ileride taşıyacak yapıda saklanır.
+- **Hata ve çakışma:** Depolama yoksa/bozuksa hata bandı görünür ve sekme yine çalışır; kaydedilemedi durumu gizlenmez. İki sekme çakışmasında eski sıra numarasıyla yazan sekme çakışma bandını alır; sessiz üzerine yazma yoktur, zorla kaydetme ayrı açık eylemdir.
+- **Kontroller:** Ana ajanın son `npm run verify` hattı tür/lint, 98 birim testi ve 12 Chromium testi ile üretim derlemesini geçirdi. Verifier tam hattı, bağımsız tarayıcı akışlarını (kalıcılık, iki sekme, depolama yokluğu, bozuk kayıt ve gerçek tarayıcı yeniden açma) tekrarladı; konsol/sayfa hatası yok, `localStorage` yazılmadı.
+- **Sınır:** Elle bozulmuş zarf durumunda arayüzde onarım düğmesi yoktur; durum açıkça bildirilir ve kayıt değiştirilmez (içe aktarma/geri dönüş yolu APP-06.2'dedir). Kota hatası fiilen doldurularak tetiklenmedi; genel depolama reddi yolu doğrulandı. Yalnız Chromium sınanmıştır.
+
+#### APP-06.1 Codex yeniden kontrolü — 09.12.2026
+
+Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişiklikler incelendi; uygulama kodu değiştirilmedi, commit yapılmadı. Son commit `ff2f9d8` (APP-05.2). Testler kişisel kayıttan ayrı geçici Chromium profillerinde yürütüldü.
+
+- **Normal akış:** `http://127.0.0.1:5173/` üzerinde kullanıcının 1–11 kontrolü geçti: boş giriş, Öğren/Uygula, turuncu görev aracı, kişi kartı, tamamlama, yenileme, devam, Chromium işlemini tamamen kapatıp aynı profille açma, iki sekme çakışması/isteyerek kaydetme ve sıfırlama. `records/current` zarfında `record.guide` ve `record.company` var; `localStorage` boş kaldı. Normal akışta konsol/sayfa hatası gözlenmedi.
+- **Bulgu 1 — bozuk kayıt korunmuyor:** Sıra numarası geçerli, `record` içeriği bozuk bir zarf yüklenince hata gösteriliyor. Ardından **Başla** seçilince ayrı bir üzerine yazma onayı olmadan yeni kayıt yazılıyor; bozuk içerik kayboluyor. [Uygulama](<../app/src/app/App.tsx>) bozuk kaydın sırasını alıyor; [IndexedDB katmanı](<../app/src/storage/indexeddb-save.ts>) yazmadan önce yalnız sıra alanına baktığı için bu kaydı korumuyor. Önceki “bozuk kayıt değiştirilmez” iddiası bu senaryoda geçerli değil.
+- **Bulgu 2 — tek sekmede yanlış çakışma:** Yazma henüz tamamlanmadan Uygula → Öğren değişiminde önceki yazma depoya ulaşabiliyor, ancak iptal edilmiş effect sonucu sıra referansına işlenmiyor; sonraki yazma kendi önceki yazmasını başka sekme sanıyor. Tarayıcıda transaction tamamlanma bildirimi 300 ms geciktirilip ikinci faz değişimi 100 ms sonra yapılarak tek sekmede tekrar üretildi. Kullanıcı “Başka bir sekme…” bandını görüyor, son faz otomatik kaydedilmiyor. Yazmalar sıraya alınmalı ve tamamlanan yazmanın sırası kaybolmamalı.
+- **Güncel otomatik hat:** Tür/lint, 98 birim testi ve üretim derlemesi geçti. İlk Chromium koşusunda 11/12 geçti, bir seçim kartı testi 30 saniye sınırına takıldı. Diğer tarayıcı süreçleri bitince tek başına tekrarlanan `npm run test:e2e` 12/12 geçti (2,1 dakika). Mevcut testler aşağıdaki iki hata senaryosunu kapsamıyor; ek geçici tarayıcı scriptleriyle tekrar üretildiler.
+- **Ek hata kontrolü:** `put` sırasında enjekte edilen `QuotaExceededError` kullanıcıya “Depolama alanı doldu” ve “Kaydedilemedi” olarak gösterildi. Gerçek disk/kota doldurulmadı.
+- **Sınır:** Tarayıcı simülasyonu ve yerel web uygulaması sınandı; kontrollü BT labı veya canlı yayın kontrolü yapılmadı. Cihaz/bağlantı üreten akış APP-06.3'te; bu kontrolde bu alanların gerçek kullanım sonrası geri yüklenmesi kanıtlanmadı. Yalnız Chromium kullanıldı. Geçici script ve ekran görüntüleri depo dışındadır.
 
 ### APP-07 - Ağ ve iletişim modülü
 
@@ -445,6 +466,7 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 
 | Konu | Kararın veya kontrolün yeri | Ele alınacağı görev |
 | --- | --- | --- |
+| APP-06.1 bozuk kayıt koruması ve tek sekmede yanlış çakışma | Yukarıdaki Codex yeniden kontrolü; uygulama ve kayıt katmanı | APP-06.1.3 |
 | BT senaryosu IP/VLAN, servis ve izin değerleri | İlgili yetkili BT belgesi; kullanıcı karar verir | APP-07.1.2, APP-08.1.3, APP-09.1.3 |
 | Eski kayıt biçimi ve yayın origin'i farklılığı | Korunan örnek kayıt ve geçiş testi | APP-01.1.3, APP-06.2, APP-14.2.3 |
 | Hedef ekranlar, temsili cihazlar ve ölçüm bütçesi | Test ölçütleri; sonuçlar bu görevde izlenir | APP-13.2 |
@@ -454,9 +476,9 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 
 ## Aktif devir notu
 
-- **Tarih / Ajan:** 09.12.2026 - OpenCode ana ajanı.
-- **Mevcut alt görev:** APP-05.2 tamamlandı ve kapatıldı; APP-05 paketi kapandı. Tek görev sonunda duruldu.
-- **Son doğrulanan sonuç:** Yapılandır kartı arama aracına odaklanıyor; Sonucu dene yalnız Uygula fazında, kişi/masa seçimi ve görünür kart ile güncel kanıtla tamamlıyor. Öğren fazı, boş seçim, yanlış öğe türü ve kapalı kart tamamlamıyor; her hatada neden ve ilk düzeltme eylemi görünüyor. Sahne aç/kapat ve kart aç/kapat sonrasında adım/faz/tamamlanma korunuyor. İlerleme yalnız oturum belleğinde; kalıcı kayıt APP-06'da bağlanacak.
-- **Son kontrol:** Ana ajanın son `npm run verify` hattı tür/lint, 96 birim testi, 9 Chromium testi ve üretim derlemesini geçirdi; çalışma alanı üretim önizlemesinde görsel olarak gözlendi. Bağımsız verifier ölçütleri geçti; kart kapalıyken başarı metni bulgusu giderildi ve yeniden doğrulandı. 40 kutu tamamlandı, 84 açık; M1 tamamlandı, M2 bekliyor.
-- **Bekleyen kontrol:** APP-05.2 için kapanışı engelleyen bulgu yok. APP-06 kalıcı kayıt ve ilk uçtan uca dilim bekliyor. Görsel performans bütçesi APP-13.2'de ölçülecek.
-- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-06.1 - Birleşik yerel kayıt ve devamı uygula görevini ele almak.
+- **Tarih / Ajan:** 09.12.2026 - Codex ana ajanı.
+- **Mevcut alt görev:** APP-06.1 son commit sonrası yeniden kontrolü; iki bulgu nedeniyle APP-06.1 ve APP-06.1.3 yeniden açıldı. APP-06.2 başlatılmadı.
+- **Son doğrulanan sonuç:** Kullanıcının 1–11 normal akış kontrolü ayrı Chromium profilinde geçti; gerçek tarayıcı işlemi kapatılıp açılınca devam kaydı korundu. İki sekme ve sıfırlama çalıştı; normal akışta konsol/sayfa hatası yok. Enjekte edilen kota hatası görünür bildirildi.
+- **Son kontrol:** Tür/lint, 98 birim testi ve üretim derlemesi geçti. İlk Chromium koşusunda bir süre aşımı oldu; tek başına tekrar edilen `npm run test:e2e` 12/12 geçti (2,1 dakika). Ek iki senaryo mevcut testler dışında yeniden üretildi. Planın 67 dosya bağlantısı ve diff biçim kontrolü geçti. 42 kutu tamamlandı, 82 açık; M1 tamamlandı, M2 bekliyor.
+- **Bekleyen kontrol:** Bozuk içerikli/geçerli sıralı kayıt Başla ile sessizce değiştiriliyor. Devam eden yazmada hızlı faz değişimi tek sekmede yanlış çakışma üretiyor. Düzeltmeler ve hedefli regresyon kanıtı gerekiyor.
+- **İlk devam adımı:** APP-06.1.3 kapsamındaki iki bulguyu düzeltip bozuk kaydın korunmasını ve sıralı yazmayı yeniden doğrulamak. Bu oturumda uygulama kodu değiştirilmedi, commit yapılmadı.
