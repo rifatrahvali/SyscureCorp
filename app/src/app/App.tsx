@@ -1,12 +1,14 @@
 import { useMemo, useRef, useState } from 'react';
-import { companyReference } from '../core/company-reference';
+import { companyReference, companyReferenceRevision } from '../core/company-reference';
+import { createInitialSimulation } from '../core/company-contract';
 import { OfficeScene } from '../scene/OfficeScene';
 import { buildOfficeSearchIndex, searchOfficeItems, type OfficeSearchItem } from '../scene/office-search';
 import type { OfficePickEntry } from '../scene/office-geometry';
 import sceneData from '../scene/generated/office-scene.json';
 import { createGuideProgress, type GuidePhase, type GuideProgress } from '../guide/guide-contract';
 import { orientationCatalog } from '../guide/orientation-catalog';
-import { GuidePanel } from './GuidePanel';
+import { evaluateOrientationAttempt, type OrientationAttemptAction } from '../guide/orientation-evidence';
+import { GuidePanel, type GuideAttemptOutcome } from './GuidePanel';
 
 type SceneStatus = 'loading' | 'ready' | 'error' | 'closed';
 
@@ -19,6 +21,7 @@ const statusText: Record<SceneStatus, string> = {
 
 const phaseLabel: Record<GuidePhase, string> = { learn: 'Öğren', apply: 'Uygula' };
 
+const simulationState = createInitialSimulation(companyReferenceRevision);
 const officeSearchIndex = buildOfficeSearchIndex(sceneData);
 const roomNameById = new Map(
   officeSearchIndex.filter(item => item.entry.kind === 'room').map(item => [item.entry.id, item.entry.name]),
@@ -35,6 +38,8 @@ export function App() {
   const [sceneKey, setSceneKey] = useState(0);
   const [query, setQuery] = useState('');
   const [focusRequest, setFocusRequest] = useState<{ entryId: string; nonce: number } | null>(null);
+  const [attempt, setAttempt] = useState<(GuideAttemptOutcome & { action: OrientationAttemptAction }) | null>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const sceneWrapRef = useRef<HTMLElement>(null);
   const guidePanelRef = useRef<HTMLElement>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -46,6 +51,8 @@ export function App() {
   const activeStepPosition = activeStep
     ? `Adım ${orientationCatalog.steps.findIndex(step => step.id === activeStep.id) + 1} / ${orientationCatalog.steps.length}`
     : '';
+  const stepCompleted = Boolean(activeStep && guideProgress?.completedStepIds.includes(activeStep.id));
+  const highlightSearchTool = guideProgress?.phase === 'apply' && !stepCompleted;
 
   const clearSelection = () => {
     setSelection(null);
@@ -72,6 +79,7 @@ export function App() {
 
   const startFresh = () => {
     // Yeni başlangıç bu oturumdaki ilerlemeyi açıkça sıfırlar; kalıcı kayıt APP-06'dadır.
+    setAttempt(null);
     setGuideProgress(createGuideProgress(orientationCatalog));
     clearSelection();
     setQuery('');
@@ -93,16 +101,52 @@ export function App() {
   };
 
   const changePhase = (phase: GuidePhase) => {
+    setAttempt(null);
     setGuideProgress(progress => (progress ? { ...progress, phase } : progress));
   };
 
+  const focusSearchTool = () => {
+    if (!sceneOpen) {
+      setSceneOpen(true);
+      setSceneStatus('loading');
+    }
+    requestAnimationFrame(() => searchInputRef.current?.focus());
+  };
+
+  const testResult = () => {
+    if (!guideProgress || !activeStep) return;
+    const result = evaluateOrientationAttempt(
+      orientationCatalog,
+      guideProgress,
+      activeStep,
+      simulationState,
+      selection?.kind ?? null,
+      cardOpen,
+    );
+    setGuideProgress(result.progress);
+    setAttempt({
+      status: result.ok ? 'success' : 'failure',
+      reason: result.reason,
+      action: result.action,
+      firstActionLabel: result.action === 'apply-phase' ? 'Uygula fazına geç' : result.action === 'focus-search' ? 'Arama kutusuna odaklan' : result.action === 'open-card' ? 'Seçim kartını aç' : undefined,
+    });
+  };
+
+  const attemptAction = () => {
+    if (attempt?.action === 'apply-phase') changePhase('apply');
+    else if (attempt?.action === 'open-card') setCardOpen(true);
+    else focusSearchTool();
+  };
+
   const handleSceneSelect = (entry: OfficePickEntry) => {
+    setAttempt(null);
     setSelection(entry);
     setCardOpen(true);
   };
 
   const selectFromSearch = (searchItem: OfficeSearchItem) => {
     // Yalnız sahne odağı/seçimi değişir; aktif rehber adımı ve faz korunur, kayıt yazılmaz.
+    setAttempt(null);
     setSelection(searchItem.entry);
     setCardOpen(true);
     setFocusRequest({ entryId: searchItem.entry.id, nonce: Date.now() });
@@ -176,15 +220,21 @@ export function App() {
                 progress={guideProgress}
                 sectionTitle="Başlangıç oryantasyonu"
                 stepPosition={activeStepPosition}
+                completed={stepCompleted}
+                attempt={attempt}
                 onPhaseChange={changePhase}
+                onConfigure={focusSearchTool}
+                onTestResult={testResult}
+                onAttemptAction={attemptAction}
                 panelRef={guidePanelRef}
               />
 
               <div className="scene-column">
                 <div className="scene-tools">
-                  <div className="scene-search">
-                    <label htmlFor="office-search">Kişi, birim veya oda ara</label>
+                  <div className={`scene-search${highlightSearchTool ? ' tool-highlight' : ''}`}>
+                    <label htmlFor="office-search">Kişi, birim veya oda ara{highlightSearchTool ? ' · görev aracı' : ''}</label>
                     <input
+                      ref={searchInputRef}
                       id="office-search"
                       type="search"
                       value={query}

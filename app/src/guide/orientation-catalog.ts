@@ -6,8 +6,9 @@ import type { GuideCatalog } from './guide-contract';
  * Bu adım bir BT dersi değildir ve BT tasarım kararı içermez; APP-04'ün arama,
  * seçim ve kart davranışlarını öğretir. Gerçek BT dersleri ilgili modül
  * görevlerinde (APP-07 ve sonrası) bu kataloğu genişletecek/değiştirecektir.
- * `module` alanı sözleşme gereğidir; bu adımda değerlendirme kanıtı
- * üretilmez, tamamlama bağlantısı APP-05.2'de tasarlanacaktır.
+ * `module` alanı sözleşme gereğidir; APP-05.2 kanıt adaptörü bu adımın
+ * seçim kanıtını bu modülün değerlendirmesi olarak üretir. Gerçek BT
+ * adımları kendi modül kanıtlarını ilgili görevlerde üretecektir.
  */
 export const orientationCatalog: GuideCatalog = {
   revision: 'orientation-1',

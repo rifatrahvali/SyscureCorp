@@ -1,11 +1,22 @@
 import type { GuidePhase, GuideProgress, GuideStep } from '../guide/guide-contract';
 
+export interface GuideAttemptOutcome {
+  readonly status: 'success' | 'failure';
+  readonly reason: string;
+  readonly firstActionLabel?: string;
+}
+
 interface GuidePanelProps {
   step: GuideStep;
   progress: GuideProgress;
   sectionTitle: string;
   stepPosition: string;
+  completed: boolean;
+  attempt: GuideAttemptOutcome | null;
   onPhaseChange: (phase: GuidePhase) => void;
+  onConfigure: () => void;
+  onTestResult: () => void;
+  onAttemptAction: () => void;
   panelRef?: React.Ref<HTMLElement>;
 }
 
@@ -13,9 +24,23 @@ const phaseLabel: Record<GuidePhase, string> = { learn: 'Öğren', apply: 'Uygul
 
 /**
  * Rehber paneli: aktif adımın görevi, beklenen sonucu ve durumu her fazda görünür;
- * Öğren/Uygula içerikleri aynı panelde değişir. Faz değiştirmek tamamlama üretmez.
+ * Öğren/Uygula içerikleri aynı panelde değişir. Yapılandır hedef araca odaklanır,
+ * Sonucu dene yalnız Uygula fazında güncel kanıtla tamamlar; hatada neden ve
+ * ilk düzeltme eylemi gösterilir. Faz veya kart değişimi tamamlama üretmez.
  */
-export function GuidePanel({ step, progress, sectionTitle, stepPosition, onPhaseChange, panelRef }: GuidePanelProps) {
+export function GuidePanel({
+  step,
+  progress,
+  sectionTitle,
+  stepPosition,
+  completed,
+  attempt,
+  onPhaseChange,
+  onConfigure,
+  onTestResult,
+  onAttemptAction,
+  panelRef,
+}: GuidePanelProps) {
   return (
     <section className="guide-panel" id="guide-panel" ref={panelRef} tabIndex={-1} aria-label="Rehber paneli">
       <p className="guide-section">{sectionTitle}</p>
@@ -62,6 +87,35 @@ export function GuidePanel({ step, progress, sectionTitle, stepPosition, onPhase
           </details>
         </div>
       )}
+
+      <div className="guide-task-cards">
+        <section className="guide-card" aria-label="Yapılandır">
+          <h3>Yapılandır</h3>
+          <p>{step.instruction}</p>
+          <button type="button" onClick={onConfigure}>Arama kutusuna odaklan</button>
+        </section>
+
+        <section className="guide-card" aria-label="Sonucu dene">
+          <h3>Sonucu dene</h3>
+          <p>{step.expectedResult}</p>
+          {completed ? (
+            <output className="guide-success">Bu adım tamamlandı.</output>
+          ) : (
+            <button type="button" onClick={onTestResult}>Sonucu dene</button>
+          )}
+          {attempt?.status === 'success' && (
+            <output className="guide-success">{attempt.reason}</output>
+          )}
+          {attempt?.status === 'failure' && !completed && (
+            <div className="guide-attempt-failure" role="alert">
+              <p><strong>Neden:</strong> {attempt.reason}</p>
+              {attempt.firstActionLabel && (
+                <button type="button" onClick={onAttemptAction}>{attempt.firstActionLabel}</button>
+              )}
+            </div>
+          )}
+        </section>
+      </div>
     </section>
   );
 }

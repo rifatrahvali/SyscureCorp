@@ -37,6 +37,15 @@ main { max-width: 1500px; margin: clamp(32px, 6vh, 72px) auto; padding: 0 24px; 
 .guide-phases button[aria-pressed="true"] { background: #173f35; border-color: #173f35; color: #fffdf8; }
 .guide-phase-body p { font-size: 15px; }
 .guide-phase-body summary { cursor: pointer; font-weight: 700; }
+.guide-task-cards { display: grid; gap: 12px; margin-top: 18px; }
+.guide-card { border: 1px solid #d5dcd5; border-radius: 14px; padding: 14px 16px; background: #fbfaf5; }
+.guide-card h3 { margin: 0 0 8px; font-size: 16px; }
+.guide-card p { margin: 0 0 10px; font-size: 14px; }
+.guide-card button { border: 1px solid #9cb5a9; border-radius: 999px; background: #fffdf8; color: #234c49; padding: 7px 14px; cursor: pointer; font: inherit; font-weight: 700; }
+.guide-success { display: block; color: #1f6b4a; font-weight: 700; }
+.guide-attempt-failure { border-top: 1px solid #e5c4b2; margin-top: 12px; padding-top: 10px; color: #7a3418; }
+.guide-attempt-failure p { margin-bottom: 8px; }
+.scene-search.tool-highlight input { border-color: #a45539; box-shadow: 0 0 0 3px rgba(164,85,57,.28); }
 .selection-card { position: absolute; left: 12px; bottom: 12px; z-index: 4; width: min(300px, calc(100% - 24px)); box-shadow: 0 12px 32px rgba(23,63,53,.18); padding: 14px 16px; }
 .selection-card h2 { font-size: 16px; margin: 0 0 8px; }
 .selection-card p { margin: 4px 0; font-size: 14px; line-height: 1.45; }

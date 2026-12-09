@@ -55,3 +55,77 @@ test('Başla çalışma alanını ve rehber panelini açar; fazlar aynı panelde
   await expect(page.getByRole('region', { name: 'Rehber paneli' }).getByRole('button', { name: 'Öğren' })).toHaveAttribute('aria-pressed', 'true');
   expect(errors).toEqual([]);
 });
+
+test('gezmek tamamlamaz: Öğren fazı, boş seçim ve yanlış öğe nedeni gösterir', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Başla', exact: true }).click();
+  await expect(page.getByText('Sahne hazır')).toBeVisible();
+  const panel = page.getByRole('region', { name: 'Rehber paneli' });
+
+  // Öğren fazında kişi seçip denemek tamamlamaz; ilk düzeltme Uygula fazıdır.
+  await page.getByLabel('Kişi, birim veya oda ara').fill('Levent');
+  await page.getByRole('button', { name: /Levent Özer/ }).click();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByRole('alert')).toContainText('Uygula fazına geçin');
+  await expect(panel.getByText(/Tamamlanan adım: 0/)).toBeVisible();
+  await panel.getByRole('button', { name: 'Uygula fazına geç' }).click();
+  await expect(panel.getByRole('button', { name: 'Uygula' })).toHaveAttribute('aria-pressed', 'true');
+
+  // Uygula fazında kişi dışı seçim tamamlamaz; neden ve ilk eylem görünür.
+  await page.getByLabel('Kişi, birim veya oda ara').fill('Sistem odası');
+  await page.getByRole('button', { name: /Sistem odası/ }).click();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByRole('alert')).toContainText('kişi/masa değil');
+  await expect(panel.getByText(/Tamamlanan adım: 0/)).toBeVisible();
+
+  // Seçim temizlenince deneme yine tamamlamaz.
+  await page.getByRole('button', { name: 'Seçim kartını kapat' }).click();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByRole('alert')).toContainText('Henüz bir kişi seçilmedi');
+  await expect(panel.getByText(/Tamamlanan adım: 0/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Uygulada doğru seçim tamamlar; sahne ve kart açma kapama bağlamı korur', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Başla', exact: true }).click();
+  await expect(page.getByText('Sahne hazır')).toBeVisible();
+  const panel = page.getByRole('region', { name: 'Rehber paneli' });
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+
+  // Yapılandır kartı görev aracına odaklanır; araç Uygula fazında öne çıkar.
+  await panel.getByRole('button', { name: 'Arama kutusuna odaklan' }).first().click();
+  await expect(page.getByLabel('Kişi, birim veya oda ara')).toBeFocused();
+
+  const search = page.getByLabel('Kişi, birim veya oda ara');
+  await search.fill('Levent');
+  await page.getByRole('button', { name: /Levent Özer/ }).click();
+  // Kart kapalıyken deneme tamamlamaz; ilk eylem kartı yeniden açar.
+  await page.getByRole('button', { name: 'Göreve dön' }).click();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByRole('alert')).toContainText('kartı kapalı');
+  await expect(panel.getByText(/Tamamlanan adım: 0/)).toBeVisible();
+  await panel.getByRole('button', { name: 'Seçim kartını aç' }).click();
+  await expect(page.getByRole('button', { name: 'Seçim kartını kapat' })).toBeVisible();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByText(/Tamamlanan adım: 1/)).toBeVisible();
+  await expect(panel.getByText('Bu adım tamamlandı.')).toBeVisible();
+
+  // Sahne kapatılıp açılsa da faz ve tamamlanma korunur.
+  await page.getByRole('button', { name: '3B ofisi kapat' }).click();
+  await page.getByRole('button', { name: '3B ofisi aç' }).click();
+  await expect(page.getByText('Sahne hazır')).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Uygula' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel.getByText(/Tamamlanan adım: 1/)).toBeVisible();
+
+  // Girişte de tamamlanan adım bilgisi sürer.
+  await page.getByRole('button', { name: 'Başlangıca dön' }).click();
+  await expect(page.getByText(/Tamamlanan adım: 1/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
