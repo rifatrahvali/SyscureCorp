@@ -8,8 +8,10 @@ import sceneData from '../scene/generated/office-scene.json';
 import { createGuideProgress, type GuidePhase, type GuideProgress } from '../guide/guide-contract';
 import { orientationCatalog } from '../guide/orientation-catalog';
 import { evaluateOrientationAttempt, type OrientationAttemptAction } from '../guide/orientation-evidence';
-import { loadSave, storeSave } from '../storage/indexeddb-save';
-import { createSaveRecord, type SaveContext } from '../storage/save-contract';
+import { loadPreviousSave, loadSave, storeSave } from '../storage/indexeddb-save';
+import { convertLegacyStudio, readLegacyLocalSave, LEGACY_STORAGE_KEY, type LegacySummary } from '../storage/legacy-migration';
+import { parseImportedSaveText, serializeSaveRecord, SAVE_EXPORT_FILENAME } from '../storage/save-transfer';
+import { createSaveRecord, type SaveContext, type SaveRecord } from '../storage/save-contract';
 import { GuidePanel, type GuideAttemptOutcome } from './GuidePanel';
 
 type SceneStatus = 'loading' | 'ready' | 'error' | 'closed';
@@ -37,6 +39,47 @@ const saveStatusText: Partial<Record<SaveStatus, string>> = {
   error: 'Kaydedilemedi',
   conflict: 'Kayıt çakışması',
 };
+interface BackupControlsProps {
+  idPrefix: string;
+  canExport: boolean;
+  hasPreviousBackup: boolean;
+  message: { kind: 'success' | 'error'; text: string } | null;
+  onExport: () => void;
+  onImportFile: (file: File) => void;
+  onRestore: () => void;
+}
+
+function BackupControls({ idPrefix, canExport, hasPreviousBackup, message, onExport, onImportFile, onRestore }: BackupControlsProps) {
+  return (
+    <div className="backup-controls">
+      <h3>Kayıt yedeği</h3>
+      <p className="backup-note">
+        Kayıt bu tarayıcı ve bu adresle sınırlıdır; tarayıcı verisi silinirse kaybolur. Başka cihaza veya profile taşıma JSON yedekle yapılır.
+      </p>
+      <div className="backup-actions">
+        <button type="button" disabled={!canExport} onClick={onExport}>JSON yedek indir</button>
+        <label htmlFor={`${idPrefix}-import`}>JSON yedek yükle</label>
+        <input
+          id={`${idPrefix}-import`}
+          type="file"
+          accept="application/json,.json"
+          className="hidden-input"
+          onChange={event => {
+            const file = event.target.files?.[0];
+            event.target.value = '';
+            if (file) onImportFile(file);
+          }}
+        />
+        {hasPreviousBackup && (
+          <button type="button" onClick={onRestore}>Son yedeği geri yükle</button>
+        )}
+      </div>
+      {message?.kind === 'error' && <p className="backup-message-error" role="alert">{message.text}</p>}
+      {message?.kind === 'success' && <output className="backup-message-success">{message.text}</output>}
+    </div>
+  );
+}
+
 const officeSearchIndex = buildOfficeSearchIndex(sceneData);
 const roomNameById = new Map(
   officeSearchIndex.filter(item => item.entry.kind === 'room').map(item => [item.entry.id, item.entry.name]),
@@ -48,9 +91,15 @@ export function App() {
   const [simulationState, setSimulationState] = useState(() => createInitialSimulation(companyReferenceRevision));
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('loading');
   const [saveMessage, setSaveMessage] = useState('');
+  const [transferMessage, setTransferMessage] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
+  const [legacyOffer, setLegacyOffer] = useState<{ studio: Record<string, unknown>; summary: LegacySummary } | null>(null);
+  const [hasPreviousBackup, setHasPreviousBackup] = useState(false);
+  const [corruptRecord, setCorruptRecord] = useState(false);
   const lastSequenceRef = useRef(0);
   const hydratedRef = useRef(false);
   const skipNextSaveRef = useRef(false);
+  const corruptRecordRef = useRef(false);
+  const saveQueueRef = useRef<Promise<void>>(Promise.resolve());
   const [selection, setSelection] = useState<OfficePickEntry | null>(null);
   const [cardOpen, setCardOpen] = useState(false);
   const [sceneOpen, setSceneOpen] = useState(true);
@@ -88,15 +137,41 @@ export function App() {
         setSaveStatus('idle');
       } else if (loaded.status === 'none') {
         setSaveStatus('none');
+        try {
+          const legacy = readLegacyLocalSave(window.localStorage);
+          if (legacy) setLegacyOffer(legacy);
+        } catch {
+          // Eski kayıt okunamazsa göç önerilmez; mevcut kayıt akışı sürer.
+        }
       } else {
-        if (loaded.status === 'invalid' && typeof loaded.sequence === 'number') lastSequenceRef.current = loaded.sequence;
+        if (loaded.status === 'invalid') {
+          // Bozuk kayıt otomatik yazmayla ezilmez; onarım ayrı açık eylem ister (APP-06.1.3).
+          corruptRecordRef.current = true;
+          setCorruptRecord(true);
+          if (typeof loaded.sequence === 'number') lastSequenceRef.current = loaded.sequence;
+        }
         setSaveStatus('error');
         setSaveMessage(loaded.status === 'invalid' ? `Kayıtlı ilerleme okunamadı: ${loaded.message}` : loaded.message);
       }
+      // Önce hidratasyonu aç: kayıt yükleme render'ı ilk kaydetme atlamasını tüketebilsin.
       hydratedRef.current = true;
+      const previous = await loadPreviousSave(SAVE_CONTEXT);
+      if (!cancelled && previous.status === 'ok') setHasPreviousBackup(true);
     })();
     return () => { cancelled = true; };
   }, []);
+
+  // Yazmalar tek kuyrukta sıraya girer; tamamlanan yazmanın sırası iptal edilmiş
+  // effect'lerde kaybolmaz, tek sekmede yanlış çakışma üretilmez (APP-06.1.3).
+  const enqueueSave = (record: SaveRecord, force = false) => {
+    const task = saveQueueRef.current.then(async () => {
+      const stored = await storeSave(record, lastSequenceRef.current, force);
+      if (stored.ok) lastSequenceRef.current = stored.sequence;
+      return stored;
+    });
+    saveQueueRef.current = task.then(() => undefined, () => undefined);
+    return task;
+  };
 
   useEffect(() => {
     if (!hydratedRef.current || !guideProgress) return;
@@ -104,21 +179,18 @@ export function App() {
       skipNextSaveRef.current = false;
       return;
     }
-    let cancelled = false;
+    if (corruptRecordRef.current) return;
     const recordResult = createSaveRecord(simulationState, guideProgress, SAVE_CONTEXT);
     (async () => {
       await Promise.resolve();
-      if (cancelled) return;
       if (!recordResult.ok) {
         setSaveStatus('error');
         setSaveMessage(recordResult.message);
         return;
       }
       setSaveStatus('saving');
-      const stored = await storeSave(recordResult.record, lastSequenceRef.current);
-      if (cancelled) return;
+      const stored = await enqueueSave(recordResult.record);
       if (stored.ok) {
-        lastSequenceRef.current = stored.sequence;
         setSaveStatus('saved');
         setSaveMessage('');
       } else {
@@ -126,7 +198,6 @@ export function App() {
         setSaveMessage(stored.message);
       }
     })();
-    return () => { cancelled = true; };
   }, [guideProgress, simulationState]);
 
   const forceSave = async () => {
@@ -138,14 +209,143 @@ export function App() {
       return;
     }
     setSaveStatus('saving');
-    const stored = await storeSave(recordResult.record, lastSequenceRef.current, true);
+    const stored = await enqueueSave(recordResult.record, true);
     if (stored.ok) {
-      lastSequenceRef.current = stored.sequence;
+      corruptRecordRef.current = false;
+      setCorruptRecord(false);
       setSaveStatus('saved');
       setSaveMessage('');
     } else {
       setSaveStatus('error');
       setSaveMessage(stored.message);
+    }
+  };
+
+  const repairCorruptRecord = () => {
+    corruptRecordRef.current = false;
+    setCorruptRecord(false);
+    if (guideProgress) {
+      void forceSave();
+      return;
+    }
+    // Girişte ilerleme yok: taze ilerlemeyi force ile yaz (bozuk sıra varyantlarında da onarım çalışsın).
+    const fresh = createGuideProgress(orientationCatalog);
+    skipNextSaveRef.current = true;
+    setGuideProgress(fresh);
+    setEntered(true);
+    void (async () => {
+      const recordResult = createSaveRecord(simulationState, fresh, SAVE_CONTEXT);
+      if (!recordResult.ok) {
+        setSaveStatus('error');
+        setSaveMessage(recordResult.message);
+        return;
+      }
+      const stored = await enqueueSave(recordResult.record, true);
+      if (stored.ok) {
+        setSaveStatus('saved');
+        setSaveMessage('');
+      } else {
+        setSaveStatus('error');
+        setSaveMessage(stored.message);
+      }
+    })();
+  };
+
+  const applyImportedRecord = async (record: SaveRecord, keepBackup: boolean): Promise<boolean> => {
+    await saveQueueRef.current;
+    const stored = await storeSave(record, lastSequenceRef.current, true, keepBackup);
+    if (!stored.ok) {
+      setTransferMessage({ kind: 'error', text: stored.message });
+      return false;
+    }
+    const verify = await loadSave(SAVE_CONTEXT);
+    if (verify.status !== 'ok' || verify.sequence !== stored.sequence) {
+      setTransferMessage({ kind: 'error', text: 'Kayıt yazıldı ancak doğrulanamadı; sayfayı yenileyip kontrol edin.' });
+      return false;
+    }
+    skipNextSaveRef.current = true;
+    lastSequenceRef.current = stored.sequence;
+    corruptRecordRef.current = false;
+    setCorruptRecord(false);
+    setSimulationState(verify.record.company);
+    setGuideProgress(verify.record.guide);
+    setSaveStatus('saved');
+    setSaveMessage('');
+    setAttempt(null);
+    const previous = await loadPreviousSave(SAVE_CONTEXT);
+    setHasPreviousBackup(previous.status === 'ok');
+    return true;
+  };
+
+  const exportBackup = () => {
+    if (!guideProgress) return;
+    const recordResult = createSaveRecord(simulationState, guideProgress, SAVE_CONTEXT);
+    if (!recordResult.ok) {
+      setTransferMessage({ kind: 'error', text: recordResult.message });
+      return;
+    }
+    const blob = new Blob([serializeSaveRecord(recordResult.record)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = SAVE_EXPORT_FILENAME;
+    anchor.click();
+    URL.revokeObjectURL(url);
+    setTransferMessage({ kind: 'success', text: 'Yedek dosyası indirildi.' });
+  };
+
+  const importBackupFile = async (file: File) => {
+    setTransferMessage(null);
+    const text = await file.text();
+    const parsed = parseImportedSaveText(text, file.size, SAVE_CONTEXT);
+    if (parsed.kind === 'error') {
+      setTransferMessage({ kind: 'error', text: parsed.message });
+      return;
+    }
+    if (parsed.kind === 'legacy') {
+      const converted = convertLegacyStudio(parsed.studio, SAVE_CONTEXT);
+      if (!converted.ok) {
+        setTransferMessage({ kind: 'error', text: converted.message });
+        return;
+      }
+      if (await applyImportedRecord(converted.record, true)) {
+        setTransferMessage({ kind: 'success', text: `Eski kayıt aktarıldı: ${converted.summary.nodeCount} cihaz, ${converted.summary.linkCount} bağlantı, ${converted.summary.vlanCount} VLAN.` });
+      }
+      return;
+    }
+    if (await applyImportedRecord(parsed.record, true)) {
+      setTransferMessage({ kind: 'success', text: 'Yedek yüklendi; ilerleme güncellendi.' });
+    }
+  };
+
+  const migrateLegacyOffer = async () => {
+    if (!legacyOffer) return;
+    const converted = convertLegacyStudio(legacyOffer.studio, SAVE_CONTEXT);
+    if (!converted.ok) {
+      setTransferMessage({ kind: 'error', text: converted.message });
+      return;
+    }
+    if (!(await applyImportedRecord(converted.record, false))) return;
+    // Eski kayıt yalnız yeni kayıt yazılıp geri okunarak doğrulandıktan sonra silinir.
+    try {
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+    } catch {
+      // Silme başarısız olsa da yeni kayıt geçerlidir; eski kayıt bir sonraki açılışta yeniden önerilebilir.
+    }
+    setLegacyOffer(null);
+    setTransferMessage({ kind: 'success', text: `Eski kayıt aktarıldı: ${converted.summary.nodeCount} cihaz, ${converted.summary.linkCount} bağlantı, ${converted.summary.vlanCount} VLAN.` });
+  };
+
+  const restorePrevious = async () => {
+    const previous = await loadPreviousSave(SAVE_CONTEXT);
+    if (previous.status !== 'ok') {
+      setHasPreviousBackup(false);
+      setTransferMessage({ kind: 'error', text: 'Geri yüklenecek yedek bulunamadı.' });
+      return;
+    }
+    if (await applyImportedRecord(previous.record, false)) {
+      setHasPreviousBackup(false);
+      setTransferMessage({ kind: 'success', text: 'Önceki kayıt geri yüklendi.' });
     }
   };
 
@@ -273,6 +473,9 @@ export function App() {
             {(saveStatus === 'error' || saveStatus === 'conflict') && (
               <div className="save-banner" role="alert">
                 <p>{saveMessage}</p>
+                {corruptRecord && (
+                  <button type="button" onClick={repairCorruptRecord}>Bozuk kaydı yenisiyle değiştir</button>
+                )}
                 {saveStatus === 'conflict' && guideProgress && (
                   <button type="button" onClick={forceSave}>Bu sekmenin ilerlemesini kaydet</button>
                 )}
@@ -289,7 +492,7 @@ export function App() {
                 </div>
                 <p className="entry-note">
                   Yeniden başlama, kayıtlı ilerlemeyi sıfırlar. İlerleme bu tarayıcıda saklanır; sayfayı yenileseniz
-                  veya tarayıcıyı kapatıp açsanız bile kaldığınız yerden devam edebilirsiniz. JSON yedekleme APP-06.2'de bağlanacak.
+                  veya tarayıcıyı kapatıp açsanız bile kaldığınız yerden devam edebilirsiniz. JSON yedeğini aşağıdan indirebilirsiniz.
                 </p>
               </>
             ) : (
@@ -300,10 +503,32 @@ export function App() {
                 </div>
                 <p className="entry-note">
                   Henüz kayıtlı ilerleme yok. Başladığınızda ilerleme bu tarayıcıda saklanır; sayfayı yenileseniz bile
-                  kaldığınız yerden devam edebilirsiniz. JSON yedekleme APP-06.2'de bağlanacak.
+                  kaldığınız yerden devam edebilirsiniz. Elinizde JSON yedek varsa aşağıdan yükleyebilirsiniz.
                 </p>
               </>
             )}
+            {legacyOffer && (
+              <section className="legacy-panel" aria-label="Eski kayıt aktarımı">
+                <h2>Eski kayıt bulundu</h2>
+                <p>
+                  Eski ağ kaydınızda {legacyOffer.summary.nodeCount} cihaz, {legacyOffer.summary.linkCount} bağlantı ve {legacyOffer.summary.vlanCount} VLAN var.
+                  Aktarırsanız yeni kayda taşınır; eski kayıt, aktarım doğrulanana kadar silinmez.
+                </p>
+                <div className="backup-actions">
+                  <button type="button" className="entry-primary" onClick={migrateLegacyOffer}>Eski kaydı aktar</button>
+                  <button type="button" onClick={() => setLegacyOffer(null)}>Vazgeç</button>
+                </div>
+              </section>
+            )}
+            <BackupControls
+              idPrefix="entry"
+              canExport={guideProgress !== null}
+              hasPreviousBackup={hasPreviousBackup}
+              message={transferMessage}
+              onExport={exportBackup}
+              onImportFile={file => { void importBackupFile(file); }}
+              onRestore={() => { void restorePrevious(); }}
+            />
           </section>
         ) : guideProgress && activeStep ? (
           <>
@@ -321,11 +546,23 @@ export function App() {
             {(saveStatus === 'error' || saveStatus === 'conflict') && (
               <div className="save-banner" role="alert">
                 <p>{saveMessage}</p>
+                {corruptRecord && (
+                  <button type="button" onClick={repairCorruptRecord}>Bozuk kaydı yenisiyle değiştir</button>
+                )}
                 {saveStatus === 'conflict' && (
                   <button type="button" onClick={forceSave}>Bu sekmenin ilerlemesini kaydet</button>
                 )}
               </div>
             )}
+            <BackupControls
+              idPrefix="workspace"
+              canExport={guideProgress !== null}
+              hasPreviousBackup={hasPreviousBackup}
+              message={transferMessage}
+              onExport={exportBackup}
+              onImportFile={file => { void importBackupFile(file); }}
+              onRestore={() => { void restorePrevious(); }}
+            />
 
             <div className="workspace-layout">
               <GuidePanel

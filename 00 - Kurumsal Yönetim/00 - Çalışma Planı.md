@@ -11,13 +11,13 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 
 ## Şimdiki hedef
 
-**APP-06.1 - Birleşik yerel kayıt ve devamı uygula** yeniden açıldı. 09.12.2026 Codex kontrolünde normal devam akışı geçti; bozuk kaydın üzerine yazılması ve tek sekmede yanlış çakışma bulguları kapanışı engelliyor. APP-06.2 henüz başlatılmadı; önce APP-06.1.3 düzeltilecek. OpenCode için geçici Muse modeline geçiş yan görevi tamamlandı; uygulamanın aktif aşaması değişmedi.
+**APP-06.2 - Yedekleme ve eski kayıt geçişini uygula** tamamlandı; bağımsız verifier kontrolü geçti. Codex'in yeniden açtığı APP-06.1.3 bulguları (bozuk kaydın korunması, sıralı yazma) giderildi ve APP-06.1 yeniden kapatıldı. Sıradaki görev **APP-06.3 - İlk küçük uçtan uca uygulamayı doğrula** henüz başlatılmadı.
 
 ## Durum
 
-- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 42'si tamamlandı, 82'si açıktır. APP-06.1 ana görevi ve APP-06.1.3, Codex yeniden kontrol bulguları nedeniyle açıldı.
-- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi, onaylı 3B ofis ile arama/kart/hata durumları, rehber merkezli giriş/panel akışı, işlem-sonuç kanıtı ve IndexedDB ile normal kalıcı devam akışı hazır; APP-06.1 hata/çakışma düzeltmeleri bekliyor; M1 tamamlandı, APP-05 paketi kapandı. JSON yedek ve eski kayıt göçü APP-06.2'dedir; uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
-- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2, APP-05.1, APP-05.2 ve APP-06.1'i güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. 09.12.2026 kullanıcı isteğiyle OpenCode ana/küçük model ve 32 alt ajan geçici olarak ücretsiz Muse Ember 1.1 sürümüne geçirildi. Model eşlemesi [eşitleme betiğinde](<../.agents/sync_agents.py>), varsayılanlar [OpenCode yapılandırmasında](<../opencode.json>) tutulur; Codex/Antigravity içerikleri değişmedi.
+- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 48'i tamamlandı, 76'sı açıktır. APP-06.1 (APP-06.1.3 düzeltmeleri dahil) ve APP-06.2 kapatıldı.
+- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi, onaylı 3B ofis ile arama/kart/hata durumları, rehber merkezli giriş/panel akışı, işlem-sonuç kanıtı, IndexedDB ile kalıcı devam, JSON yedek ve eski kayıt göçü hazır; M1 tamamlandı, APP-05 paketi kapandı. Uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
+- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2, APP-05.1, APP-05.2, APP-06.1 ve APP-06.2'yi güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. 09.12.2026 kullanıcı isteğiyle OpenCode ana/küçük model ve 32 alt ajan geçici olarak ücretsiz Muse Ember 1.1 sürümüne geçirildi. Model eşlemesi [eşitleme betiğinde](<../.agents/sync_agents.py>), varsayılanlar [OpenCode yapılandırmasında](<../opencode.json>) tutulur; Codex/Antigravity içerikleri değişmedi.
 - **Kaynak:** Şirket/ofis belgeleri, sahne verisi ve çalışan prototip yeni uygulamanın aktarım kaynaklarıdır.
 - **Yayın:** Cloudflare hesabı ve ücretsiz plan erişimi kontrol edilmedi. Yayın URL'si, başarılı yapı sürümü ve geri dönüş sürümü henüz yok.
 
@@ -291,14 +291,14 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 
 ### APP-06 - Yerel kayıt, devam ve yedekleme
 
-- [ ] **APP-06.1 - Birleşik yerel kayıt ve devamı uygula.**
+- [x] **APP-06.1 - Birleşik yerel kayıt ve devamı uygula.**
   - [x] APP-06.1.1 - IndexedDB kayıt katmanını sürümlü şemayla kur; şirket durumu ve rehber ilerlemesini tutarlı tek kayıt olarak yaz.
   - [x] APP-06.1.2 - Sayfa yenileme ve tarayıcıyı yeniden açmada adım/faz/cihaz/bağlantı/ayarların geri geldiğini test et.
-  - [ ] APP-06.1.3 - Depolama reddi, kota, kayıt hatası ve iki açık sekme çakışmasını ele al; kullanıcıya kaydedilmedi durumunu göster.
-- [ ] **APP-06.2 - Yedekleme ve eski kayıt geçişini uygula.**
-  - [ ] APP-06.2.1 - JSON indir/yükle, dosya boyutu/şema/sürüm/kimlik ilişkisi doğrulaması ve geri dönüş kopyası ekle; geçici alanda doğrulanan kaydı atomik uygula.
-  - [ ] APP-06.2.2 - Aynı origin'deki eski localStorage kaydını doğrulanmış aktarım ve tekrar çalıştırma kontrolüyle taşı; farklı origin'den eski uygulamanın JSON çıktısıyla aktar, başarılı yeni kayıt görülmeden eskiyi silme.
-  - [ ] APP-06.2.3 - Ayrı tarayıcı profili ve farklı yayın adresinde kayıtların ayrı kaldığını, JSON ile elle taşındığını test et; kayıt kaybı sınırını arayüzde açıkla.
+  - [x] APP-06.1.3 - Depolama reddi, kota, kayıt hatası ve iki açık sekme çakışmasını ele al; kullanıcıya kaydedilmedi durumunu göster.
+- [x] **APP-06.2 - Yedekleme ve eski kayıt geçişini uygula.**
+  - [x] APP-06.2.1 - JSON indir/yükle, dosya boyutu/şema/sürüm/kimlik ilişkisi doğrulaması ve geri dönüş kopyası ekle; geçici alanda doğrulanan kaydı atomik uygula.
+  - [x] APP-06.2.2 - Aynı origin'deki eski localStorage kaydını doğrulanmış aktarım ve tekrar çalıştırma kontrolüyle taşı; farklı origin'den eski uygulamanın JSON çıktısıyla aktar, başarılı yeni kayıt görülmeden eskiyi silme.
+  - [x] APP-06.2.3 - Ayrı tarayıcı profili ve farklı yayın adresinde kayıtların ayrı kaldığını, JSON ile elle taşındığını test et; kayıt kaybı sınırını arayüzde açıkla.
 - [ ] **APP-06.3 - İlk küçük uçtan uca uygulamayı doğrula.**
   - [ ] APP-06.3.1 - Mevcut ağ motorunu sınırlı bir adaptörle kullanarak aynı 44 kişilik ofiste tek rehber adımından cihaz yerleştir ve bağlantı kur; ortak duruma ve kayda bağla. Ağ modülünün tam ayrıştırmasını APP-07'de tamamla.
   - [ ] APP-06.3.2 - Sayfayı yenileyip aynı görev/cihaz/bağlantıya dön; JSON yedeğini ayrı profilde yükleyip aynı sonucu doğrula.
@@ -306,7 +306,7 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 
 **Bitiş ölçütü:** İlk görev/cihaz/bağlantı dilimi statik çıktıda çalışıyor; kapatıp açınca aynı durumdan devam ediyor, yedek geri yükleniyor ve bozuk dosya mevcut kaydı bozmuyor. Bu kapı geçmeden bütün BT modüllerini genişletme.
 
-**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Önceki verifier sonucu aşağıda tarihsel kayıt olarak korunur. Codex yeniden kontrolü iki yeni bulgu üretti; APP-06.1 ve APP-06.1.3 yeniden açıldı. APP-06 paket kapısı geçilmedi.
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** APP-06.1 ve APP-06.2 kanıtları aşağıda; Codex yeniden kontrolünün iki bulgusu giderildi ve bağımsız verifier yeniden doğruladı. APP-06.1 ve APP-06.2 kapatıldı; APP-06 paket kapısı APP-06.3 açık olduğundan geçilmedi.
 
 #### APP-06.1 önceki uygulama kanıtı (yeniden kontrol bulguları aşağıda)
 
@@ -328,6 +328,17 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
 - **Güncel otomatik hat:** Tür/lint, 98 birim testi ve üretim derlemesi geçti. İlk Chromium koşusunda 11/12 geçti, bir seçim kartı testi 30 saniye sınırına takıldı. Diğer tarayıcı süreçleri bitince tek başına tekrarlanan `npm run test:e2e` 12/12 geçti (2,1 dakika). Mevcut testler aşağıdaki iki hata senaryosunu kapsamıyor; ek geçici tarayıcı scriptleriyle tekrar üretildiler.
 - **Ek hata kontrolü:** `put` sırasında enjekte edilen `QuotaExceededError` kullanıcıya “Depolama alanı doldu” ve “Kaydedilemedi” olarak gösterildi. Gerçek disk/kota doldurulmadı.
 - **Sınır:** Tarayıcı simülasyonu ve yerel web uygulaması sınandı; kontrollü BT labı veya canlı yayın kontrolü yapılmadı. Cihaz/bağlantı üreten akış APP-06.3'te; bu kontrolde bu alanların gerçek kullanım sonrası geri yüklenmesi kanıtlanmadı. Yalnız Chromium kullanıldı. Geçici script ve ekran görüntüleri depo dışındadır.
+- **Düzeltme (09.12.2026, OpenCode):** İki bulgu giderildi — bozuk kayıt otomatik yazmayla korunur ve yalnız açık **Bozuk kaydı yenisiyle değiştir** eylemiyle onarılır; yazmalar tek kuyrukta sıralanır, tamamlanan yazmanın sırası kaybolmaz. Giriş onarımı force yazar, zarf sırası record eksik olsa da taşınır ve güvenli tam sayı olmayan sıra bozuk zarf olarak ele alınır. Regresyon testleri (bozuk kayıt koruması/onarıma, hızlı faz değişimi) eklendi; bağımsız verifier yeniden doğruladı.
+
+#### APP-06.2 uygulama kanıtı (bağımsız doğrulandı)
+
+09.12.2026 - Ana ajan uyguladı; verifier rolü güncel diskte bağımsız kontrol etti.
+
+- **JSON yedek:** [Aktarma katmanı](<../app/src/storage/save-transfer.ts>) yedeği indirir; içe aktarma boyut sınırı ve sözleşme doğrulamasından geçici alanda geçer, uygulamadan önce geri dönüş kopyası saklanır ve kayıt atomik yazılır. Bozuk ya da uyumsuz dosya mevcut kaydı değiştirmez; yanlış sürüm ve uyumsuz bağlam açık mesajla reddedilir.
+- **Eski kayıt göçü:** [Göç katmanı](<../app/src/storage/legacy-migration.ts>) aynı adresteki v2 kaydını ve dışa aktarma zarfını tanır; ağ verisi `network` modül değerleri olarak korunur, rehber ilerlemesi uydurulmaz. Yeni kayıt yazılıp geri okunarak doğrulandıktan sonra eski kayıt silinir. Göçen cihazlar bu dilimde sahnede görüntülenmez.
+- **Profil/adres sınırı:** Kayıt profil ve adrese bağlıdır; ayrı profilde kayıt kendiliğinden gelmez, JSON yedekle taşınır (tarayıcı testiyle doğrulandı). Arayüz, kayıt kaybı sınırını ve JSON taşıma yolunu yazar.
+- **Kontroller:** Ana ajanın son `npm run verify` hattı tür/lint, 104 birim testi ve 17 Chromium testi ile üretim derlemesini geçirdi. Verifier tam hattı ve bağımsız tarayıcı akışlarını tekrarladı; konsol/sayfa hatası yok, kişisel kayıtlara dokunulmadı.
+- **Sınır:** Kota hatası genel depolama reddi yoluyla doğrulandı, disk fiilen doldurulmadı. Yalnız Chromium sınanmıştır; farklı adres ayrımı test altyapısında ayrı bağlam/profil ile, canlı yayın adresinde ayrıca APP-14'te doğrulanacaktır.
 
 ### APP-07 - Ağ ve iletişim modülü
 
@@ -479,12 +490,12 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
 
 ## Aktif devir notu
 
-- **Tarih / Ajan:** 09.12.2026 - Codex ana ajanı.
-- **Mevcut alt görev:** APP-06.1 son commit sonrası yeniden kontrolü; iki bulgu nedeniyle APP-06.1 ve APP-06.1.3 yeniden açıldı. APP-06.2 başlatılmadı.
-- **Son doğrulanan sonuç:** Kullanıcının 1–11 normal akış kontrolü ayrı Chromium profilinde geçti; gerçek tarayıcı işlemi kapatılıp açılınca devam kaydı korundu. İki sekme ve sıfırlama çalıştı; normal akışta konsol/sayfa hatası yok. Enjekte edilen kota hatası görünür bildirildi.
-- **Son kontrol:** Tür/lint, 98 birim testi ve üretim derlemesi geçti. İlk Chromium koşusunda bir süre aşımı oldu; tek başına tekrar edilen `npm run test:e2e` 12/12 geçti (2,1 dakika). Ek iki senaryo mevcut testler dışında yeniden üretildi. Planın 67 dosya bağlantısı ve diff biçim kontrolü geçti. 42 kutu tamamlandı, 82 açık; M1 tamamlandı, M2 bekliyor.
-- **Bekleyen kontrol:** Bozuk içerikli/geçerli sıralı kayıt Başla ile sessizce değiştiriliyor. Devam eden yazmada hızlı faz değişimi tek sekmede yanlış çakışma üretiyor. Düzeltmeler ve hedefli regresyon kanıtı gerekiyor.
-- **İlk devam adımı:** APP-06.1.3 kapsamındaki iki bulguyu düzeltip bozuk kaydın korunmasını ve sıralı yazmayı yeniden doğrulamak. Bu oturumda uygulama kodu değiştirilmedi, commit yapılmadı.
+- **Tarih / Ajan:** 09.12.2026 - OpenCode ana ajanı.
+- **Mevcut alt görev:** APP-06.2 tamamlandı ve kapatıldı; Codex'in yeniden açtığı APP-06.1.3 bulguları giderildi ve APP-06.1 yeniden kapatıldı. Tek görev sonunda duruldu.
+- **Son doğrulanan sonuç:** JSON yedek indir/yükle çalışıyor; içe aktarma geçici alanda doğrulanıp geri dönüş kopyasıyla atomik uygulanıyor, bozuk dosya mevcut kaydı bozmuyor. Eski v2 kaydı aynı adresten ve dosyadan göçüyor; eski kayıt yalnız yeni kayıt doğrulanınca siliniyor. Bozuk kayıt otomatik yazmayla korunuyor ve yalnız açık onarım eylemiyle değişiyor; yazmalar kuyrukta sıralandığı için tek sekmede yanlış çakışma çıkmıyor.
+- **Son kontrol:** Ana ajanın son `npm run verify` hattı tür/lint, 104 birim testi, 17 Chromium testi ve üretim derlemesini geçirdi. Bağımsız verifier ölçütleri ve iki Codex bulgusunun düzeltmelerini yeniden doğruladı. 48 kutu tamamlandı, 76 açık; M1 tamamlandı, M2 bekliyor.
+- **Bekleyen kontrol:** APP-06.1.3 ve APP-06.2 için kapanışı engelleyen bulgu yok. APP-06.3 ilk uçtan uca dilim bekliyor. Görsel performans bütçesi APP-13.2'de ölçülecek.
+- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-06.3 - İlk küçük uçtan uca uygulamayı doğrula görevini ele almak.
 
 ### OpenCode model değişikliği devir eki — 09.12.2026
 

@@ -31,7 +31,9 @@ describe('kayıt zarfı çözme (APP-06.1)', () => {
 
   it('bozuk zarf ve bozuk kayıt mevcut durumu değiştirmeden bildirilir', () => {
     expect(unwrapStoredSave(null, context).status).toBe('invalid');
-    expect(unwrapStoredSave({ sequence: 1 }, context).status).toBe('invalid');
+    const missingRecord = unwrapStoredSave({ sequence: 5 }, context);
+    expect(missingRecord.status).toBe('invalid');
+    if (missingRecord.status === 'invalid') expect(missingRecord.sequence).toBe(5);
     expect(unwrapStoredSave({ record: { format: 'other' }, sequence: 1 }, context).status).toBe('invalid');
     expect(unwrapStoredSave({ record: validRecord(), sequence: 'x' }, context).status).toBe('invalid');
     // Bozuk kayıtta bile geçerli zarf sırası taşınır; sonraki yazma yanlış çakışma üretmez.

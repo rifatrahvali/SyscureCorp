@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
 test('statik giriş açılır, klavyeyle içeriğe geçilir ve yenilemede tekrar yüklenir', async ({ page }) => {
@@ -180,4 +181,112 @@ test('depolama yoksa hata bildirilir ama giriş ve çalışma alanı çalışır
   await page.getByRole('button', { name: 'Başla', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Rehber paneli' })).toBeVisible();
   await expect(page.getByText('Kaydedilemedi', { exact: true })).toBeVisible();
+});
+
+test('JSON yedek ayrı profilde yüklenir ve ilerleme taşınır (APP-06.2.1/.3)', async ({ page, browser }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Başla', exact: true }).click();
+  await page.getByRole('region', { name: 'Rehber paneli' }).getByRole('button', { name: 'Uygula' }).click();
+  await expect(page.getByText('Kayıt güncel')).toBeVisible();
+
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'JSON yedek indir' }).click(),
+  ]);
+  const backupPath = await download.path();
+  expect(backupPath).toBeTruthy();
+
+  // Ayrı tarayıcı bağlamı = ayrı profil: kayıt kendiliğinden gelmez.
+  const secondContext = await browser.newContext();
+  const second = await secondContext.newPage();
+  await second.goto(page.url());
+  await expect(second.getByRole('button', { name: 'Kaldığım yerden devam et' })).toBeDisabled();
+  await second.locator('#entry-import').setInputFiles(backupPath!);
+  await expect(second.getByText(/Yedek yüklendi/)).toBeVisible();
+  await expect(second.getByRole('button', { name: 'Kaldığım yerden devam et' })).toBeEnabled();
+  await second.getByRole('button', { name: 'Kaldığım yerden devam et' }).click();
+  await expect(second.getByRole('region', { name: 'Rehber paneli' }).getByRole('button', { name: 'Uygula' })).toHaveAttribute('aria-pressed', 'true');
+  await secondContext.close();
+});
+
+test('bozuk JSON mevcut kaydı bozmaz (APP-06.2.1)', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Başla', exact: true }).click();
+  await expect(page.getByText('Kayıt güncel')).toBeVisible();
+  await page.locator('#workspace-import').setInputFiles({
+    name: 'bozuk.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{"format":123}'),
+  });
+  await expect(page.getByRole('alert')).toContainText('tanınmıyor');
+  await expect(page.getByRole('region', { name: 'Rehber paneli' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Kaldığım yerden devam et' })).toBeEnabled();
+});
+
+test('eski localStorage kaydı aktarılır ve doğrulama sonrası silinir (APP-06.2.2)', async ({ page }) => {
+  const legacyPath = new URL('../../../00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/test-verileri/localstorage-v2-ornek.json', import.meta.url);
+  const legacy = await readFile(legacyPath, 'utf8');
+  await page.addInitScript((value: string) => {
+    localStorage.setItem('syscurecorp_network_studio_v2', value);
+  }, legacy);
+  await page.goto('/');
+  const offer = page.getByRole('region', { name: 'Eski kayıt aktarımı' });
+  await expect(offer).toContainText('20 cihaz');
+  await page.getByRole('button', { name: 'Eski kaydı aktar' }).click();
+  await expect(page.getByText(/Eski kayıt aktarıldı/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Kaldığım yerden devam et' })).toBeEnabled();
+  expect(await page.evaluate(() => localStorage.getItem('syscurecorp_network_studio_v2'))).toBeNull();
+});
+
+test('bozuk kayıt Başla ile ezilmez; onarım ayrı açık eylem ister (APP-06.1.3)', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Başla', exact: true }).click();
+  await expect(page.getByText('Kayıt güncel')).toBeVisible();
+  // Geçerli sıra numaralı ama bozuk içerikli zarf yaz.
+  await page.evaluate(() => new Promise<void>((resolve, reject) => {
+    const request = indexedDB.open('syscurecorp-saves', 1);
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction('records', 'readwrite');
+      tx.objectStore('records').put({ record: { format: 'bozuk' }, sequence: 5, savedAt: 'x' }, 'current');
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => reject(tx.error);
+    };
+    request.onerror = () => reject(request.error);
+  }));
+  await page.reload();
+  await expect(page.getByRole('alert')).toContainText('Kayıtlı ilerleme okunamadı');
+  await expect(page.getByRole('button', { name: 'Kaldığım yerden devam et' })).toBeDisabled();
+  // Başla tek başına bozuk kaydı ezmez; onarım düğmesi görünür ve kayıt yine bozuk kalır.
+  await page.getByRole('button', { name: 'Başla', exact: true }).click();
+  await expect(page.getByRole('region', { name: 'Rehber paneli' })).toBeVisible();
+  await expect(page.getByText(/kaydını güncelledi/)).toHaveCount(0);
+  const sequence = await page.evaluate(() => new Promise<number | null>((resolve) => {
+    const request = indexedDB.open('syscurecorp-saves', 1);
+    request.onsuccess = () => {
+      const db = request.result;
+      const get = db.transaction('records', 'readonly').objectStore('records').get('current');
+      get.onsuccess = () => { resolve((get.result as { sequence?: number })?.sequence ?? null); db.close(); };
+    };
+  }));
+  expect(sequence).toBe(5);
+  await page.getByRole('button', { name: 'Bozuk kaydı yenisiyle değiştir' }).click();
+  await expect(page.getByText('Kayıt güncel')).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Kaldığım yerden devam et' })).toBeEnabled();
+});
+
+test('hızlı faz değişimi tek sekmede yanlış çakışma üretmez (APP-06.1.3)', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Başla', exact: true }).click();
+  const panel = page.getByRole('region', { name: 'Rehber paneli' });
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await panel.getByRole('button', { name: 'Öğren' }).click();
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await expect(page.getByText('Kayıt güncel')).toBeVisible();
+  await expect(page.getByText(/kaydını güncelledi/)).toHaveCount(0);
+  await page.reload();
+  await page.getByRole('button', { name: 'Kaldığım yerden devam et' }).click();
+  await expect(page.getByRole('region', { name: 'Rehber paneli' }).getByRole('button', { name: 'Uygula' })).toHaveAttribute('aria-pressed', 'true');
 });

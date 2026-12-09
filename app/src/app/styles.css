@@ -18,6 +18,18 @@ main { max-width: 1500px; margin: clamp(32px, 6vh, 72px) auto; padding: 0 24px; 
 .save-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid #d8a08a; border-radius: 14px; background: #fdf1e7; color: #7a3418; padding: 12px 16px; margin-bottom: 16px; }
 .save-banner p { margin: 0; font-size: 15px; }
 .save-banner button { border: 1px solid #9cb5a9; border-radius: 999px; background: #fffdf8; color: #234c49; padding: 7px 14px; cursor: pointer; font: inherit; white-space: nowrap; }
+.backup-controls { border-top: 1px solid #d5dcd5; margin-top: 20px; padding-top: 14px; }
+.backup-controls h3 { margin: 0 0 6px; font-size: 16px; }
+.backup-note { color: #52645c; font-size: 14px; margin: 0 0 10px; }
+.backup-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.backup-actions button, .backup-actions label { border: 1px solid #9cb5a9; border-radius: 999px; background: #fffdf8; color: #234c49; padding: 7px 14px; cursor: pointer; font: inherit; font-weight: 700; }
+.backup-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.hidden-input { display: none; }
+.backup-message-error { color: #7a3418; font-weight: 700; margin: 10px 0 0; }
+.backup-message-success { display: block; color: #1f6b4a; font-weight: 700; margin-top: 10px; }
+.legacy-panel { border: 1px solid #9cb5a9; border-radius: 14px; background: #f2f6f0; padding: 16px; margin-top: 20px; }
+.legacy-panel h2 { font-size: 18px; margin: 0 0 8px; }
+.legacy-panel p { margin: 0 0 12px; font-size: 15px; }
 .intro-side { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .entry-panel { max-width: 720px; border: 1px solid #c9d5cd; border-radius: 18px; background: #fffdf8; box-shadow: 0 10px 30px rgba(23,63,53,.08); padding: clamp(20px, 4vw, 40px); }
 .entry-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 12px; }

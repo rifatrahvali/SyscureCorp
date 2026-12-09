@@ -4,6 +4,7 @@ const DB_NAME = 'syscurecorp-saves';
 const DB_VERSION = 1;
 const STORE_NAME = 'records';
 const SAVE_KEY = 'current';
+const PREVIOUS_KEY = 'previous';
 
 export interface StoredSaveEnvelope {
   readonly record: SaveRecord;
@@ -59,26 +60,27 @@ export function storedSequenceOf(raw: unknown): number | null {
 export function unwrapStoredSave(raw: unknown, context: SaveContext): LoadSaveResult {
   if (!raw || typeof raw !== 'object') return { status: 'invalid', message: 'Kayıt zarfı geçersiz.' };
   const envelope = raw as Record<string, unknown>;
-  if (!('record' in envelope) || typeof envelope.sequence !== 'number' || !Number.isSafeInteger(envelope.sequence)) {
-    return { status: 'invalid', message: 'Kayıt zarfı geçersiz.' };
+  const sequence = envelope.sequence;
+  if (!('record' in envelope) || typeof sequence !== 'number' || !Number.isSafeInteger(sequence)) {
+    // Sıra geçerliyse record eksik olsa da taşı; onarım yazısı doğru sırayla ilerler.
+    return { status: 'invalid', message: 'Kayıt zarfı geçersiz.', ...(typeof sequence === 'number' && Number.isSafeInteger(sequence) ? { sequence } : {}) };
   }
   const result = readSaveRecord(envelope.record, context);
   // Zarf sırası geçerliyse bozuk kayıtta da taşınır; sonraki yazma yanlış "başka sekme" çakışması üretmez.
-  if (!result.ok) return { status: 'invalid', message: result.message, sequence: envelope.sequence };
+  if (!result.ok) return { status: 'invalid', message: result.message, sequence };
   return {
     status: 'ok',
     record: result.record,
-    sequence: envelope.sequence,
+    sequence,
     savedAt: typeof envelope.savedAt === 'string' ? envelope.savedAt : '',
   };
 }
 
-/** Kayıtlı zarfı okur; hiç kayıt yoksa 'none', bozuksa 'invalid', erişim sorunu varsa 'storage-error' döner. İstisna fırlatmaz. */
-export async function loadSave(context: SaveContext): Promise<LoadSaveResult> {
+async function loadFromKey(key: string, context: SaveContext): Promise<LoadSaveResult> {
   let db: IDBDatabase | null = null;
   try {
     db = await openDatabase();
-    const raw = await requestToPromise(db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).get(SAVE_KEY));
+    const raw = await requestToPromise(db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).get(key));
     db.close();
     db = null;
     if (raw === undefined) return { status: 'none' };
@@ -89,12 +91,22 @@ export async function loadSave(context: SaveContext): Promise<LoadSaveResult> {
   }
 }
 
+/** Kayıtlı zarfı okur; hiç kayıt yoksa 'none', bozuksa 'invalid', erişim sorunu varsa 'storage-error' döner. İstisna fırlatmaz. */
+export async function loadSave(context: SaveContext): Promise<LoadSaveResult> {
+  return loadFromKey(SAVE_KEY, context);
+}
+
+/** İçeri aktarma öncesi saklanan geri dönüş kopyasını okur. */
+export async function loadPreviousSave(context: SaveContext): Promise<LoadSaveResult> {
+  return loadFromKey(PREVIOUS_KEY, context);
+}
+
 /**
  * Doğrulanmış kaydı tek kayıt olarak yazar.
  * `expectedSequence` son görülen sıra numarasıdır; depodaki sıra daha büyükse
  * başka sekme güncellemiş demektir ve çakışma döner (force ile üzerine yazılabilir).
  */
-export async function storeSave(record: SaveRecord, expectedSequence: number, force = false): Promise<StoreSaveResult> {
+export async function storeSave(record: SaveRecord, expectedSequence: number, force = false, keepBackup = false): Promise<StoreSaveResult> {
   let db: IDBDatabase | null = null;
   try {
     db = await openDatabase();
@@ -115,6 +127,7 @@ export async function storeSave(record: SaveRecord, expectedSequence: number, fo
     }
     const sequence = storedSequence + 1;
     const envelope: StoredSaveEnvelope = { record, sequence, savedAt: new Date().toISOString() };
+    if (keepBackup && current !== undefined) store.put(current, PREVIOUS_KEY);
     store.put(envelope, SAVE_KEY);
     await new Promise<void>((resolve, reject) => {
       transaction.oncomplete = () => resolve();
