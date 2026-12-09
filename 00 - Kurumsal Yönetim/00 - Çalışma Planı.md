@@ -11,13 +11,13 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 
 ## Şimdiki hedef
 
-**APP-03.2 - Rehber ve kayıt sözleşmesini kur** tamamlandı ve bağımsız doğrulama geçti; APP-03 iş paketi kapandı. Kullanıcının görev görev ilerleme isteğiyle burada duruldu. Sıradaki görev **APP-04.1 - Onaylı ofisi yeni uygulamaya taşı** henüz başlatılmadı.
+**APP-04.1 - Onaylı ofisi yeni uygulamaya taşı** tamamlandı; bağımsız kod ve son tarayıcı doğrulaması geçti. Kullanıcının görev görev ilerleme isteğiyle burada duruldu. Sıradaki görev **APP-04.2 - Sahneye erişimi ve hata durumlarını tamamla** henüz başlatılmadı.
 
 ## Durum
 
-- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 24'ü tamamlandı (APP-01–APP-03 ana/alt görevleri), 100'ü açıktır.
-- **Yeni uygulama:** İskelet, doğrulama hattı, ortak şirket/modül çekirdeği ve rehber/kayıt sözleşmesi hazır; APP-03 tamamlandı. Ofis aktarımı beklediğinden M1 açık. Sözleşmeler henüz arayüz ve kalıcı depoya bağlı değil; uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
-- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1 ve APP-03.2'yi güncel talimatları okuyarak bağımsız kontrol etti; explorer/worker çalışma zamanı denemesi ve bütün rollerde otomatik keşif doğrulanmadı.
+- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 28'i tamamlandı (APP-01–APP-03 ve APP-04.1 ana/alt görevleri), 96'sı açıktır.
+- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi ve onaylı 3B ofisin çizim/kamera/seçim aktarımı hazır. APP-04.2 açık olduğundan M1 açık. Rehber/kayıt sözleşmeleri henüz arayüze veya kalıcı depoya bağlı değil; uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
+- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2 ve APP-04.1'i güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı.
 - **Kaynak:** Şirket/ofis belgeleri, sahne verisi ve çalışan prototip yeni uygulamanın aktarım kaynaklarıdır.
 - **Yayın:** Cloudflare hesabı ve ücretsiz plan erişimi kontrol edilmedi. Yayın URL'si, başarılı yapı sürümü ve geri dönüş sürümü henüz yok.
 
@@ -221,10 +221,17 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 
 ### APP-04 - Mevcut 3B ofisin aktarılması
 
-- [ ] **APP-04.1 - Onaylı ofisi yeni uygulamaya taşı.**
-  - [ ] APP-04.1.1 - Oda, masa, personel ve sistem odası verisini tek kaynaktan yükle; 44 kişiyi sahnede kaynak kimlikleriyle doğrula.
-  - [ ] APP-04.1.2 - Sahne çizimi, kamera ve seçim davranışını ortak şirket durumundan ayır; açma/kapatmada kaynakları temizle.
-  - [ ] APP-04.1.3 - Eski ve yeni sahneyi aynı açıdan karşılaştır; oda/masa seçimlerini ve mevcut görünüm kararlarını doğrula.
+- [x] **APP-04.1 - Onaylı ofisi yeni uygulamaya taşı.**
+  - [x] APP-04.1.1 - Oda, masa, personel ve sistem odası verisini tek kaynaktan yükle; 44 kişiyi sahnede kaynak kimlikleriyle doğrula.
+  - [x] APP-04.1.2 - Sahne çizimi, kamera ve seçim davranışını ortak şirket durumundan ayır; açma/kapatmada kaynakları temizle.
+  - [x] APP-04.1.3 - Eski ve yeni sahneyi aynı açıdan karşılaştır; oda/masa seçimlerini ve mevcut görünüm kararlarını doğrula.
+
+#### APP-04.1 aktarım ve doğrulama kanıtı
+
+- **Kaynak ve kimlik:** [Üretici](<../app/scripts/company-reference.mjs>) yetkili [sahne JSON'unu](<02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/ofis-sahnesi.json>) şirket belgeleriyle doğrulayıp Git dışında tutulan sahne çıktısını üretir. [Kimlik testi](<../app/tests/unit/office-scene-data.test.ts>) 29 oda, 44 kişi/masa, 45 donatı ve sistem odasındaki iki şematik kabini doğruladı; ikinci elle düzenlenen liste yoktur.
+- **Uygulama:** [Sahne bileşeni](<../app/src/scene/OfficeScene.tsx>) kamera, seçim ve WebGL kaynaklarını yönetir; [geometri modülü](<../app/src/scene/office-geometry.ts>) yerleşimi çizer. Sahneyi kapatıp yeniden açma, oda ve masa seçimi, görünür vurgu ve 45°/90° kamera yerel Chromium'da geçti. Ortak şirket durumu ve rehber/kayıt sözleşmesi bu çizim katmanına karıştırılmadı.
+- **Görsel karşılaştırma:** Ana ajan eski prototip ile yeni üretim önizlemesini aynı genel kamera açısından tarayıcıda karşılaştırdı; oda/masa/koridor ve sistem odası yerleşimi korundu. Bağımsız incelemenin kaidenin zemini örttüğü bulgusu eski kotlarla düzeltildi; son görüntüde oda ve koridor zeminleri görünür. Görsel çizim ayrıntıları piksel düzeyinde aynı değildir; kaynak kimlikleri ve temel görünüm/etkileşim kararları doğrulandı.
+- **Kontroller ve sınır:** Son `npm run verify` tür/lint, 82 birim testi, 2 Chromium testi ve üretim derlemesini geçirdi. Kaynak sayısını arayüzde referanstan okuma ve şematik kabini seçilebilir kılma değişiklikleri sonrası tür/lint/derleme tekrar geçti. 16 korunan kaynak dosyasının SHA-256 değeri aynı; [Three.js MIT bildirimi](<../app/public/licenses/three-MIT.txt>) kaynakla birebir ve üretim paketinde var. Son derleme yaklaşık 786 kB JavaScript parçası için optimizasyon uyarısı verdi; performans bütçesi APP-13.2'de ölçülecek. Eski prototip silinmedi, yayın yapılmadı.
 - [ ] **APP-04.2 - Sahneye erişimi ve hata durumlarını tamamla.**
   - [ ] APP-04.2.1 - Etiketler yanında kişi/birim/oda araması kur; sonuca odaklanırken aktif rehber adımını koru.
   - [ ] APP-04.2.2 - Seçilen öğenin kısa kartını ve Göreve dön eylemini kur; kart kapatılınca yanlış seçim veya kayıt değişikliği oluşmasın.
@@ -232,7 +239,7 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 
 **Bitiş ölçütü:** Onaylı ofis korunuyor; arama, kamera ve seçim çalışıyor; sahne hatası sessiz boş ekran oluşturmuyor.
 
-**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** APP-04.1 kanıtı yukarıda; verifier rolü kaynak, kod, kamera/vurgu/durum, lisans ve düzeltmeleri bağımsız denetledi. Son tarayıcı görüntüsünü ana ajan gözledi. APP-04.2 ve APP-04 paket kapısı açık.
 
 ### APP-05 - Rehber ve sade ekran akışı
 
@@ -417,8 +424,8 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 ## Aktif devir notu
 
 - **Tarih / Ajan:** 09.12.2026 - Codex.
-- **Mevcut alt görev:** APP-03.2 - Rehber ve kayıt sözleşmesini kur; tamamlandı, tek görev sonunda duruldu.
-- **Son doğrulanan sonuç:** Adım/önkoşul/güncel ölçüt kanıtı ve kontrollü tamamlanma geçişi; şirket+rehber tek zarf sürüm 1; bozuk/uyumsuz/eski kayıt için açık hata kuralları hazır. Ağ/sistem uzmanlarının sınır görüşleri ve kullanıcı karar noktaları kaydedildi. Kalıcı kayıt, eski kayıt göçü ve arayüz entegrasyonu yapılmadı.
-- **Son kontrol:** Nihai tür/lint ve 81 birim testi bağımsız geçti; ana ajan son derlemeyi geçirdi. Ara kodda Chromium akışı da geçti, son arayüz dışı düzeltmeler sonrası tekrarlanmadı. 16 korunan kaynak aynı; son belge bağlantıları ve diff biçimi geçerli. 24 kutu tamamlandı, 100 açık; APP-03 kapandı, M1 açık.
-- **Bekleyen kontrol:** APP-03.2 için kalan bulgu yok. Gerçek içerik/panel APP-05, IndexedDB/aktarım APP-06, BT adaptörleri ilgili modül görevlerinde; uzak CI ve gerçek yayın kapısı APP-14'te sınanacak.
-- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-04.1 - Onaylı ofisi yeni uygulamaya taşı görevini ele almak.
+- **Mevcut alt görev:** APP-04.1 tamamlandı; tek görev sonunda duruldu.
+- **Son doğrulanan sonuç:** Yetkili sahne JSON'u statik uygulamaya üretiliyor; 29 oda, 44 kişi/masa ve 45 donatı korunuyor. 3B çizim, kamera, oda/masa seçimi, kapatıp açma ve kaynak temizliği ayrı bileşende çalışıyor. Kaide/zemin bulgusu düzeltildi; eski 16 kaynak dosyası aynı.
+- **Son kontrol:** Son `npm run verify` tür/lint, 82 birim testi, 2 Chromium testi ve derlemeyi geçirdi. Ana ajan eski/yeni genel kamera görünümünü ve son zemini tarayıcıda gözledi; verifier kod ve kaynak kontrollerini bağımsız tamamladı. 28 kutu tamamlandı, 96 açık; APP-04 ve M1 açık.
+- **Bekleyen kontrol:** APP-04.1 için kapanışı engelleyen bulgu yok. APP-04.2 arama, görev kartı ve sahne hata durumları; APP-05 rehber ekranı; APP-06 kalıcı kayıt bekliyor. Görsel performans bütçesi APP-13.2'de ölçülecek.
+- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-04.2 - Sahneye erişimi ve hata durumlarını tamamla görevini ele almak.

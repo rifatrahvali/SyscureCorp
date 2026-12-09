@@ -85,10 +85,15 @@ export function deriveCompanyReference(sources) {
 }
 
 export function generateCompanyReference() {
-  const data = deriveCompanyReference(readCompanySources());
+  const sources = readCompanySources();
+  const data = deriveCompanyReference(sources);
   const output = resolve(repoRoot, 'app/src/core/generated/company-reference.json');
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, JSON.stringify(data, null, 2) + '\n');
+  // Sahne geometrisi de aynı doğrulanmış JSON kaynağından build sırasında türetilir.
+  const sceneOutput = resolve(repoRoot, 'app/src/scene/generated/office-scene.json');
+  mkdirSync(dirname(sceneOutput), { recursive: true });
+  writeFileSync(sceneOutput, sources.scene);
   console.log(`Şirket referansı doğrulandı: ${data.reference.people.length} kişi, ${data.reference.units.length} birim, ${data.reference.rooms.length} oda.`);
   return data;
 }
