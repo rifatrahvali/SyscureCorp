@@ -11,13 +11,13 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 
 ## Şimdiki hedef
 
-**APP-04.2 - Sahneye erişimi ve hata durumlarını tamamla** tamamlandı; bağımsız verifier kontrolü geçti ve APP-04/M1 kapandı. Sıradaki görev **APP-05.1 - Rehber merkezli arayüzü uygula** henüz başlatılmadı.
+**APP-05.1 - Rehber merkezli arayüzü uygula** tamamlandı; bağımsız verifier kontrolü geçti. APP-05 paket kapısı APP-05.2 açık olduğundan kapalı. Sıradaki görev **APP-05.2 - Görevden işlemi ve sonucunu yönet** henüz başlatılmadı.
 
 ## Durum
 
-- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 32'si tamamlandı (APP-01–APP-04 ana/alt görevleri), 92'si açıktır.
-- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi ve onaylı 3B ofisin çizim/kamera/seçim ile arama/kart/hata durumları hazır; M1 tamamlandı. Rehber/kayıt sözleşmeleri henüz arayüze veya kalıcı depoya bağlı değil; uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
-- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1 ve APP-04.2'yi güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. OpenCode verifier modeli, kullanıcının onayıyla `sync_agents.py` eşlemesinde hızlı modele (`deepseek-v4.1-flash-free`) alındı; Codex/Antigravity setleri değişmedi.
+- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 36'sı tamamlandı (APP-01–APP-04 ve APP-05.1 ana/alt görevleri), 88'i açıktır.
+- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi, onaylı 3B ofis ile arama/kart/hata durumları ve rehber merkezli giriş/panel akışı hazır; M1 tamamlandı. Rehber ilerlemesi henüz kalıcı kayda bağlı değil (oturum belleğinde); uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
+- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2 ve APP-05.1'i güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. OpenCode verifier modeli, kullanıcının onayıyla `sync_agents.py` eşlemesinde hızlı modele (`deepseek-v4.1-flash-free`) alındı; Codex/Antigravity setleri değişmedi.
 - **Kaynak:** Şirket/ofis belgeleri, sahne verisi ve çalışan prototip yeni uygulamanın aktarım kaynaklarıdır.
 - **Yayın:** Cloudflare hesabı ve ücretsiz plan erişimi kontrol edilmedi. Yayın URL'si, başarılı yapı sürümü ve geri dönüş sürümü henüz yok.
 
@@ -253,10 +253,10 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 
 ### APP-05 - Rehber ve sade ekran akışı
 
-- [ ] **APP-05.1 - Rehber merkezli arayüzü uygula.**
-  - [ ] APP-05.1.1 - Başla ve kayıt varsa Kaldığım yerden devam et girişini, bölüm/adım bilgisini tasarla; mevcut kayıtta yeni başlangıç/sıfırlama için yedekleme ve açık kullanıcı eylemi belirle.
-  - [ ] APP-05.1.2 - Öğren ve Uygula fazlarını aynı panelde kur; görev, beklenen sonuç ve durum her adımda görünür olsun.
-  - [ ] APP-05.1.3 - Ayrı Ofis/Ayarlar/Ağ testi sekmelerindeki işlevleri görev içi araçlara taşı; gereksiz ana menü girişlerini kaldır.
+- [x] **APP-05.1 - Rehber merkezli arayüzü uygula.**
+  - [x] APP-05.1.1 - Başla ve kayıt varsa Kaldığım yerden devam et girişini, bölüm/adım bilgisini tasarla; mevcut kayıtta yeni başlangıç/sıfırlama için yedekleme ve açık kullanıcı eylemi belirle.
+  - [x] APP-05.1.2 - Öğren ve Uygula fazlarını aynı panelde kur; görev, beklenen sonuç ve durum her adımda görünür olsun.
+  - [x] APP-05.1.3 - Ayrı Ofis/Ayarlar/Ağ testi sekmelerindeki işlevleri görev içi araçlara taşı; gereksiz ana menü girişlerini kaldır.
 - [ ] **APP-05.2 - Görevden işlemi ve sonucunu yönet.**
   - [ ] APP-05.2.1 - Yapılandır ve Sonucu dene kartlarını ilgili hedefe bağla; aç/kapat/yeniden aç aynı rehber bağlamını korusun.
   - [ ] APP-05.2.2 - Aktif adıma uygun araçları öne çıkar; hata durumunda neden ve ilk düzeltme eylemini göster.
@@ -264,7 +264,18 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 
 **Bitiş ölçütü:** Kullanıcı tek panelden ne öğreneceğini, ne yapacağını ve sonucu görebiliyor; arama/ayar/test rehberden koparmıyor.
 
-**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Bekliyor.
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** APP-05.1 kanıtı aşağıda; verifier üç alt ölçütü ve bu dilimdeki tek-panel ölçütünü bağımsız geçti, P3 adım konumu notu düzeltildi ve yeniden doğrulandı. APP-05 paket kapısı APP-05.2 açık olduğundan açıktır.
+
+#### APP-05.1 uygulama kanıtı (bağımsız doğrulandı)
+
+09.12.2026 - Ana ajan uyguladı; verifier rolü güncel diskte bağımsız kontrol etti.
+
+- **Giriş:** Açılışta giriş paneli görünür: **Başla** ve ilerleme yokken devre dışı **Kaldığım yerden devam et**; bölüm/adım bilgisi (Başlangıç oryantasyonu, katalog indeksinden türetilen adım konumu) gösterilir. İlerleme varken Devam etkinleşir ve açık **İlerlemeyi sıfırlayıp yeniden başla** eylemi ile sınır metni (kalıcı kayıt/JSON yedeği APP-06'da; bu sürümde ilerleme oturum belleğinde, yenilemede girişe dönülür) görünür.
+- **Rehber paneli:** [Rehber paneli](<../app/src/app/GuidePanel.tsx>) aynı panelde Öğren/Uygula fazlarını sunar; görev, beklenen sonuç ve durum her fazda görünür. Faz değişimi yalnız faz alanını günceller; tamamlama veya başarı üretilmez (`completeGuideStep` arayüzden çağrılmaz).
+- **Katalog sınırı:** [Oryantasyon kataloğu](<../app/src/guide/orientation-catalog.ts>) tek yer tutucu adım taşır; BT dersi ve BT tasarım değeri değildir. `module` alanı sözleşme gereğidir ve bu adımda değerlendirme kanıtı üretilmez; gerçek dersler APP-07 ve sonrasında katalogu büyütecek, tamamlama bağlantısı APP-05.2'de kurulacaktır. Ayrıntı [rehber sözleşmesinde](<../app/src/guide/README.md>) tutulur.
+- **Araçlar:** Ayrı Ofis/Ayarlar/Ağ testi ana sekmesi yoktur (`role="tab"` sayısı 0). Arama, kamera ve sahne aç/kapat görev alanında, rehber panelinin yanında durur; arama ile seçim aktif fazı değiştirmez. **Göreve dön** artık odağı rehber paneline taşır.
+- **Kontroller:** Ana ajanın son `npm run verify` hattı tür/lint, 92 birim testi (oryantasyon kataloğu dahil) ve 7 Chromium testi (giriş, Başla→panel, faz değişimi, Devam/sıfırlama, arama→kart, hata yolları) ile üretim derlemesini geçirdi; giriş ve çalışma alanı üretim önizlemesinde görsel olarak gözlendi. Verifier bağımsız tarayıcı akışında 31/31 kontrolü ve `npm run verify` hattını tekrarladı; konsol/sayfa hatası yok, `localStorage` boş kaldı.
+- **Sınır:** Seçim kartı sahne katmanıdır ve alt-sol sahne alanını kısmen örter; dar ekran ve dokunmatik değerlendirmesi APP-13.2'dedir. Kalıcı kayıt APP-06'da, gerçek tamamlama kanıtı APP-05.2'dedir. Yalnız Chromium sınanmıştır.
 
 ### APP-06 - Yerel kayıt, devam ve yedekleme
 
@@ -434,8 +445,8 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 ## Aktif devir notu
 
 - **Tarih / Ajan:** 09.12.2026 - OpenCode ana ajanı.
-- **Mevcut alt görev:** APP-04.2 tamamlandı ve kapatıldı; APP-04 ile M1 kapandı. Tek görev sonunda duruldu.
-- **Son doğrulanan sonuç:** Arama dizini üretilmiş sahne JSON'undan türetiliyor (44 kişi/masa, 29 oda); sonuç kamera odağı + vurgu + kart açıyor. Göreve dön kartı kapatıp odağı sahneye döndürürken vurguyu koruyor; Kapat vurguyu temizliyor ve `localStorage` değişmiyor. WebGL yokluğu, eksik/bozuk veri ve sahne kaybı sahne alanındaki ortalı hata paneli + yeniden deneme gösteriyor; hatada ölü sahne/düğme kalmıyor, erken çıkışlar bağlamı bırakıyor ve bozuk dizi/öğe koruması modül yükünü düşürmüyor. Korunan prototip/şirket belgelerine dokunulmadı.
-- **Son kontrol:** Ana ajanın son `npm run verify` hattı tür/lint, 90 birim testi, 6 Chromium testi (hata sonrası boş sahne ve tekrar denemede yeniden hata kontrolleri dahil) ve üretim derlemesini geçirdi; WebGL hata paneli üretim önizlemesinde görsel olarak gözlendi. Bağımsız verifier (hızlı OpenCode modeli, kullanıcının onayıyla sync eşlemesinde) üç alt ölçütü ve APP-04 bitiş ölçütünü geçti; üç P3 notu düzeltildi ve yeniden doğrulandı. 32 kutu tamamlandı, 92 açık; M1 tamamlandı.
-- **Bekleyen kontrol:** APP-04.2 için kapanışı engelleyen bulgu yok. APP-05 rehber ekranı ve APP-06 kalıcı kayıt bekliyor. Görsel performans bütçesi APP-13.2'de ölçülecek.
-- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-05.1 - Rehber merkezli arayüzü uygula görevini ele almak.
+- **Mevcut alt görev:** APP-05.1 tamamlandı ve kapatıldı; APP-05 paket kapısı APP-05.2 açık olduğundan duruyor. Tek görev sonunda duruldu.
+- **Son doğrulanan sonuç:** Giriş ekranı Başla/Devam ve açık sıfırlama eylemini sınırlama metniyle gösteriyor; rehber paneli aynı adımda Öğren/Uygula fazlarını görev/beklenen sonuç/durum görünür tutarak sunuyor ve faz değişimi tamamlama üretmiyor. Ana sekme yok; arama, kamera ve sahne araçları rehberin yanında görev alanında duruyor, arama aktif fazı değiştirmiyor ve Göreve dön odağı rehber paneline dönüyor. İlerleme yalnız oturum belleğinde; sayfa yenilenince girişe dönülüyor.
+- **Son kontrol:** Ana ajanın son `npm run verify` hattı tür/lint, 92 birim testi, 7 Chromium testi ve üretim derlemesini geçirdi; giriş ve çalışma alanı üretim önizlemesinde görsel olarak gözlendi. Bağımsız verifier üç alt ölçütü geçti; P3 adım konumu notu düzeltildi ve yeniden doğrulandı. 36 kutu tamamlandı, 88 açık; M1 tamamlandı, M2 bekliyor.
+- **Bekleyen kontrol:** APP-05.1 için kapanışı engelleyen bulgu yok. APP-05.2 görevden işleme/sonuca bağlama, APP-06 kalıcı kayıt bekliyor. Görsel performans bütçesi APP-13.2'de ölçülecek.
+- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-05.2 - Görevden işlemi ve sonucunu yönet görevini ele almak.
