@@ -1,7 +1,7 @@
 import { applyModuleAction, createCheckEvaluation, type CompanySimulationState } from '../../core/company-contract';
 import { completeGuideStep, type GuideCatalog, type GuideProgress, type GuideStep } from '../../guide/guide-contract';
 import type { OfficeSceneData } from '../../scene/office-geometry';
-import { createInitialStudioState, validateLinkCandidate } from '../../../../00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel Yerleşim/3B Sanal Ofis/network-engine.js';
+import { buildStudioState, validateLink } from './topology';
 
 /**
  * APP-06.3 sınırlı ağ dilimi adaptörü.
@@ -80,13 +80,11 @@ export function readSliceState(state: CompanySimulationState): { devices: SliceD
   return { devices, links };
 }
 
-type StudioStateLike = { nodes: Array<Record<string, unknown>>; links: Array<Record<string, unknown>> };
-
-function studioForValidation(devices: SliceDevice[], links: SliceLink[], sceneData: OfficeSceneData): StudioStateLike {
-  const studio = createInitialStudioState() as unknown as StudioStateLike;
-  studio.nodes = [...devices.map(item => ({ uid: item.uid, modelId: item.modelId, roomId: item.roomId, x: item.x, y: item.y, label: item.personName })), switchNode(sceneData)];
-  studio.links = links.map(link => ({ ...link })) as unknown as Array<Record<string, unknown>>;
-  return studio;
+function studioForValidation(devices: SliceDevice[], links: SliceLink[], sceneData: OfficeSceneData) {
+  return buildStudioState(
+    [...devices.map(item => ({ uid: item.uid, modelId: item.modelId, roomId: item.roomId, x: item.x, y: item.y, label: item.personName })), switchNode(sceneData)],
+    links,
+  );
 }
 
 function switchNode(sceneData: OfficeSceneData) {
@@ -136,7 +134,7 @@ export function connectSliceDevice(
   if (links.some(link => (link.fromUid === device.uid && link.toUid === SLICE_SWITCH_UID) || (link.toUid === device.uid && link.fromUid === SLICE_SWITCH_UID))) {
     return { ok: false, state, message: 'Cihaz zaten anahtara bağlı.' };
   }
-  const validation = validateLinkCandidate(studioForValidation(devices, links, sceneData), sceneData, device.uid, SLICE_SWITCH_UID, SLICE_CABLE_TYPE);
+  const validation = validateLink(studioForValidation(devices, links, sceneData), sceneData, device.uid, SLICE_SWITCH_UID, SLICE_CABLE_TYPE);
   if (!validation.ok) return { ok: false, state, message: validation.reasonTr ?? 'Bağlantı motor doğrulamasından geçemedi.' };
   const link: SliceLink = { id: `slice-link-${device.uid}`, fromUid: device.uid, toUid: SLICE_SWITCH_UID, cableType: SLICE_CABLE_TYPE };
   const applied = applyModuleAction(state, {
@@ -171,7 +169,7 @@ export function evaluateNetworkSliceAttempt(
   // Mevcut bağlantıyı aday gibi yeniden doğrula: motor yinelenen kabloyu reddettiği
   // için aday, o bağlantı hariç durumla sınanır.
   const otherLinks = links.filter(link => !(link.fromUid === device.uid && link.toUid === SLICE_SWITCH_UID) && !(link.toUid === device.uid && link.fromUid === SLICE_SWITCH_UID));
-  const validation = validateLinkCandidate(studioForValidation(devices, otherLinks, sceneData), sceneData, device.uid, SLICE_SWITCH_UID, SLICE_CABLE_TYPE);
+  const validation = validateLink(studioForValidation(devices, otherLinks, sceneData), sceneData, device.uid, SLICE_SWITCH_UID, SLICE_CABLE_TYPE);
   if (!validation.ok) {
     return { ok: false, progress, reason: validation.reasonTr ?? 'Bağlantı doğrulanamadı.', action: 'connect-switch' };
   }

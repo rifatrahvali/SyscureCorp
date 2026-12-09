@@ -1,6 +1,6 @@
 # 00 - BT Hizmet Kapsamı ve Öncelik Sırası
 
-**Son güncelleme:** 08.12.2026
+**Son güncelleme:** 09.12.2026
 **Üst birim:** [DIR-007 - Bilgi Teknolojileri Direktörlüğü](<../DIR-007 - Bilgi Teknolojileri Direktörlüğü.md>)
 
 Bu belge şirket simülasyonunun BT hizmet katmanlarını ve sorumlu birimlerini tanımlar. Uygulama amacı ve sınırlar [Proje Kapsamı](<../../00 - Kurumsal Yönetim/00 - Proje Kapsamı.md>), geliştirme sırası ve tamamlanma ölçütleri [Çalışma Planı](<../../00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) belgesindedir.
@@ -23,6 +23,22 @@ Hizmetler bağımlılıklarına göre beş katmanda ele alınır. [3B Sanal Ofis
 - Ağ, sunucu, kimlik/erişim, güvenlik, uygulama, veri/yedekleme ve son kullanıcı teşhisi ayrı modüllerle ortak şirket durumuna bağlanır. Görev sırası [Çalışma Planı](<../../00 - Kurumsal Yönetim/00 - Çalışma Planı.md>) içindedir.
 - Bölüm başarısı ayar kutusunun durumuyla değil, beklenen istemci/hizmet sonucu ile değerlendirilir. Son kabul bütün çalışanların ihtiyaçlarına uygun bağlantı ve hizmet erişimini kapsar.
 - Kurulum ve yapılandırma adımları tarayıcı simülasyonunda gerçekleşir. Şematik katman çizimi, paket sonucu ve servis durumu birbirinden ayrı gösterilir.
+
+## Onaylı ağ senaryo değerleri (APP-07.1.2)
+
+09.12.2026 tarihinde kullanıcının seçimiyle simülasyon senaryosu, prototip ağ motorunun referans planı olarak kesinleştirildi. Bu değerler tarayıcı simülasyonunun senaryo girdisidir; gerçek altyapı kurulumu veya ölçümü değildir. Değişiklik kararı bu belgede güncellenir.
+
+| VLAN | Ad | Alt ağ | Ağ geçidi | DHCP |
+| --- | --- | --- | --- | --- |
+| 10 | BT ve Yönetim | 10.10.10.0/28 | 10.10.10.1 | Açık |
+| 20 | Teknik CAD-BIM | 10.10.20.0/27 | 10.10.20.1 | Açık |
+| 30 | Finans ve İK | 10.10.30.0/28 | 10.10.30.1 | Açık |
+| 40 | Ticari ve Genel Ofis | 10.10.40.0/27 | 10.10.40.1 | Açık |
+| 50 | VoIP Ses | 10.10.50.0/28 | 10.10.50.1 | Açık |
+| 99 | Misafir Wi-Fi | 10.10.99.0/26 | 10.10.99.1 | Açık |
+| 100 | Sistem Odası Sunucular | 10.10.100.0/28 | 10.10.100.1 | Açık |
+
+Erişim politikası (ACL): Misafir (99) -> Finans ve İK (30) ve sunucular (100) engeli; herhangi kaynaktan sunuculara (100) DNS (UDP 53) izni; herhangi kaynaktan sunuculara (100) tüm protokollere izin (uygulama katmanında HTTPS/SMB); tüm VLAN'lar -> WAN çıkışı.
 
 ## Öğrenme kaynakları
 

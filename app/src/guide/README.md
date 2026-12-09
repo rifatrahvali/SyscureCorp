@@ -55,7 +55,7 @@ Ağ ve sistem uzmanlarının salt okunur incelemesi, [BT hizmet kapsamı](<../..
 
 Servis veya izin dersinde yalnız başarılı ağ kanıtı kabul edilmez. Dosya servisi altyapısı sistemin, kullanıcıya görünen paylaşım/hizmet davranışı ilgili uygulama adaptörünün, grup ve kaynak izinleri kimlik/güvenliğin sorumluluğudur; aynı kural iki modülde çoğaltılmaz. Bu ayrıntılar APP-03'te gerçek BT motoru uygulanmış sayılmaz.
 
-IP/VLAN ve ağ erişim değerleri APP-07'de, sunucu/servis/DNS kararları APP-08'de, grup/izin/politika beklentileri APP-09'da kullanıcı tarafından seçilecektir. Bilinen onaylı değerler ilgili yetkili belgelerden doğrulanarak kullanılacak; bu sözleşme yeni senaryo değeri atamaz.
+IP/VLAN ve ağ erişim değerleri APP-07.1.2 ile kullanıcı tarafından seçildi ve yetkili BT belgesine kaydedildi; sunucu/servis/DNS kararları APP-08'de, grup/izin/politika beklentileri APP-09'da kullanıcı tarafından seçilecektir. Bilinen onaylı değerler ilgili yetkili belgelerden doğrulanarak kullanılacak; bu sözleşme yeni senaryo değeri atamaz.
 
 ## Doğrulama ve devam
 
