@@ -2,12 +2,16 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import sceneData from './generated/office-scene.json';
-import { buildOfficeGeometry, type OfficePickEntry } from './office-geometry';
+import { buildOfficeGeometry, validateOfficeSceneData, type OfficePickEntry } from './office-geometry';
 
 interface OfficeSceneProps {
   onSelect?: (entry: OfficePickEntry) => void;
   onReady?: () => void;
   onError?: (message: string) => void;
+  /** Kontrollü seçim: null olunca sahnedeki vurgu temizlenir; kayıt veya rehber durumu değişmez. */
+  selectedEntryId?: string | null;
+  /** Arama sonucuna odaklanma isteği; nonce aynı öğenin yeniden odaklanmasını sağlar. */
+  focusRequest?: { entryId: string; nonce: number } | null;
 }
 
 interface CameraRig {
@@ -65,9 +69,11 @@ function disposeScene(root: THREE.Object3D) {
   geometries.forEach(geometry => geometry.dispose());
 }
 
-export function OfficeScene({ onSelect, onReady, onError }: OfficeSceneProps) {
+export function OfficeScene({ onSelect, onReady, onError, selectedEntryId, focusRequest }: OfficeSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const rigRef = useRef<CameraRig | null>(null);
+  const syncSelectionRef = useRef<((entryId: string | null) => void) | null>(null);
+  const focusEntryRef = useRef<((entryId: string) => void) | null>(null);
   const callbacks = useRef({ onSelect, onReady, onError });
 
   useEffect(() => {
@@ -85,7 +91,7 @@ export function OfficeScene({ onSelect, onReady, onError }: OfficeSceneProps) {
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
     } catch {
-      callbacks.current.onError?.('WebGL açılamadı. Tarayıcının 3B desteğini kontrol edin.');
+      callbacks.current.onError?.('WebGL desteklenmiyor veya açılamadı. Tarayıcının 3B desteğini kontrol edip sahneyi yeniden deneyin.');
       canvas.remove();
       return;
     }
@@ -132,7 +138,26 @@ export function OfficeScene({ onSelect, onReady, onError }: OfficeSceneProps) {
     fill.position.set(-900, 720, -680);
     scene.add(fill);
 
-    const geometry = buildOfficeGeometry(sceneData);
+    const dataErrors = validateOfficeSceneData(sceneData);
+    if (dataErrors.length) {
+      callbacks.current.onError?.(`Sahne verisi eksik veya bozuk (${dataErrors[0]}) Sahneyi yeniden deneyin.`);
+      controls.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
+      canvas.remove();
+      return;
+    }
+    let geometry: ReturnType<typeof buildOfficeGeometry>;
+    try {
+      geometry = buildOfficeGeometry(sceneData);
+    } catch {
+      callbacks.current.onError?.('Sahne çizimi oluşturulamadı. Sahneyi yeniden deneyin.');
+      controls.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
+      canvas.remove();
+      return;
+    }
     scene.add(geometry.root);
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
@@ -156,6 +181,35 @@ export function OfficeScene({ onSelect, onReady, onError }: OfficeSceneProps) {
         ?? null;
     };
 
+    const applySelection = (entryId: string | null, object?: THREE.Object3D) => {
+      setHighlight(selected, 0);
+      selected = null;
+      if (!entryId) return;
+      const target = object ?? geometry.byId.get(entryId);
+      selected = geometry.highlightMeshes.get(entryId) ?? (target instanceof THREE.Mesh ? target : null);
+      setHighlight(selected, 0xa45539);
+    };
+    const focusCameraOn = (object: THREE.Object3D, distance: number) => {
+      const target = object.getWorldPosition(new THREE.Vector3());
+      const currentOffset = camera.position.clone().sub(controls.target);
+      const azimuth = Math.atan2(currentOffset.x, currentOffset.z);
+      const polar = controls.getPolarAngle();
+      const position = new THREE.Vector3(
+        target.x + distance * Math.sin(polar) * Math.sin(azimuth),
+        target.y + distance * Math.cos(polar),
+        target.z + distance * Math.sin(polar) * Math.cos(azimuth),
+      );
+      setCameraPosition(rig, position, target, polar);
+    };
+    syncSelectionRef.current = entryId => applySelection(entryId);
+    focusEntryRef.current = entryId => {
+      const object = geometry.byId.get(entryId);
+      if (!object) return;
+      applySelection(entryId, object);
+      const entry = geometry.entries.get(object);
+      focusCameraOn(object, entry?.kind === 'room' ? 900 : 320);
+    };
+
     const handleDown = (event: PointerEvent) => {
       down = { x: event.clientX, y: event.clientY };
     };
@@ -164,31 +218,19 @@ export function OfficeScene({ onSelect, onReady, onError }: OfficeSceneProps) {
       const hit = hitAt(event);
       const entry = hit && geometry.entries.get(hit.object);
       if (!entry) return;
-      setHighlight(selected, 0);
-      selected = geometry.highlightMeshes.get(entry.id) ?? (hit.object instanceof THREE.Mesh ? hit.object : null);
-      setHighlight(selected, 0xa45539);
+      applySelection(entry.id, hit.object);
       callbacks.current.onSelect?.(entry);
     };
     const handleDoubleClick = (event: MouseEvent) => {
       const hit = hitAt(event);
       if (!hit) return;
-      const target = hit.object.getWorldPosition(new THREE.Vector3());
-      const currentOffset = camera.position.clone().sub(controls.target);
-      const azimuth = Math.atan2(currentOffset.x, currentOffset.z);
-      const polar = controls.getPolarAngle();
-      const distance = 320;
-      const position = new THREE.Vector3(
-        target.x + distance * Math.sin(polar) * Math.sin(azimuth),
-        target.y + distance * Math.cos(polar),
-        target.z + distance * Math.sin(polar) * Math.cos(azimuth),
-      );
-      setCameraPosition(rig, position, target, polar);
+      focusCameraOn(hit.object, 320);
     };
     const handleContextLost = (event: Event) => {
       event.preventDefault();
       contextLost = true;
       cancelAnimationFrame(frame);
-      callbacks.current.onError?.('3B sahne bağlantısı kesildi. Ofisi kapatıp yeniden açın.');
+      callbacks.current.onError?.('3B sahne bağlantısı kesildi. Sahneyi yeniden deneyin.');
     };
     canvas.addEventListener('pointerdown', handleDown);
     canvas.addEventListener('click', handleClick);
@@ -208,8 +250,15 @@ export function OfficeScene({ onSelect, onReady, onError }: OfficeSceneProps) {
     let firstFrame = true;
     const animate = () => {
       if (contextLost) return;
-      controls.update();
-      renderer.render(scene, camera);
+      try {
+        controls.update();
+        renderer.render(scene, camera);
+      } catch {
+        contextLost = true;
+        cancelAnimationFrame(frame);
+        callbacks.current.onError?.('3B sahne çizimi durdu. Sahneyi yeniden deneyin.');
+        return;
+      }
       if (firstFrame) {
         firstFrame = false;
         callbacks.current.onReady?.();
@@ -227,6 +276,8 @@ export function OfficeScene({ onSelect, onReady, onError }: OfficeSceneProps) {
       canvas.removeEventListener('dblclick', handleDoubleClick);
       canvas.removeEventListener('webglcontextlost', handleContextLost);
       rigRef.current = null;
+      syncSelectionRef.current = null;
+      focusEntryRef.current = null;
       controls.dispose();
       disposeScene(geometry.root);
       key.shadow.dispose();
@@ -235,6 +286,14 @@ export function OfficeScene({ onSelect, onReady, onError }: OfficeSceneProps) {
       canvas.remove();
     };
   }, []);
+
+  useEffect(() => {
+    syncSelectionRef.current?.(selectedEntryId ?? null);
+  }, [selectedEntryId]);
+
+  useEffect(() => {
+    if (focusRequest) focusEntryRef.current?.(focusRequest.entryId);
+  }, [focusRequest]);
 
   const reset = () => {
     if (rigRef.current) setCameraPosition(rigRef.current, OVERVIEW_POSITION, OVERVIEW_TARGET, DIAGONAL_POLAR);

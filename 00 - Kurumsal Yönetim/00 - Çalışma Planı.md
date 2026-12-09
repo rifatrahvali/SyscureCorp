@@ -11,13 +11,13 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 
 ## Şimdiki hedef
 
-**APP-04.1 - Onaylı ofisi yeni uygulamaya taşı** tamamlandı; bağımsız kod ve son tarayıcı doğrulaması geçti. Kullanıcının görev görev ilerleme isteğiyle burada duruldu. Sıradaki görev **APP-04.2 - Sahneye erişimi ve hata durumlarını tamamla** henüz başlatılmadı.
+**APP-04.2 - Sahneye erişimi ve hata durumlarını tamamla** tamamlandı; bağımsız verifier kontrolü geçti ve APP-04/M1 kapandı. Sıradaki görev **APP-05.1 - Rehber merkezli arayüzü uygula** henüz başlatılmadı.
 
 ## Durum
 
-- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 28'i tamamlandı (APP-01–APP-03 ve APP-04.1 ana/alt görevleri), 96'sı açıktır.
-- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi ve onaylı 3B ofisin çizim/kamera/seçim aktarımı hazır. APP-04.2 açık olduğundan M1 açık. Rehber/kayıt sözleşmeleri henüz arayüze veya kalıcı depoya bağlı değil; uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
-- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2 ve APP-04.1'i güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı.
+- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 32'si tamamlandı (APP-01–APP-04 ana/alt görevleri), 92'si açıktır.
+- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi ve onaylı 3B ofisin çizim/kamera/seçim ile arama/kart/hata durumları hazır; M1 tamamlandı. Rehber/kayıt sözleşmeleri henüz arayüze veya kalıcı depoya bağlı değil; uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
+- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1 ve APP-04.2'yi güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. OpenCode verifier modeli, kullanıcının onayıyla `sync_agents.py` eşlemesinde hızlı modele (`deepseek-v4.1-flash-free`) alındı; Codex/Antigravity setleri değişmedi.
 - **Kaynak:** Şirket/ofis belgeleri, sahne verisi ve çalışan prototip yeni uygulamanın aktarım kaynaklarıdır.
 - **Yayın:** Cloudflare hesabı ve ücretsiz plan erişimi kontrol edilmedi. Yayın URL'si, başarılı yapı sürümü ve geri dönüş sürümü henüz yok.
 
@@ -67,7 +67,7 @@ Bölüm sahibi işi yürütür; QA/doğrulayıcı teslimi bağımsız kontrol ed
 | Kapı | Geçildiğinde elde edilen sonuç | Görev aralığı | Durum |
 | --- | --- | --- | --- |
 | M0 | Kaynaklar ve geri dönüş noktası korundu | APP-01 | Tamamlandı - APP-01.2 bağımsız kontrolü geçti |
-| M1 | Yeni uygulama, şirket sözleşmesi ve 3B ofis çalışıyor | APP-02 - APP-04 | Bekliyor |
+| M1 | Yeni uygulama, şirket sözleşmesi ve 3B ofis çalışıyor | APP-02 - APP-04 | Tamamlandı - APP-04.2 bağımsız kontrolü geçti |
 | M2 | İlk görev, bağlantı, yerel devam ve JSON yedeği uçtan uca çalışıyor | APP-05, APP-06.3 | Bekliyor |
 | M3 | Bütün BT bölümleri ortak şirket durumuna bağlandı | APP-07 - APP-12 | Bekliyor |
 | M4 | 44 kişinin bütünleşik kabulü ve kalite kontrolleri geçti | APP-13 | Bekliyor |
@@ -232,14 +232,24 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 - **Uygulama:** [Sahne bileşeni](<../app/src/scene/OfficeScene.tsx>) kamera, seçim ve WebGL kaynaklarını yönetir; [geometri modülü](<../app/src/scene/office-geometry.ts>) yerleşimi çizer. Sahneyi kapatıp yeniden açma, oda ve masa seçimi, görünür vurgu ve 45°/90° kamera yerel Chromium'da geçti. Ortak şirket durumu ve rehber/kayıt sözleşmesi bu çizim katmanına karıştırılmadı.
 - **Görsel karşılaştırma:** Ana ajan eski prototip ile yeni üretim önizlemesini aynı genel kamera açısından tarayıcıda karşılaştırdı; oda/masa/koridor ve sistem odası yerleşimi korundu. Bağımsız incelemenin kaidenin zemini örttüğü bulgusu eski kotlarla düzeltildi; son görüntüde oda ve koridor zeminleri görünür. Görsel çizim ayrıntıları piksel düzeyinde aynı değildir; kaynak kimlikleri ve temel görünüm/etkileşim kararları doğrulandı.
 - **Kontroller ve sınır:** Son `npm run verify` tür/lint, 82 birim testi, 2 Chromium testi ve üretim derlemesini geçirdi. Kaynak sayısını arayüzde referanstan okuma ve şematik kabini seçilebilir kılma değişiklikleri sonrası tür/lint/derleme tekrar geçti. 16 korunan kaynak dosyasının SHA-256 değeri aynı; [Three.js MIT bildirimi](<../app/public/licenses/three-MIT.txt>) kaynakla birebir ve üretim paketinde var. Son derleme yaklaşık 786 kB JavaScript parçası için optimizasyon uyarısı verdi; performans bütçesi APP-13.2'de ölçülecek. Eski prototip silinmedi, yayın yapılmadı.
-- [ ] **APP-04.2 - Sahneye erişimi ve hata durumlarını tamamla.**
-  - [ ] APP-04.2.1 - Etiketler yanında kişi/birim/oda araması kur; sonuca odaklanırken aktif rehber adımını koru.
-  - [ ] APP-04.2.2 - Seçilen öğenin kısa kartını ve Göreve dön eylemini kur; kart kapatılınca yanlış seçim veya kayıt değişikliği oluşmasın.
-  - [ ] APP-04.2.3 - Yükleniyor, eksik dosya, WebGL desteklenmiyor ve sahne kaybı durumlarını anlaşılır geri bildirimle ele al.
+- [x] **APP-04.2 - Sahneye erişimi ve hata durumlarını tamamla.**
+  - [x] APP-04.2.1 - Etiketler yanında kişi/birim/oda araması kur; sonuca odaklanırken aktif rehber adımını koru.
+  - [x] APP-04.2.2 - Seçilen öğenin kısa kartını ve Göreve dön eylemini kur; kart kapatılınca yanlış seçim veya kayıt değişikliği oluşmasın.
+  - [x] APP-04.2.3 - Yükleniyor, eksik dosya, WebGL desteklenmiyor ve sahne kaybı durumlarını anlaşılır geri bildirimle ele al.
 
 **Bitiş ölçütü:** Onaylı ofis korunuyor; arama, kamera ve seçim çalışıyor; sahne hatası sessiz boş ekran oluşturmuyor.
 
-**Tamamlanma kanıtı / bağımsız doğrulayıcı:** APP-04.1 kanıtı yukarıda; verifier rolü kaynak, kod, kamera/vurgu/durum, lisans ve düzeltmeleri bağımsız denetledi. Son tarayıcı görüntüsünü ana ajan gözledi. APP-04.2 ve APP-04 paket kapısı açık.
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** APP-04.1 kanıtı yukarıda; verifier rolü kaynak, kod, kamera/vurgu/durum, lisans ve düzeltmeleri bağımsız denetledi. Son tarayıcı görüntüsünü ana ajan gözledi. APP-04.2 kanıtı aşağıda; verifier üç alt ölçütü ve APP-04 bitiş ölçütünü bağımsız geçti (üç P3 notu düzeltildi ve yeniden doğrulandı). APP-04 paket kapısı ve M1 kapandı.
+
+#### APP-04.2 uygulama kanıtı (bağımsız doğrulandı)
+
+09.12.2026 - Ana ajan uyguladı; verifier rolü güncel diskte bağımsız kontrol etti, P3 düzeltmeleri yeniden doğrulandı.
+
+- **Arama:** [Arama dizini](<../app/src/scene/office-search.ts>) üretilmiş sahne JSON'undan 44 kişi/masa ve 29 odayı türetir; ikinci elle liste yoktur. Türkçe katlamalı (İ/ı, ş/ğ/ü/ö/ç ve ASCII yazım) kişi adı, birim kodu/adı ve oda adı/kimliğiyle aranır. Sonuç seçilince [sahne bileşeni](<../app/src/scene/OfficeScene.tsx>) kamerayı öğeye odaklayıp vurgular; rehber arayüzü ve kalıcı kayıt henüz olmadığından aktif rehber adımı ve kayıt bu yoldan etkilenmez.
+- **Kart:** Seçim kartında kimlik, oda ve birim bilgisi; **Göreve dön** (kartı kapatır, odağı sahne alanına döndürür, vurguyu korur) ve **Kapat** (kartı ve vurguyu temizler) eylemleri var. Tarayıcı testi kart kapatma sonrası `localStorage` anahtar sayısının değişmediğini doğruladı.
+- **Hata durumları:** Yükleniyor göstergesi; eksik/bozuk sahne verisinde [doğrulama](<../app/src/scene/office-geometry.ts>) ve çizim hatasında anlaşılır metin; WebGL açılamadığında ayrı metin; sahne bağlantısı kaybında (`webglcontextlost`) durma ve metin. Hata hâlinde sahne ve ölü kamera düğmeleri kaldırılır; açıklama ve **Sahneyi yeniden dene** sahne alanının içinde ortalı panelde görünür, destek hâlâ yoksa yeniden deneme hatayı tekrar gösterir. Erken çıkışlar WebGL bağlamını da bırakır; çizim döngüsündeki hata "yükleniyor"da takılmadan aynı hata yoluna döner. Sessiz boş ekran oluşmaz.
+- **Kontroller:** Ana ajanın son `npm run verify` hattı tür/lint, 90 birim testi (arama dosyasında 8 test) ve 6 Chromium testi (arama→kart→Göreve dön/Kapat, sonuçsuz arama, WebGL yok, sahne kaybı→yeniden deneme) ile üretim derlemesini geçirdi. Ana ajan üretim önizlemesinde arama kutusu, hazır sahne ve WebGL hata panelini gözledi. Korunan prototip/şirket belgelerine dokunulmadı; ürün kodu değişiklikleri yalnız `app/src/app`, `app/src/scene` ve `app/tests` altındadır; ayrıca bu plan güncellemesi ile ajan model eşlemesi ([sync_agents.py](<../.agents/sync_agents.py>), [.opencode/agents/verifier.md](<../.opencode/agents/verifier.md>)) vardır.
+- **Sınır:** Bağımsız verifier alt ajanı önce model kullanılamadığı için açılamadı; kullanıcının onayıyla OpenCode verifier eşlemesi hızlı modele alınarak kontrol tamamlandı (Codex/Antigravity setleri değişmedi). Bozuk sahne verisinin tam kullanıcı paneli, verinin derleme zamanı importu nedeniyle kaynak değiştirmeden tarayıcıda tetiklenemedi; yol birim ve kod kanıtıyla doğrulandı. Uzak CI/yayın ve performans bütçesi değişmedi.
 
 ### APP-05 - Rehber ve sade ekran akışı
 
@@ -416,16 +426,16 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 | --- | --- | --- |
 | BT senaryosu IP/VLAN, servis ve izin değerleri | İlgili yetkili BT belgesi; kullanıcı karar verir | APP-07.1.2, APP-08.1.3, APP-09.1.3 |
 | Eski kayıt biçimi ve yayın origin'i farklılığı | Korunan örnek kayıt ve geçiş testi | APP-01.1.3, APP-06.2, APP-14.2.3 |
-| Hedef ekranlar, temsili cihazlar ve ölçüm bütçesi | Test ölçütleri; sonuçlar bu görevlerde izlenir | APP-04.2, APP-13.2 |
+| Hedef ekranlar, temsili cihazlar ve ölçüm bütçesi | Test ölçütleri; sonuçlar bu görevde izlenir | APP-13.2 |
 | Uzak CI çalıştırması ve yayın kapısı | Yerel yapılandırma hazır; GitHub yürütmesi ve gerçek yayın bağımlılığı yayın hazırlığında doğrulanır | APP-14.1, APP-14.2 |
 | Ücretsiz yayın hesabına erişim | Kullanıcının hesabında yayın sırasında doğrulanır | APP-14.2.1 |
 | Dar ekran kullanılabilirliği | Yeni uygulamanın görev akışında doğrulanır | APP-13.2.1 |
 
 ## Aktif devir notu
 
-- **Tarih / Ajan:** 09.12.2026 - Codex.
-- **Mevcut alt görev:** APP-04.1 tamamlandı; tek görev sonunda duruldu.
-- **Son doğrulanan sonuç:** Yetkili sahne JSON'u statik uygulamaya üretiliyor; 29 oda, 44 kişi/masa ve 45 donatı korunuyor. 3B çizim, kamera, oda/masa seçimi, kapatıp açma ve kaynak temizliği ayrı bileşende çalışıyor. Kaide/zemin bulgusu düzeltildi; eski 16 kaynak dosyası aynı.
-- **Son kontrol:** Son `npm run verify` tür/lint, 82 birim testi, 2 Chromium testi ve derlemeyi geçirdi. Ana ajan eski/yeni genel kamera görünümünü ve son zemini tarayıcıda gözledi; verifier kod ve kaynak kontrollerini bağımsız tamamladı. 28 kutu tamamlandı, 96 açık; APP-04 ve M1 açık.
-- **Bekleyen kontrol:** APP-04.1 için kapanışı engelleyen bulgu yok. APP-04.2 arama, görev kartı ve sahne hata durumları; APP-05 rehber ekranı; APP-06 kalıcı kayıt bekliyor. Görsel performans bütçesi APP-13.2'de ölçülecek.
-- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-04.2 - Sahneye erişimi ve hata durumlarını tamamla görevini ele almak.
+- **Tarih / Ajan:** 09.12.2026 - OpenCode ana ajanı.
+- **Mevcut alt görev:** APP-04.2 tamamlandı ve kapatıldı; APP-04 ile M1 kapandı. Tek görev sonunda duruldu.
+- **Son doğrulanan sonuç:** Arama dizini üretilmiş sahne JSON'undan türetiliyor (44 kişi/masa, 29 oda); sonuç kamera odağı + vurgu + kart açıyor. Göreve dön kartı kapatıp odağı sahneye döndürürken vurguyu koruyor; Kapat vurguyu temizliyor ve `localStorage` değişmiyor. WebGL yokluğu, eksik/bozuk veri ve sahne kaybı sahne alanındaki ortalı hata paneli + yeniden deneme gösteriyor; hatada ölü sahne/düğme kalmıyor, erken çıkışlar bağlamı bırakıyor ve bozuk dizi/öğe koruması modül yükünü düşürmüyor. Korunan prototip/şirket belgelerine dokunulmadı.
+- **Son kontrol:** Ana ajanın son `npm run verify` hattı tür/lint, 90 birim testi, 6 Chromium testi (hata sonrası boş sahne ve tekrar denemede yeniden hata kontrolleri dahil) ve üretim derlemesini geçirdi; WebGL hata paneli üretim önizlemesinde görsel olarak gözlendi. Bağımsız verifier (hızlı OpenCode modeli, kullanıcının onayıyla sync eşlemesinde) üç alt ölçütü ve APP-04 bitiş ölçütünü geçti; üç P3 notu düzeltildi ve yeniden doğrulandı. 32 kutu tamamlandı, 92 açık; M1 tamamlandı.
+- **Bekleyen kontrol:** APP-04.2 için kapanışı engelleyen bulgu yok. APP-05 rehber ekranı ve APP-06 kalıcı kayıt bekliyor. Görsel performans bütçesi APP-13.2'de ölçülecek.
+- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-05.1 - Rehber merkezli arayüzü uygula görevini ele almak.

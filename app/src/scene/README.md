@@ -6,4 +6,6 @@
 
 Mevcut [Three.js MIT bildirimi](<../../public/licenses/three-MIT.txt>) statik pakette korunur. Orijinal prototip dosyaları geçiş tamamlanana kadar yerlerinde kalır.
 
-APP-04.1 doğrulaması kaynak kimliklerinin eşleşmesini, masa/oda seçimini, kamera bakışlarını, açıp kapatınca kaynak temizliğini ve eski sahneyle görsel karşılaştırmayı kapsar. Arama, rehber, cihaz yerleştirme ve kalıcı kayıt sonraki görevlerdedir.
+APP-04.1 doğrulaması kaynak kimliklerinin eşleşmesini, masa/oda seçimini, kamera bakışlarını, açıp kapatınca kaynak temizliğini ve eski sahneyle görsel karşılaştırmayı kapsar.
+
+APP-04.2 ile [arama dizini](<office-search.ts>) kişi/birim/oda için etiketlerin yanına arama ekler: sonuç seçilince kamera öğeye odaklanır ve seçim kartı açılır; aktif rehber adımına veya kayda dokunulmaz (rehber arayüzü ve kalıcı kayıt APP-05/APP-06'dadır). Karttaki **Göreve dön** kartı kapatıp odağı sahne alanına döndürürken vurguyu korur; **Kapat** vurguyu da temizler ve hiçbir kayda yazmaz. Yükleniyor göstergesi, eksik/bozuk sahne verisi ([doğrulama](<office-geometry.ts>)), desteklenmeyen WebGL ve sahne bağlantısı kaybı (`webglcontextlost`) anlaşılır hata metni ve **Sahneyi yeniden dene** eylemiyle gösterilir; sessiz boş ekran oluşmaz. Rehber, cihaz yerleştirme ve kalıcı kayıt sonraki görevlerdedir.

@@ -12,7 +12,27 @@ type SceneDesk = { id: string; code: string; name: string; roomId: string; unitC
 type SceneFixture = { id: string; type: string; label?: string; name?: string; roomId: string; rect: Rect };
 export type OfficeSceneData = { meta: { footprint: Footprint }; corridors: Array<{ rect: Rect; name?: string }>; rooms: SceneRoom[]; desks: SceneDesk[]; fixtures: SceneFixture[] };
 export type OfficePickEntry = { kind: 'room' | 'desk' | 'fixture'; id: string; name: string; roomId?: string; personId?: string; unitCode?: string; unitName?: string };
-export type OfficeGeometry = { root: THREE.Group; pickables: THREE.Object3D[]; entries: Map<THREE.Object3D, OfficePickEntry>; highlightMeshes: Map<string, THREE.Mesh> };
+export type OfficeGeometry = { root: THREE.Group; pickables: THREE.Object3D[]; entries: Map<THREE.Object3D, OfficePickEntry>; highlightMeshes: Map<string, THREE.Mesh>; byId: Map<string, THREE.Object3D> };
+
+/** Eksik veya bozuk sahne verisini çizimden önce bildirir; hata sessiz boş ekrana dönüşmez. */
+export function validateOfficeSceneData(data: unknown): string[] {
+  const errors: string[] = [];
+  if (!data || typeof data !== 'object') return ['Sahne verisi bulunamadı.'];
+  const record = data as Record<string, unknown>;
+  const footprint = (record.meta as Record<string, unknown> | undefined)?.footprint as Record<string, unknown> | undefined;
+  if (!footprint || typeof footprint.width !== 'number' || typeof footprint.height !== 'number') errors.push('Sahne ölçüsü (meta.footprint) eksik.');
+  const required: Record<string, string[]> = { rooms: ['id', 'name', 'rect'], desks: ['id', 'code', 'name', 'roomId', 'rect'], fixtures: ['id', 'type', 'roomId', 'rect'] };
+  for (const [key, fields] of Object.entries(required)) {
+    const list = record[key];
+    if (!Array.isArray(list) || list.length === 0) { errors.push(`Sahne listesi eksik: ${key}`); continue; }
+    list.forEach((entry, index) => {
+      if (!entry || typeof entry !== 'object') { errors.push(`${key}[${index}] geçersiz.`); return; }
+      const item = entry as Record<string, unknown>;
+      for (const field of fields) if (item[field] === undefined || item[field] === null || item[field] === '') errors.push(`${key}[${index}].${field} eksik.`);
+    });
+  }
+  return [...new Set(errors)];
+}
 
 const floorColors: Record<string, number> = { open: 0xe2efec, 'semi-open': 0xeaf1ee, closed: 0xebe4d3, restricted: 0xd5dddd };
 const palette = { wall: 0x2b4142, wood: 0xc89d6c, edge: 0x8a643b, chair: 0x334e4c, table: 0xd1b088, metal: 0x627370, rack: 0x1e3332, rackPanel: 0x365250, accent: 0xa45539, light: 0xe9e4d7, sample: 0xb0664b };
@@ -50,14 +70,14 @@ function buildWalls(root: THREE.Group, data: OfficeSceneData) { const segs=wallS
 }
 
 export function buildOfficeGeometry(data: OfficeSceneData): OfficeGeometry {
-  const root = new THREE.Group(); const pickables: THREE.Object3D[] = []; const entries = new Map<THREE.Object3D, OfficePickEntry>(); const highlightMeshes = new Map<string, THREE.Mesh>(); const fp = data.meta.footprint;
+  const root = new THREE.Group(); const pickables: THREE.Object3D[] = []; const entries = new Map<THREE.Object3D, OfficePickEntry>(); const highlightMeshes = new Map<string, THREE.Mesh>(); const byId = new Map<string, THREE.Object3D>(); const fp = data.meta.footprint;
   const ground = addBox(root, 6400, 0.2, 4400, 0xece6d6, new THREE.Vector3(0, -6.2, 0)); ground.receiveShadow = true;
   const plinth = addBox(root, fp.width + 24, 6, fp.height + 24, 0xd8d7cb, new THREE.Vector3(0, -3, 0)); plinth.receiveShadow = true;
   const grid = new THREE.GridHelper(3200, 64, 0xc7c3b4, 0xdcd7c8); grid.position.y = -5.8; grid.material.opacity = 0.45; (grid.material as THREE.Material).transparent = true; root.add(grid);
   for (const corridor of data.corridors) { const p = world(corridor.rect.x + corridor.rect.w / 2, corridor.rect.y + corridor.rect.h / 2, fp); addBox(root, corridor.rect.w, 0.5, corridor.rect.h, 0xf4f0e4, new THREE.Vector3(p.x, 0, p.z)); }
   for (const room of data.rooms) {
     const p = world(room.rect.x + room.rect.w / 2, room.rect.y + room.rect.h / 2, fp); const floor = addBox(root, room.rect.w - 2, 0.6, room.rect.h - 2, floorColors[room.privacy ?? 'open'] ?? floorColors.open, new THREE.Vector3(p.x, 0.3, p.z));
-    const entry: OfficePickEntry = { kind: 'room', id: room.id, name: room.name }; floor.userData.entry = entry; pickables.push(floor); entries.set(floor, entry);
+    const entry: OfficePickEntry = { kind: 'room', id: room.id, name: room.name }; floor.userData.entry = entry; pickables.push(floor); entries.set(floor, entry); byId.set(entry.id, floor);
     const sub = room.units?.length === 1 ? `${room.units[0].code} · ${room.category ?? ''}` : room.category ?? ''; const tag = label(room.name, sub, room.privacy === 'restricted' ? '#fbf9f3' : '#1e3332', room.privacy === 'restricted' ? '#a45539' : '#234c49', 25); tag.position.set(p.x, room.privacy === 'open' ? 68 : 102, p.z); root.add(tag);
   }
   buildWalls(root, data);
@@ -67,7 +87,7 @@ export function buildOfficeGeometry(data: OfficeSceneData): OfficeGeometry {
     const top = new THREE.Mesh(new THREE.BoxGeometry(tableW, 2.4, tableD), material(palette.wood, { roughness: 0.62 })); top.position.set(0, 22.5, tableZ); top.castShadow = true; group.add(top); highlightMeshes.set(desk.id, top);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(2, 21.3, 2), leg); l.position.set(sx * (tableW / 2 - 2.5), 10.65, tableZ + sz * (tableD / 2 - 2.5)); group.add(l); }
     const seat = new THREE.Mesh(new THREE.BoxGeometry(15, 2.4, 13), chair); seat.position.set(0, 14, desk.rect.h * .25); group.add(seat); const back = new THREE.Mesh(new THREE.BoxGeometry(14, 15, 2.5), chair); back.position.set(0, 21.5, desk.rect.h * .25 + 5.6); group.add(back);
-    const hit = new THREE.Mesh(new THREE.BoxGeometry(desk.rect.w, 34, desk.rect.h), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 17; const entry: OfficePickEntry = { kind: 'desk', id: desk.id, name: desk.name, roomId: desk.roomId, personId: desk.code, unitCode: desk.unitCode, unitName: desk.unitName }; hit.userData.entry = entry; group.add(hit); pickables.push(hit); entries.set(hit, entry); root.add(group);
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(desk.rect.w, 34, desk.rect.h), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 17; const entry: OfficePickEntry = { kind: 'desk', id: desk.id, name: desk.name, roomId: desk.roomId, personId: desk.code, unitCode: desk.unitCode, unitName: desk.unitName }; hit.userData.entry = entry; group.add(hit); pickables.push(hit); entries.set(hit, entry); byId.set(entry.id, hit); root.add(group);
     const tag = label(desk.name, desk.code, '#1e3332', '#4e6460', 9); tag.position.set(p.x, 12, p.z - 2); root.add(tag);
   }
   for (const fx of data.fixtures) {
@@ -83,6 +103,7 @@ export function buildOfficeGeometry(data: OfficeSceneData): OfficeGeometry {
       body.userData.entry = entry;
       pickables.push(body);
       entries.set(body, entry);
+      byId.set(entry.id, body);
       highlightMeshes.set(fx.id, body);
       const tag = label(entry.name, '', '#fbf9f3', '#a45539', 13);
       tag.position.set(p.x, 81, p.z);
@@ -102,7 +123,7 @@ export function buildOfficeGeometry(data: OfficeSceneData): OfficeGeometry {
       for (const sy of [22, 36, 50]) addBox(root, fx.rect.w, 1.8, fx.rect.h, palette.table, new THREE.Vector3(p.x, sy, p.z));
     }
     else object = addBox(root, fx.rect.w, 2, fx.rect.h, palette.sample, new THREE.Vector3(p.x, 24.4, p.z));
-    object.userData.entry = entry; pickables.push(object); entries.set(object, entry);
+    object.userData.entry = entry; pickables.push(object); entries.set(object, entry); byId.set(entry.id, object);
   }
-  return { root, pickables, entries, highlightMeshes };
+  return { root, pickables, entries, highlightMeshes, byId };
 }

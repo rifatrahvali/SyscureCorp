@@ -156,7 +156,7 @@ def render_opencode_agent_md(agent: dict[str, str]) -> str:
     name = agent["name"].strip()
     description = agent["description"].strip()
     instructions = agent["developer_instructions"].strip()
-    model = OPENCODE_FAST_MODEL if name == "explorer" else OPENCODE_MAIN_MODEL
+    model = OPENCODE_FAST_MODEL if name in ("explorer", "verifier") else OPENCODE_MAIN_MODEL
 
     lines = [
         "---",
