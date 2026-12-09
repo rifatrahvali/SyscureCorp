@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialSimulation } from '../../src/core/company-contract';
 import { createGuideProgress } from '../../src/guide/guide-contract';
-import { orientationCatalog } from '../../src/guide/orientation-catalog';
+import { orientationCatalog } from '../../src/guide/guide-catalog';
 import { createSaveRecord, type SaveContext } from '../../src/storage/save-contract';
 import { storedSequenceOf, unwrapStoredSave } from '../../src/storage/indexeddb-save';
 import { companyReference, companyReferenceRevision } from '../../src/core/company-reference';

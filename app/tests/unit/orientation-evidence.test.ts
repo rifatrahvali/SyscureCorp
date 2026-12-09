@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createInitialSimulation } from '../../src/core/company-contract';
 import { createGuideProgress } from '../../src/guide/guide-contract';
 import { evaluateOrientationAttempt } from '../../src/guide/orientation-evidence';
-import { orientationCatalog } from '../../src/guide/orientation-catalog';
+import { orientationCatalog } from '../../src/guide/guide-catalog';
 
 const state = createInitialSimulation('test-ref');
 const step = orientationCatalog.steps[0];

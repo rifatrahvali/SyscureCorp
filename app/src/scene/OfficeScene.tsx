@@ -12,6 +12,8 @@ interface OfficeSceneProps {
   selectedEntryId?: string | null;
   /** Arama sonucuna odaklanma isteği; nonce aynı öğenin yeniden odaklanmasını sağlar. */
   focusRequest?: { entryId: string; nonce: number } | null;
+  /** APP-06.3 dilimi: yerleştirilen cihazlar sahnede işaretle gösterilir (sahne verisi değişmez). */
+  sliceDevices?: ReadonlyArray<{ uid: string; x: number; y: number }>;
 }
 
 interface CameraRig {
@@ -69,9 +71,10 @@ function disposeScene(root: THREE.Object3D) {
   geometries.forEach(geometry => geometry.dispose());
 }
 
-export function OfficeScene({ onSelect, onReady, onError, selectedEntryId, focusRequest }: OfficeSceneProps) {
+export function OfficeScene({ onSelect, onReady, onError, selectedEntryId, focusRequest, sliceDevices }: OfficeSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const rigRef = useRef<CameraRig | null>(null);
+  const markersRef = useRef<THREE.Group | null>(null);
   const syncSelectionRef = useRef<((entryId: string | null) => void) | null>(null);
   const focusEntryRef = useRef<((entryId: string) => void) | null>(null);
   const callbacks = useRef({ onSelect, onReady, onError });
@@ -159,6 +162,10 @@ export function OfficeScene({ onSelect, onReady, onError, selectedEntryId, focus
       return;
     }
     scene.add(geometry.root);
+    const markers = new THREE.Group();
+    markers.name = 'slice-device-markers';
+    scene.add(markers);
+    markersRef.current = markers;
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let down: { x: number; y: number } | null = null;
@@ -276,6 +283,7 @@ export function OfficeScene({ onSelect, onReady, onError, selectedEntryId, focus
       canvas.removeEventListener('dblclick', handleDoubleClick);
       canvas.removeEventListener('webglcontextlost', handleContextLost);
       rigRef.current = null;
+      markersRef.current = null;
       syncSelectionRef.current = null;
       focusEntryRef.current = null;
       controls.dispose();
@@ -294,6 +302,30 @@ export function OfficeScene({ onSelect, onReady, onError, selectedEntryId, focus
   useEffect(() => {
     if (focusRequest) focusEntryRef.current?.(focusRequest.entryId);
   }, [focusRequest]);
+
+  useEffect(() => {
+    const markers = markersRef.current;
+    if (!markers) return;
+    for (const child of [...markers.children]) {
+      markers.remove(child);
+      if (child instanceof THREE.Mesh) {
+        child.geometry.dispose();
+        const material = child.material;
+        if (!Array.isArray(material)) material.dispose();
+      }
+    }
+    const footprint = sceneData.meta.footprint;
+    for (const device of sliceDevices ?? []) {
+      const box = new THREE.Mesh(
+        new THREE.BoxGeometry(26, 14, 20),
+        new THREE.MeshStandardMaterial({ color: 0xa45539, roughness: 0.6 }),
+      );
+      box.position.set(device.x - footprint.width / 2, 32, device.y - footprint.height / 2);
+      box.castShadow = true;
+      box.name = device.uid;
+      markers.add(box);
+    }
+  }, [sliceDevices]);
 
   const reset = () => {
     if (rigRef.current) setCameraPosition(rigRef.current, OVERVIEW_POSITION, OVERVIEW_TARGET, DIAGONAL_POLAR);

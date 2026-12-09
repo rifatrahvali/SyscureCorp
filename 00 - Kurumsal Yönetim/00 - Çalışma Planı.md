@@ -11,13 +11,13 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 
 ## Şimdiki hedef
 
-**APP-06.2 - Yedekleme ve eski kayıt geçişini uygula** tamamlandı; bağımsız verifier kontrolü geçti. Codex'in yeniden açtığı APP-06.1.3 bulguları (bozuk kaydın korunması, sıralı yazma) giderildi ve APP-06.1 yeniden kapatıldı. Sıradaki görev **APP-06.3 - İlk küçük uçtan uca uygulamayı doğrula** henüz başlatılmadı.
+**APP-06.3 - İlk küçük uçtan uca uygulamayı doğrula** tamamlandı; bağımsız verifier kontrolü geçti ve APP-06 paketi ile M2 kapandı. Sıradaki görev **APP-07.1 - Mevcut ağ motorunu uzman modülüne ayır** henüz başlatılmadı.
 
 ## Durum
 
-- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 48'i tamamlandı, 76'sı açıktır. APP-06.1 (APP-06.1.3 düzeltmeleri dahil) ve APP-06.2 kapatıldı.
-- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi, onaylı 3B ofis ile arama/kart/hata durumları, rehber merkezli giriş/panel akışı, işlem-sonuç kanıtı, IndexedDB ile kalıcı devam, JSON yedek ve eski kayıt göçü hazır; M1 tamamlandı, APP-05 paketi kapandı. Uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
-- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2, APP-05.1, APP-05.2, APP-06.1 ve APP-06.2'yi güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. 09.12.2026 kullanıcı isteğiyle OpenCode ana/küçük model ve 32 alt ajan geçici olarak ücretsiz Muse Ember 1.1 sürümüne geçirildi. Model eşlemesi [eşitleme betiğinde](<../.agents/sync_agents.py>), varsayılanlar [OpenCode yapılandırmasında](<../opencode.json>) tutulur; Codex/Antigravity içerikleri değişmedi.
+- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 52'si tamamlandı, 72'si açıktır. APP-06.1 (APP-06.1.3 düzeltmeleri dahil), APP-06.2 ve APP-06.3 kapatıldı.
+- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi, onaylı 3B ofis ile arama/kart/hata durumları, rehber merkezli giriş/panel akışı, işlem-sonuç kanıtı, IndexedDB ile kalıcı devam, JSON yedek/eski kayıt göçü ve ilk cihaz/bağlantı dilimi hazır; M1 ve M2 tamamlandı, APP-05 ve APP-06 paketleri kapandı. Uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
+- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2, APP-05.1, APP-05.2, APP-06.1, APP-06.2 ve APP-06.3'ü güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. 09.12.2026 kullanıcı isteğiyle OpenCode ana/küçük model ve 32 alt ajan geçici olarak ücretsiz Muse Ember 1.1 sürümüne geçirildi. Model eşlemesi [eşitleme betiğinde](<../.agents/sync_agents.py>), varsayılanlar [OpenCode yapılandırmasında](<../opencode.json>) tutulur; Codex/Antigravity içerikleri değişmedi.
 - **Kaynak:** Şirket/ofis belgeleri, sahne verisi ve çalışan prototip yeni uygulamanın aktarım kaynaklarıdır.
 - **Yayın:** Cloudflare hesabı ve ücretsiz plan erişimi kontrol edilmedi. Yayın URL'si, başarılı yapı sürümü ve geri dönüş sürümü henüz yok.
 
@@ -70,7 +70,7 @@ Bölüm sahibi işi yürütür; QA/doğrulayıcı teslimi bağımsız kontrol ed
 | --- | --- | --- | --- |
 | M0 | Kaynaklar ve geri dönüş noktası korundu | APP-01 | Tamamlandı - APP-01.2 bağımsız kontrolü geçti |
 | M1 | Yeni uygulama, şirket sözleşmesi ve 3B ofis çalışıyor | APP-02 - APP-04 | Tamamlandı - APP-04.2 bağımsız kontrolü geçti |
-| M2 | İlk görev, bağlantı, yerel devam ve JSON yedeği uçtan uca çalışıyor | APP-05, APP-06.3 | Bekliyor |
+| M2 | İlk görev, bağlantı, yerel devam ve JSON yedeği uçtan uca çalışıyor | APP-05, APP-06.3 | Tamamlandı - APP-06.3 bağımsız kontrolü geçti |
 | M3 | Bütün BT bölümleri ortak şirket durumuna bağlandı | APP-07 - APP-12 | Bekliyor |
 | M4 | 44 kişinin bütünleşik kabulü ve kalite kontrolleri geçti | APP-13 | Bekliyor |
 | M5 | Tam yayın adayı ücretsiz önizlemede doğrulandı | APP-14 | Bekliyor |
@@ -274,7 +274,7 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
 
 - **Giriş:** Açılışta giriş paneli görünür: **Başla** ve ilerleme yokken devre dışı **Kaldığım yerden devam et**; bölüm/adım bilgisi (Başlangıç oryantasyonu, katalog indeksinden türetilen adım konumu) gösterilir. İlerleme varken Devam etkinleşir ve açık **İlerlemeyi sıfırlayıp yeniden başla** eylemi ile sınır metni (kalıcı kayıt/JSON yedeği APP-06'da; bu sürümde ilerleme oturum belleğinde, yenilemede girişe dönülür) görünür.
 - **Rehber paneli:** [Rehber paneli](<../app/src/app/GuidePanel.tsx>) aynı panelde Öğren/Uygula fazlarını sunar; görev, beklenen sonuç ve durum her fazda görünür. Faz değişimi yalnız faz alanını günceller; tamamlama veya başarı üretilmez (`completeGuideStep` arayüzden çağrılmaz).
-- **Katalog sınırı:** [Oryantasyon kataloğu](<../app/src/guide/orientation-catalog.ts>) tek yer tutucu adım taşır; BT dersi ve BT tasarım değeri değildir. `module` alanı sözleşme gereğidir; oryantasyon kanıtı APP-05.2'de bağlandı, gerçek dersler APP-07 ve sonrasında katalogu büyütecektir. Ayrıntı [rehber sözleşmesinde](<../app/src/guide/README.md>) tutulur.
+- **Katalog sınırı:** [Oryantasyon kataloğu](<../app/src/guide/guide-catalog.ts>) tek yer tutucu adım taşır; BT dersi ve BT tasarım değeri değildir. `module` alanı sözleşme gereğidir; oryantasyon kanıtı APP-05.2'de bağlandı, gerçek dersler APP-07 ve sonrasında katalogu büyütecektir. Ayrıntı [rehber sözleşmesinde](<../app/src/guide/README.md>) tutulur.
 - **Araçlar:** Ayrı Ofis/Ayarlar/Ağ testi ana sekmesi yoktur (`role="tab"` sayısı 0). Arama, kamera ve sahne aç/kapat görev alanında, rehber panelinin yanında durur; arama ile seçim aktif fazı değiştirmez. **Göreve dön** artık odağı rehber paneline taşır.
 - **Kontroller:** Ana ajanın son `npm run verify` hattı tür/lint, 92 birim testi (oryantasyon kataloğu dahil) ve 7 Chromium testi (giriş, Başla→panel, faz değişimi, Devam/sıfırlama, arama→kart, hata yolları) ile üretim derlemesini geçirdi; giriş ve çalışma alanı üretim önizlemesinde görsel olarak gözlendi. Verifier bağımsız tarayıcı akışında 31/31 kontrolü ve `npm run verify` hattını tekrarladı; konsol/sayfa hatası yok, `localStorage` boş kaldı.
 - **Sınır:** Seçim kartı sahne katmanıdır ve alt-sol sahne alanını kısmen örter; dar ekran ve dokunmatik değerlendirmesi APP-13.2'dedir. Kalıcı kayıt APP-06'dadır. Yalnız Chromium sınanmıştır.
@@ -299,14 +299,14 @@ M2'de isteğe bağlı erken önizleme yalnız çalışan küçük dilimi göster
   - [x] APP-06.2.1 - JSON indir/yükle, dosya boyutu/şema/sürüm/kimlik ilişkisi doğrulaması ve geri dönüş kopyası ekle; geçici alanda doğrulanan kaydı atomik uygula.
   - [x] APP-06.2.2 - Aynı origin'deki eski localStorage kaydını doğrulanmış aktarım ve tekrar çalıştırma kontrolüyle taşı; farklı origin'den eski uygulamanın JSON çıktısıyla aktar, başarılı yeni kayıt görülmeden eskiyi silme.
   - [x] APP-06.2.3 - Ayrı tarayıcı profili ve farklı yayın adresinde kayıtların ayrı kaldığını, JSON ile elle taşındığını test et; kayıt kaybı sınırını arayüzde açıkla.
-- [ ] **APP-06.3 - İlk küçük uçtan uca uygulamayı doğrula.**
-  - [ ] APP-06.3.1 - Mevcut ağ motorunu sınırlı bir adaptörle kullanarak aynı 44 kişilik ofiste tek rehber adımından cihaz yerleştir ve bağlantı kur; ortak duruma ve kayda bağla. Ağ modülünün tam ayrıştırmasını APP-07'de tamamla.
-  - [ ] APP-06.3.2 - Sayfayı yenileyip aynı görev/cihaz/bağlantıya dön; JSON yedeğini ayrı profilde yükleyip aynı sonucu doğrula.
-  - [ ] APP-06.3.3 - Bu dilimi statik üretim önizlemesinde dene; hesap erişimi varsa erken Cloudflare demosunu ayrıca dene ve sınırlı kapsamını yaz. Hesap erişimi yoksa yerel üretim kontrolüyle modül geliştirmesine geç, gerçek yayın kontrolünü APP-14'te açık tut.
+- [x] **APP-06.3 - İlk küçük uçtan uca uygulamayı doğrula.**
+  - [x] APP-06.3.1 - Mevcut ağ motorunu sınırlı bir adaptörle kullanarak aynı 44 kişilik ofiste tek rehber adımından cihaz yerleştir ve bağlantı kur; ortak duruma ve kayda bağla. Ağ modülünün tam ayrıştırmasını APP-07'de tamamla.
+  - [x] APP-06.3.2 - Sayfayı yenileyip aynı görev/cihaz/bağlantıya dön; JSON yedeğini ayrı profilde yükleyip aynı sonucu doğrula.
+  - [x] APP-06.3.3 - Bu dilimi statik üretim önizlemesinde dene; hesap erişimi varsa erken Cloudflare demosunu ayrıca dene ve sınırlı kapsamını yaz. Hesap erişimi yoksa yerel üretim kontrolüyle modül geliştirmesine geç, gerçek yayın kontrolünü APP-14'te açık tut.
 
 **Bitiş ölçütü:** İlk görev/cihaz/bağlantı dilimi statik çıktıda çalışıyor; kapatıp açınca aynı durumdan devam ediyor, yedek geri yükleniyor ve bozuk dosya mevcut kaydı bozmuyor. Bu kapı geçmeden bütün BT modüllerini genişletme.
 
-**Tamamlanma kanıtı / bağımsız doğrulayıcı:** APP-06.1 ve APP-06.2 kanıtları aşağıda; Codex yeniden kontrolünün iki bulgusu giderildi ve bağımsız verifier yeniden doğruladı. APP-06.1 ve APP-06.2 kapatıldı; APP-06 paket kapısı APP-06.3 açık olduğundan geçilmedi.
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** APP-06.1, APP-06.2 ve APP-06.3 kanıtları aşağıda; Codex yeniden kontrolünün iki bulgusu giderildi ve bağımsız verifier yeniden doğruladı. APP-06 paketi ve M2 kapandı.
 
 #### APP-06.1 önceki uygulama kanıtı (yeniden kontrol bulguları aşağıda)
 
@@ -339,6 +339,16 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
 - **Profil/adres sınırı:** Kayıt profil ve adrese bağlıdır; ayrı profilde kayıt kendiliğinden gelmez, JSON yedekle taşınır (tarayıcı testiyle doğrulandı). Arayüz, kayıt kaybı sınırını ve JSON taşıma yolunu yazar.
 - **Kontroller:** Ana ajanın son `npm run verify` hattı tür/lint, 104 birim testi ve 17 Chromium testi ile üretim derlemesini geçirdi. Verifier tam hattı ve bağımsız tarayıcı akışlarını tekrarladı; konsol/sayfa hatası yok, kişisel kayıtlara dokunulmadı.
 - **Sınır:** Kota hatası genel depolama reddi yoluyla doğrulandı, disk fiilen doldurulmadı. Yalnız Chromium sınanmıştır; farklı adres ayrımı test altyapısında ayrı bağlam/profil ile, canlı yayın adresinde ayrıca APP-14'te doğrulanacaktır.
+
+#### APP-06.3 uygulama kanıtı (bağımsız doğrulandı)
+
+09.12.2026 - Ana ajan uyguladı; verifier rolü güncel diskte bağımsız kontrol etti.
+
+- **Sınırlı adaptör:** [Ağ dilimi adaptörü](<../app/src/modules/network/network-slice.ts>) korunan prototip motorunun `validateLinkCandidate` doğrulamasını salt okunur kullanır; motor dosyası değişmedi. Dilim tek masaüstü cihaz + tek erişim anahtarı (Access-SW-01, cat6) ile sınırlıdır; tam topoloji APP-07'dedir.
+- **Uçtan uca adım:** [Rehber kataloğu](<../app/src/guide/guide-catalog.ts>) revizyonu `slice-1` oldu; oryantasyon tamamlanınca panel dilim adımına ilerler. Seçili masaya cihaz yerleştirilir (sahnede işaret görünür), anahtara motor onayıyla bağlanır; cihaz ve bağlantı şirket durumunun `network` modülünde kayıtla birlikte taşınır. Kanıt, motorun güncel doğrulamasını ister; Öğren fazı, cihazsız ve bağlantısız denemeler tamamlamaz.
+- **Devam ve yedek:** Yenilemede görev, cihaz ve bağlantı sürer; JSON yedek ayrı profilde yüklenince aynı sonuç gelir (birim ve tarayıcı testleriyle doğrulandı). Eski katalog revizyonundaki kayıtlar sessizce taşınmaz; uyumsuzluk bandı ve açık onarım yolu çalışır.
+- **Kontroller:** Ana ajanın son `npm run verify` hattı tür/lint, 107 birim testi ve 18 Chromium testi ile üretim derlemesini geçirdi (e2e üretim önizlemesinde koşar); çalışma alanı üretim önizlemesinde görsel olarak gözlendi. Verifier tam hattı ve statik önizlemede bağımsız akışı tekrarladı; motor dosyası ve korunan belgeler değişmedi.
+- **Sınır:** Hesap erişimi doğrulanmadığı için erken Cloudflare demosu denenmedi; yerel üretim önizlemesiyle geçildi, gerçek yayın APP-14'te açık tutulur. Rehber sıfırlaması yalnız ilerlemeyi sıfırlar; şirket durumundaki cihaz/bağlantı korunur ve tamamlama motor yeniden doğrulamasından geçer. Yalnız Chromium sınanmıştır.
 
 ### APP-07 - Ağ ve iletişim modülü
 
@@ -480,7 +490,6 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
 | Konu | Kararın veya kontrolün yeri | Ele alınacağı görev |
 | --- | --- | --- |
 | OpenCode ücretsiz Muse erişimi | Model kimliği resmî katalogdan doğrulandı; canlı model çağrısı yapılmadı. Ücretsiz dönem sona ererse model seçimi yeniden değerlendirilecek. | Araç yapılandırması |
-| APP-06.1 bozuk kayıt koruması ve tek sekmede yanlış çakışma | Yukarıdaki Codex yeniden kontrolü; uygulama ve kayıt katmanı | APP-06.1.3 |
 | BT senaryosu IP/VLAN, servis ve izin değerleri | İlgili yetkili BT belgesi; kullanıcı karar verir | APP-07.1.2, APP-08.1.3, APP-09.1.3 |
 | Eski kayıt biçimi ve yayın origin'i farklılığı | Korunan örnek kayıt ve geçiş testi | APP-01.1.3, APP-06.2, APP-14.2.3 |
 | Hedef ekranlar, temsili cihazlar ve ölçüm bütçesi | Test ölçütleri; sonuçlar bu görevde izlenir | APP-13.2 |
@@ -491,11 +500,11 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
 ## Aktif devir notu
 
 - **Tarih / Ajan:** 09.12.2026 - OpenCode ana ajanı.
-- **Mevcut alt görev:** APP-06.2 tamamlandı ve kapatıldı; Codex'in yeniden açtığı APP-06.1.3 bulguları giderildi ve APP-06.1 yeniden kapatıldı. Tek görev sonunda duruldu.
-- **Son doğrulanan sonuç:** JSON yedek indir/yükle çalışıyor; içe aktarma geçici alanda doğrulanıp geri dönüş kopyasıyla atomik uygulanıyor, bozuk dosya mevcut kaydı bozmuyor. Eski v2 kaydı aynı adresten ve dosyadan göçüyor; eski kayıt yalnız yeni kayıt doğrulanınca siliniyor. Bozuk kayıt otomatik yazmayla korunuyor ve yalnız açık onarım eylemiyle değişiyor; yazmalar kuyrukta sıralandığı için tek sekmede yanlış çakışma çıkmıyor.
-- **Son kontrol:** Ana ajanın son `npm run verify` hattı tür/lint, 104 birim testi, 17 Chromium testi ve üretim derlemesini geçirdi. Bağımsız verifier ölçütleri ve iki Codex bulgusunun düzeltmelerini yeniden doğruladı. 48 kutu tamamlandı, 76 açık; M1 tamamlandı, M2 bekliyor.
-- **Bekleyen kontrol:** APP-06.1.3 ve APP-06.2 için kapanışı engelleyen bulgu yok. APP-06.3 ilk uçtan uca dilim bekliyor. Görsel performans bütçesi APP-13.2'de ölçülecek.
-- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-06.3 - İlk küçük uçtan uca uygulamayı doğrula görevini ele almak.
+- **Mevcut alt görev:** APP-06.3 tamamlandı ve kapatıldı; APP-06 paketi ile M2 kapandı. Tek görev sonunda duruldu.
+- **Son doğrulanan sonuç:** İlk cihaz/bağlantı dilimi statik üretim çıktısında çalışıyor: oryantasyondan sonra dilim adımında seçili masaya cihaz yerleştirilip motor onayıyla Access-SW-01'e bağlanabiliyor; cihaz, bağlantı ve tamamlanma yenilemede ve JSON yedekle ayrı profilde sürüyor. Bozuk kayıt otomatik yazmayla korunuyor, yazmalar kuyrukta sıralanıyor; eski katalog revizyonu sessizce taşınmıyor.
+- **Son kontrol:** Ana ajanın son `npm run verify` hattı tür/lint, 107 birim testi, 18 Chromium testi ve üretim derlemesini geçirdi; çalışma alanı üretim önizlemesinde görsel olarak gözlendi. Bağımsız verifier APP-06.3 ölçütlerini ve APP-06 bitiş ölçütünü geçti. 52 kutu tamamlandı, 72 açık; M1 ve M2 tamamlandı.
+- **Bekleyen kontrol:** APP-06.3 için kapanışı engelleyen bulgu yok. APP-07 ağ modülü ayrıştırması, APP-13.2 performans bütçesi ve APP-14 gerçek yayın bekliyor.
+- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-07.1 - Mevcut ağ motorunu uzman modülüne ayır görevini ele almak.
 
 ### OpenCode model değişikliği devir eki — 09.12.2026
 

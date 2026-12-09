@@ -6,7 +6,8 @@ import { buildOfficeSearchIndex, searchOfficeItems, type OfficeSearchItem } from
 import type { OfficePickEntry } from '../scene/office-geometry';
 import sceneData from '../scene/generated/office-scene.json';
 import { createGuideProgress, type GuidePhase, type GuideProgress } from '../guide/guide-contract';
-import { orientationCatalog } from '../guide/orientation-catalog';
+import { guideCatalog } from '../guide/guide-catalog';
+import { connectSliceDevice, evaluateNetworkSliceAttempt, placeSliceDevice, readSliceState, SLICE_SWITCH_LABEL, type SliceAttemptAction } from '../modules/network/network-slice';
 import { evaluateOrientationAttempt, type OrientationAttemptAction } from '../guide/orientation-evidence';
 import { loadPreviousSave, loadSave, storeSave } from '../storage/indexeddb-save';
 import { convertLegacyStudio, readLegacyLocalSave, LEGACY_STORAGE_KEY, type LegacySummary } from '../storage/legacy-migration';
@@ -28,7 +29,7 @@ const phaseLabel: Record<GuidePhase, string> = { learn: 'Öğren', apply: 'Uygul
 const SAVE_CONTEXT: SaveContext = {
   reference: companyReference,
   referenceRevision: companyReferenceRevision,
-  catalog: orientationCatalog,
+  catalog: guideCatalog,
 };
 
 type SaveStatus = 'loading' | 'none' | 'idle' | 'saving' | 'saved' | 'error' | 'conflict';
@@ -108,7 +109,7 @@ export function App() {
   const [sceneKey, setSceneKey] = useState(0);
   const [query, setQuery] = useState('');
   const [focusRequest, setFocusRequest] = useState<{ entryId: string; nonce: number } | null>(null);
-  const [attempt, setAttempt] = useState<(GuideAttemptOutcome & { action: OrientationAttemptAction }) | null>(null);
+  const [attempt, setAttempt] = useState<(GuideAttemptOutcome & { action: OrientationAttemptAction | SliceAttemptAction }) | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const sceneWrapRef = useRef<HTMLElement>(null);
   const guidePanelRef = useRef<HTMLElement>(null);
@@ -116,11 +117,12 @@ export function App() {
 
   const searchResults = useMemo(() => searchOfficeItems(officeSearchIndex, query), [query]);
   const activeStep = guideProgress
-    ? orientationCatalog.steps.find(step => step.id === guideProgress.activeStepId) ?? orientationCatalog.steps[0]
+    ? guideCatalog.steps.find(step => step.id === guideProgress.activeStepId) ?? guideCatalog.steps[0]
     : null;
   const activeStepPosition = activeStep
-    ? `Adım ${orientationCatalog.steps.findIndex(step => step.id === activeStep.id) + 1} / ${orientationCatalog.steps.length}`
+    ? `Adım ${guideCatalog.steps.findIndex(step => step.id === activeStep.id) + 1} / ${guideCatalog.steps.length}`
     : '';
+  const sliceState = useMemo(() => readSliceState(simulationState), [simulationState]);
   const stepCompleted = Boolean(activeStep && guideProgress?.completedStepIds.includes(activeStep.id));
   const highlightSearchTool = guideProgress?.phase === 'apply' && !stepCompleted;
 
@@ -229,7 +231,7 @@ export function App() {
       return;
     }
     // Girişte ilerleme yok: taze ilerlemeyi force ile yaz (bozuk sıra varyantlarında da onarım çalışsın).
-    const fresh = createGuideProgress(orientationCatalog);
+    const fresh = createGuideProgress(guideCatalog);
     skipNextSaveRef.current = true;
     setGuideProgress(fresh);
     setEntered(true);
@@ -375,7 +377,7 @@ export function App() {
   const startFresh = () => {
     // Yeni başlangıç kayıtlı ilerlemeyi açıkça sıfırlar; yeni ilerleme IndexedDB'ye yazılır.
     setAttempt(null);
-    setGuideProgress(createGuideProgress(orientationCatalog));
+    setGuideProgress(createGuideProgress(guideCatalog));
     clearSelection();
     setQuery('');
     setFocusRequest(null);
@@ -408,28 +410,64 @@ export function App() {
     requestAnimationFrame(() => searchInputRef.current?.focus());
   };
 
+  const placeDevice = () => {
+    if (selection?.kind !== 'desk') return;
+    const placed = placeSliceDevice(simulationState, sceneData, selection.id);
+    if (!placed.ok) {
+      setAttempt({ status: 'failure', reason: placed.message, action: 'focus-search', firstActionLabel: 'Arama kutusuna odaklan' });
+      return;
+    }
+    setSimulationState(placed.state);
+    setAttempt(null);
+  };
+
+  const connectDevice = () => {
+    const connected = connectSliceDevice(simulationState, sceneData);
+    if (!connected.ok) {
+      setAttempt({ status: 'failure', reason: connected.message, action: 'place-device', firstActionLabel: 'Önce cihazı yerleştirin' });
+      return;
+    }
+    setSimulationState(connected.state);
+    setAttempt(null);
+  };
+
   const testResult = () => {
     if (!guideProgress || !activeStep) return;
-    const result = evaluateOrientationAttempt(
-      orientationCatalog,
-      guideProgress,
-      activeStep,
-      simulationState,
-      selection?.kind ?? null,
-      cardOpen,
-    );
-    setGuideProgress(result.progress);
-    setAttempt({
+    const result = activeStep.id === 'network-slice-1'
+      ? evaluateNetworkSliceAttempt(guideCatalog, guideProgress, activeStep, simulationState, sceneData)
+      : evaluateOrientationAttempt(
+        guideCatalog,
+        guideProgress,
+        activeStep,
+        simulationState,
+        selection?.kind ?? null,
+        cardOpen,
+      );
+    let nextProgress = result.progress;
+    let advanced = false;
+    if (result.ok) {
+      const nextStep = guideCatalog.steps.find(step =>
+        !nextProgress.completedStepIds.includes(step.id)
+        && step.prerequisites.every(prerequisite => nextProgress.completedStepIds.includes(prerequisite)));
+      if (nextStep && nextStep.id !== activeStep.id) {
+        nextProgress = { ...nextProgress, activeStepId: nextStep.id, phase: 'learn' };
+        advanced = true;
+      }
+    }
+    setGuideProgress(nextProgress);
+    setAttempt(advanced ? null : {
       status: result.ok ? 'success' : 'failure',
       reason: result.reason,
       action: result.action,
-      firstActionLabel: result.action === 'apply-phase' ? 'Uygula fazına geç' : result.action === 'focus-search' ? 'Arama kutusuna odaklan' : result.action === 'open-card' ? 'Seçim kartını aç' : undefined,
+      firstActionLabel: result.action === 'apply-phase' ? 'Uygula fazına geç' : result.action === 'focus-search' ? 'Arama kutusuna odaklan' : result.action === 'open-card' ? 'Seçim kartını aç' : result.action === 'place-device' ? 'Cihazı yerleştir' : result.action === 'connect-switch' ? 'Anahtara bağla' : undefined,
     });
   };
 
   const attemptAction = () => {
     if (attempt?.action === 'apply-phase') changePhase('apply');
     else if (attempt?.action === 'open-card') setCardOpen(true);
+    else if (attempt?.action === 'place-device') placeDevice();
+    else if (attempt?.action === 'connect-switch') connectDevice();
     else focusSearchTool();
   };
 
@@ -568,7 +606,7 @@ export function App() {
               <GuidePanel
                 step={activeStep}
                 progress={guideProgress}
-                sectionTitle="Başlangıç oryantasyonu"
+                sectionTitle={activeStep.id === 'network-slice-1' ? 'İlk uygulama' : 'Başlangıç oryantasyonu'}
                 stepPosition={activeStepPosition}
                 completed={stepCompleted}
                 attempt={attempt}
@@ -576,6 +614,42 @@ export function App() {
                 onConfigure={focusSearchTool}
                 onTestResult={testResult}
                 onAttemptAction={attemptAction}
+                slicePanel={activeStep.id === 'network-slice-1' ? (
+                  <section className="slice-panel" aria-label="Cihaz yerleştirme ve bağlantı">
+                    <h3>İlk uygulama: cihaz ve bağlantı</h3>
+                    <p>Tek erişim anahtarı: <strong>{SLICE_SWITCH_LABEL}</strong> (sınırlı dilim)</p>
+                    <p>
+                      Seçili masa:{' '}
+                      <strong>{selection?.kind === 'desk' ? `${selection.personId ?? selection.id} - ${selection.name}` : 'Seçilmedi'}</strong>
+                    </p>
+                    <div className="backup-actions">
+                      <button
+                        type="button"
+                        disabled={selection?.kind !== 'desk' || sliceState.devices.length > 0}
+                        onClick={placeDevice}
+                      >
+                        Cihazı yerleştir
+                      </button>
+                      <button
+                        type="button"
+                        disabled={sliceState.devices.length === 0 || sliceState.links.length > 0}
+                        onClick={connectDevice}
+                      >
+                        Anahtara bağla
+                      </button>
+                    </div>
+                    <p>
+                      {sliceState.devices[0]
+                        ? `Yerleştirilen cihaz: ${sliceState.devices[0].personName} (${sliceState.devices[0].deskId})`
+                        : 'Henüz cihaz yerleştirilmedi.'}
+                    </p>
+                    <p>
+                      {sliceState.links.length > 0 && sliceState.devices[0]
+                        ? `Bağlantı: ${sliceState.devices[0].personName} ↔ ${SLICE_SWITCH_LABEL} (${sliceState.links[0].cableType})`
+                        : 'Bağlantı yok.'}
+                    </p>
+                  </section>
+                ) : undefined}
                 panelRef={guidePanelRef}
               />
 
@@ -627,6 +701,7 @@ export function App() {
                       key={sceneKey}
                       selectedEntryId={selection?.id ?? null}
                       focusRequest={focusRequest}
+                      sliceDevices={sliceState.devices}
                       onSelect={handleSceneSelect}
                       onReady={() => setSceneStatus('ready')}
                       onError={(message) => {

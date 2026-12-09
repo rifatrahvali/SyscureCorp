@@ -115,7 +115,18 @@ test('Uygulada doğru seçim tamamlar; sahne ve kart açma kapama bağlamı koru
   await panel.getByRole('button', { name: 'Seçim kartını aç' }).click();
   await expect(page.getByRole('button', { name: 'Seçim kartını kapat' })).toBeVisible();
   await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  // Oryantasyon tamamlanınca panel önkoşulu sağlanan dilim adımına ilerler.
+  await expect(panel.getByRole('heading', { name: 'İlk cihazı yerleştir ve bağla' })).toBeVisible();
   await expect(panel.getByText(/Tamamlanan adım: 1/)).toBeVisible();
+
+  // Dilim: seçili masaya cihaz yerleştir, anahtara bağla, dene.
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await panel.getByRole('button', { name: 'Cihazı yerleştir' }).click();
+  await expect(panel.getByText(/Yerleştirilen cihaz: Levent Özer/)).toBeVisible();
+  await panel.getByRole('button', { name: 'Anahtara bağla' }).click();
+  await expect(panel.getByText(/Bağlantı: Levent Özer.*Access-SW-01/)).toBeVisible();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByText(/Tamamlanan adım: 2/)).toBeVisible();
   await expect(panel.getByText('Bu adım tamamlandı.')).toBeVisible();
 
   // Sahne kapatılıp açılsa da faz ve tamamlanma korunur.
@@ -123,11 +134,11 @@ test('Uygulada doğru seçim tamamlar; sahne ve kart açma kapama bağlamı koru
   await page.getByRole('button', { name: '3B ofisi aç' }).click();
   await expect(page.getByText('Sahne hazır')).toBeVisible();
   await expect(panel.getByRole('button', { name: 'Uygula' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(panel.getByText(/Tamamlanan adım: 1/)).toBeVisible();
+  await expect(panel.getByText(/Tamamlanan adım: 2/)).toBeVisible();
 
   // Girişte de tamamlanan adım bilgisi sürer.
   await page.getByRole('button', { name: 'Başlangıca dön' }).click();
-  await expect(page.getByText(/Tamamlanan adım: 1/)).toBeVisible();
+  await expect(page.getByText(/Tamamlanan adım: 2/)).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -148,8 +159,9 @@ test('tamamlanan adım yenilemede geri gelir (APP-06.1)', async ({ page }) => {
   await expect(page.getByText(/Tamamlanan adım: 1/)).toBeVisible();
   await page.getByRole('button', { name: 'Kaldığım yerden devam et' }).click();
   await expect(page.getByText('Sahne hazır')).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Rehber paneli' }).getByRole('button', { name: 'Uygula' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('region', { name: 'Rehber paneli' }).getByText('Bu adım tamamlandı.')).toBeVisible();
+  // Oryantasyon tamamlandığında aktif adım dilim adımıdır; yenilemede de öyle sürer.
+  await expect(page.getByRole('region', { name: 'Rehber paneli' }).getByRole('heading', { name: 'İlk cihazı yerleştir ve bağla' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Rehber paneli' }).getByText(/Tamamlanan adım: 1/)).toBeVisible();
 });
 
 test('iki sekmede çakışan kayıt bildirilir ve zorla kaydetme çalışır', async ({ page, context }) => {
@@ -289,4 +301,43 @@ test('hızlı faz değişimi tek sekmede yanlış çakışma üretmez (APP-06.1.
   await page.reload();
   await page.getByRole('button', { name: 'Kaldığım yerden devam et' }).click();
   await expect(page.getByRole('region', { name: 'Rehber paneli' }).getByRole('button', { name: 'Uygula' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('dilim: cihaz ve bağlantı yedekle ayrı profile taşınır (APP-06.3)', async ({ page, browser }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Başla', exact: true }).click();
+  await expect(page.getByText('Sahne hazır')).toBeVisible();
+  const panel = page.getByRole('region', { name: 'Rehber paneli' });
+  // Oryantasyonu tamamla.
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await page.getByLabel('Kişi, birim veya oda ara').fill('Levent');
+  await page.getByRole('button', { name: /Levent Özer/ }).click();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByRole('heading', { name: 'İlk cihazı yerleştir ve bağla' })).toBeVisible();
+  // Cihazı yerleştir + bağla + dene.
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await panel.getByRole('button', { name: 'Cihazı yerleştir' }).click();
+  await panel.getByRole('button', { name: 'Anahtara bağla' }).click();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByText('Bu adım tamamlandı.')).toBeVisible();
+  await expect(page.getByText('Kayıt güncel')).toBeVisible();
+
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'JSON yedek indir' }).click(),
+  ]);
+  const backupPath = await download.path();
+  expect(backupPath).toBeTruthy();
+
+  const secondContext = await browser.newContext();
+  const second = await secondContext.newPage();
+  await second.goto(page.url());
+  await second.locator('#entry-import').setInputFiles(backupPath!);
+  await expect(second.getByText(/Yedek yüklendi/)).toBeVisible();
+  await second.getByRole('button', { name: 'Kaldığım yerden devam et' }).click();
+  const secondPanel = second.getByRole('region', { name: 'Rehber paneli' });
+  await expect(secondPanel.getByText(/Yerleştirilen cihaz: Levent Özer/)).toBeVisible();
+  await expect(secondPanel.getByText(/Bağlantı: Levent Özer.*Access-SW-01/)).toBeVisible();
+  await expect(secondPanel.getByText(/Tamamlanan adım: 2/)).toBeVisible();
+  await secondContext.close();
 });

@@ -3,7 +3,7 @@ import legacySample from '../../../00 - Kurumsal Yönetim/02 - Ofis ve Fiziksel 
 import { companyReference, companyReferenceRevision } from '../../src/core/company-reference';
 import { createInitialSimulation } from '../../src/core/company-contract';
 import { createGuideProgress } from '../../src/guide/guide-contract';
-import { orientationCatalog } from '../../src/guide/orientation-catalog';
+import { orientationCatalog } from '../../src/guide/guide-catalog';
 import { convertLegacyStudio, readLegacyLocalSave, LEGACY_STORAGE_KEY } from '../../src/storage/legacy-migration';
 import { createSaveRecord, type SaveContext } from '../../src/storage/save-contract';
 import { MAX_IMPORT_BYTES, parseImportedSaveText, serializeSaveRecord } from '../../src/storage/save-transfer';

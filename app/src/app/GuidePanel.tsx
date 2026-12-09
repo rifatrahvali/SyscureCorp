@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { GuidePhase, GuideProgress, GuideStep } from '../guide/guide-contract';
 
 export interface GuideAttemptOutcome {
@@ -17,6 +18,7 @@ interface GuidePanelProps {
   onConfigure: () => void;
   onTestResult: () => void;
   onAttemptAction: () => void;
+  slicePanel?: ReactNode;
   panelRef?: React.Ref<HTMLElement>;
 }
 
@@ -39,6 +41,7 @@ export function GuidePanel({
   onConfigure,
   onTestResult,
   onAttemptAction,
+  slicePanel,
   panelRef,
 }: GuidePanelProps) {
   return (
@@ -87,6 +90,8 @@ export function GuidePanel({
           </details>
         </div>
       )}
+
+      {slicePanel}
 
       <div className="guide-task-cards">
         <section className="guide-card" aria-label="Yapılandır">
