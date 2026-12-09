@@ -1,7 +1,7 @@
 ---
 description: "Cloud Engineering: Cloud architecture, IAM integration, infrastructure as code and resilience."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/cloud_engineer.toml (python3 .agents/sync_agents.py ile üretilir) -->

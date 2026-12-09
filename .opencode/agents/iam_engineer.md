@@ -1,7 +1,7 @@
 ---
 description: "Identity and Access Management: SSO, MFA, RBAC, access lifecycle and privileged access."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/iam_engineer.toml (python3 .agents/sync_agents.py ile üretilir) -->

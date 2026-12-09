@@ -1,7 +1,7 @@
 ---
 description: "DevOps and Platform Engineering: CI/CD, containers, developer platform and release automation."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/devops_engineer.toml (python3 .agents/sync_agents.py ile üretilir) -->

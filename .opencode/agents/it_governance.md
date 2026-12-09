@@ -1,7 +1,7 @@
 ---
 description: "IT Strategy and Governance: Technology strategy, portfolio, standards and decision governance."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/it_governance.toml (python3 .agents/sync_agents.py ile üretilir) -->

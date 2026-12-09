@@ -1,7 +1,7 @@
 ---
 description: "Kendisine atanan dosyalarda belge ve kod değişikliklerini uygular."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/worker.toml (python3 .agents/sync_agents.py ile üretilir) -->

@@ -1,7 +1,7 @@
 ---
 description: "FinOps and IT Asset Management: Cloud costs, license and asset optimization."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/finops_specialist.toml (python3 .agents/sync_agents.py ile üretilir) -->

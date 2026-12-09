@@ -1,7 +1,7 @@
 ---
 description: "Business Continuity and Disaster Recovery: Recovery planning, backups, restore testing and continuity."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/disaster_recovery.toml (python3 .agents/sync_agents.py ile üretilir) -->

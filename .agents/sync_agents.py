@@ -18,8 +18,9 @@ CODEX_DIR = ROOT / ".codex" / "agents"
 AGY_DIR = ROOT / ".agents" / "agents"
 OPENCODE_DIR = ROOT / ".opencode" / "agents"
 
-OPENCODE_FAST_MODEL = "opencode/deepseek-v4.1-flash-free"
-OPENCODE_MAIN_MODEL = "opencode/muse-ember-1.1"
+# Temporarily use Muse's free tier for all OpenCode roles.
+OPENCODE_MAIN_MODEL = "opencode/muse-ember-1.1-free"
+OPENCODE_FAST_MODEL = OPENCODE_MAIN_MODEL
 
 READ_ONLY_TOOLS = [
     "read_file",

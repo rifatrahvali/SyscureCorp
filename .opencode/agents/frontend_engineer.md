@@ -1,7 +1,7 @@
 ---
 description: "Frontend Engineering: Web UI, accessibility, state management and performance."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/frontend_engineer.toml (python3 .agents/sync_agents.py ile üretilir) -->

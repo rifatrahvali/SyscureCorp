@@ -1,7 +1,7 @@
 ---
 description: "AI and Machine Learning: ML models, LLM evaluation, deployment and MLOps."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/ml_engineer.toml (python3 .agents/sync_agents.py ile üretilir) -->

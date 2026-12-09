@@ -1,7 +1,7 @@
 ---
 description: "IT Project Management and PMO: Planning, delivery, dependencies, risks and stakeholder reporting."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/project_manager.toml (python3 .agents/sync_agents.py ile üretilir) -->

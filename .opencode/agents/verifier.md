@@ -1,7 +1,7 @@
 ---
 description: "Belge ve kod değişikliklerini tamamlanma ölçütlerine göre doğrular."
 mode: subagent
-model: opencode/deepseek-v4.1-flash-free
+model: opencode/muse-ember-1.1-free
 permission:
   edit: deny
   write: deny

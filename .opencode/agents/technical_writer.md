@@ -1,7 +1,7 @@
 ---
 description: "Technical Documentation: Runbooks, knowledge base, onboarding and technical documentation."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/technical_writer.toml (python3 .agents/sync_agents.py ile üretilir) -->

@@ -1,7 +1,7 @@
 ---
 description: "Data Governance: Data catalog, stewardship, lineage, privacy and data quality."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/data_governance.toml (python3 .agents/sync_agents.py ile üretilir) -->

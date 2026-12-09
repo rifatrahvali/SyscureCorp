@@ -1,7 +1,7 @@
 ---
 description: "Database Administration: Database performance, migrations, backup and recovery."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/database_admin.toml (python3 .agents/sync_agents.py ile üretilir) -->

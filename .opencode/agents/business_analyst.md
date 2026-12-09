@@ -1,7 +1,7 @@
 ---
 description: "Business Analysis: Requirements, process modeling and acceptance criteria."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/business_analyst.toml (python3 .agents/sync_agents.py ile üretilir) -->

@@ -1,7 +1,7 @@
 ---
 description: "Network Engineering: Routing, switching, DNS, VPN, segmentation and connectivity."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/network_engineer.toml (python3 .agents/sync_agents.py ile üretilir) -->

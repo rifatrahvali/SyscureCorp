@@ -11,13 +11,13 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 
 ## Şimdiki hedef
 
-**APP-06.1 - Birleşik yerel kayıt ve devamı uygula** yeniden açıldı. 09.12.2026 Codex kontrolünde normal devam akışı geçti; bozuk kaydın üzerine yazılması ve tek sekmede yanlış çakışma bulguları kapanışı engelliyor. APP-06.2 henüz başlatılmadı; önce APP-06.1.3 düzeltilecek.
+**APP-06.1 - Birleşik yerel kayıt ve devamı uygula** yeniden açıldı. 09.12.2026 Codex kontrolünde normal devam akışı geçti; bozuk kaydın üzerine yazılması ve tek sekmede yanlış çakışma bulguları kapanışı engelliyor. APP-06.2 henüz başlatılmadı; önce APP-06.1.3 düzeltilecek. OpenCode için geçici Muse modeline geçiş yan görevi tamamlandı; uygulamanın aktif aşaması değişmedi.
 
 ## Durum
 
 - **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 42'si tamamlandı, 82'si açıktır. APP-06.1 ana görevi ve APP-06.1.3, Codex yeniden kontrol bulguları nedeniyle açıldı.
 - **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi, onaylı 3B ofis ile arama/kart/hata durumları, rehber merkezli giriş/panel akışı, işlem-sonuç kanıtı ve IndexedDB ile normal kalıcı devam akışı hazır; APP-06.1 hata/çakışma düzeltmeleri bekliyor; M1 tamamlandı, APP-05 paketi kapandı. JSON yedek ve eski kayıt göçü APP-06.2'dedir; uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
-- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2, APP-05.1, APP-05.2 ve APP-06.1'i güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. OpenCode verifier modeli, kullanıcının onayıyla `sync_agents.py` eşlemesinde hızlı modele (`deepseek-v4.1-flash-free`) alındı; Codex/Antigravity setleri değişmedi.
+- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2, APP-05.1, APP-05.2 ve APP-06.1'i güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. 09.12.2026 kullanıcı isteğiyle OpenCode ana/küçük model ve 32 alt ajan geçici olarak ücretsiz Muse Ember 1.1 sürümüne geçirildi. Model eşlemesi [eşitleme betiğinde](<../.agents/sync_agents.py>), varsayılanlar [OpenCode yapılandırmasında](<../opencode.json>) tutulur; Codex/Antigravity içerikleri değişmedi.
 - **Kaynak:** Şirket/ofis belgeleri, sahne verisi ve çalışan prototip yeni uygulamanın aktarım kaynaklarıdır.
 - **Yayın:** Cloudflare hesabı ve ücretsiz plan erişimi kontrol edilmedi. Yayın URL'si, başarılı yapı sürümü ve geri dönüş sürümü henüz yok.
 
@@ -41,6 +41,8 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 7. Her bölümün **Bitiş ölçütü** o bölümün kalite kapısıdır; başarısız kapı bağımlı teslimi tamamlanmış saydırmaz. Sorumlu ve bağımlılıklar aşağıdaki tabloda, ilerleme kutularda, doğrulayıcı ve kanıt bölüm sonunda tutulur.
 
 ## Aşamalar
+
+09.12.2026 araç yapılandırması yan görevi: Kullanıcının geçici Muse seçimi uygulandı; APP kutuları ve kilometre taşları değişmedi.
 
 Bölüm sahibi işi yürütür; QA/doğrulayıcı teslimi bağımsız kontrol eder. Bağımlılığı geçmeyen işin sözleşmeden bağımsız içerik taslağı hazırlanabilir; çalışan entegrasyonu bitmiş sayılmaz.
 
@@ -466,6 +468,7 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
 
 | Konu | Kararın veya kontrolün yeri | Ele alınacağı görev |
 | --- | --- | --- |
+| OpenCode ücretsiz Muse erişimi | Model kimliği resmî katalogdan doğrulandı; canlı model çağrısı yapılmadı. Ücretsiz dönem sona ererse model seçimi yeniden değerlendirilecek. | Araç yapılandırması |
 | APP-06.1 bozuk kayıt koruması ve tek sekmede yanlış çakışma | Yukarıdaki Codex yeniden kontrolü; uygulama ve kayıt katmanı | APP-06.1.3 |
 | BT senaryosu IP/VLAN, servis ve izin değerleri | İlgili yetkili BT belgesi; kullanıcı karar verir | APP-07.1.2, APP-08.1.3, APP-09.1.3 |
 | Eski kayıt biçimi ve yayın origin'i farklılığı | Korunan örnek kayıt ve geçiş testi | APP-01.1.3, APP-06.2, APP-14.2.3 |
@@ -482,3 +485,10 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
 - **Son kontrol:** Tür/lint, 98 birim testi ve üretim derlemesi geçti. İlk Chromium koşusunda bir süre aşımı oldu; tek başına tekrar edilen `npm run test:e2e` 12/12 geçti (2,1 dakika). Ek iki senaryo mevcut testler dışında yeniden üretildi. Planın 67 dosya bağlantısı ve diff biçim kontrolü geçti. 42 kutu tamamlandı, 82 açık; M1 tamamlandı, M2 bekliyor.
 - **Bekleyen kontrol:** Bozuk içerikli/geçerli sıralı kayıt Başla ile sessizce değiştiriliyor. Devam eden yazmada hızlı faz değişimi tek sekmede yanlış çakışma üretiyor. Düzeltmeler ve hedefli regresyon kanıtı gerekiyor.
 - **İlk devam adımı:** APP-06.1.3 kapsamındaki iki bulguyu düzeltip bozuk kaydın korunmasını ve sıralı yazmayı yeniden doğrulamak. Bu oturumda uygulama kodu değiştirilmedi, commit yapılmadı.
+
+### OpenCode model değişikliği devir eki — 09.12.2026
+
+- **Ajan / alt görev:** Codex; kullanıcının isteğiyle DeepSeek yerine geçici ücretsiz Muse kullanımını yapılandırma.
+- **Sonuç:** Ana/küçük model ve 32 OpenCode alt ajanı ücretsiz Muse sürümüne eşitlendi; yeniden üretimde aynı seçim korunur. Codex ve Antigravity içerikleri değişmedi.
+- **Kontrol:** Eşitleme kontrolü, JSON/model eşleşmesi ve diff biçim kontrolü uygulanır. Canlı OpenCode çağrısı ve oturum içinde model keşfi sınanmadı.
+- **İlk devam adımı:** Yeni OpenCode oturumunda model erişimini kontrol et; uygulama çalışmasında yukarıdaki APP-06.1.3 bulgularından devam et.

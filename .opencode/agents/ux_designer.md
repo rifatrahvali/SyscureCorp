@@ -1,7 +1,7 @@
 ---
 description: "UX and Product Design: User journeys, usability, interaction and design systems."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/ux_designer.toml (python3 .agents/sync_agents.py ile üretilir) -->

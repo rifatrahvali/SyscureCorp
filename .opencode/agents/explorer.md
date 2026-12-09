@@ -1,7 +1,7 @@
 ---
 description: "Görevin kapsamını ve dosyalar arasındaki bağımlılıkları belirler."
 mode: subagent
-model: opencode/deepseek-v4.1-flash-free
+model: opencode/muse-ember-1.1-free
 permission:
   edit: deny
   write: deny

@@ -1,7 +1,7 @@
 ---
 description: "Quality Assurance: Test strategy, automation, regression and release quality."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/qa_engineer.toml (python3 .agents/sync_agents.py ile üretilir) -->

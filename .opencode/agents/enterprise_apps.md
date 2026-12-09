@@ -1,7 +1,7 @@
 ---
 description: "ERP and Enterprise Applications: ERP, CRM, enterprise workflows and integrations."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/enterprise_apps.toml (python3 .agents/sync_agents.py ile üretilir) -->

@@ -1,7 +1,7 @@
 ---
 description: "Security Engineering and AppSec: Defensive threat modeling, secure design and vulnerability remediation."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/security_engineer.toml (python3 .agents/sync_agents.py ile üretilir) -->

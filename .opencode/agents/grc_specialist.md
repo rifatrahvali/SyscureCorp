@@ -1,7 +1,7 @@
 ---
 description: "Governance Risk and Compliance: Control mapping, audit evidence, privacy and risk governance."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/grc_specialist.toml (python3 .agents/sync_agents.py ile üretilir) -->

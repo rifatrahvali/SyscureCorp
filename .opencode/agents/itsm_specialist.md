@@ -1,7 +1,7 @@
 ---
 description: "IT Service Management and Help Desk: Service desk, ticket triage, incident, change and problem management."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/itsm_specialist.toml (python3 .agents/sync_agents.py ile üretilir) -->

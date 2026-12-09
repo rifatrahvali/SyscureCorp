@@ -1,7 +1,7 @@
 ---
 description: "Software Architecture: System design, APIs, domain boundaries and architectural trade-offs."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/software_architect.toml (python3 .agents/sync_agents.py ile üretilir) -->

@@ -1,7 +1,7 @@
 ---
 description: "SOC and Incident Response: Security alert triage, evidence preservation and defensive response."
 mode: subagent
-model: opencode/muse-ember-1.1
+model: opencode/muse-ember-1.1-free
 ---
 
 <!-- Kaynak: .codex/agents/soc_analyst.toml (python3 .agents/sync_agents.py ile üretilir) -->
