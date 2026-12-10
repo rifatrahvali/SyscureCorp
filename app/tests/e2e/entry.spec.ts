@@ -126,8 +126,10 @@ test('Uygulada doğru seçim tamamlar; sahne ve kart açma kapama bağlamı koru
   await panel.getByRole('button', { name: 'Anahtara bağla' }).click();
   await expect(panel.getByText(/Bağlantı: Levent Özer.*Access-SW-01/)).toBeVisible();
   await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  // Dilim tamamlanınca panel 44 masa adımına ilerler (Öğren fazında).
+  await expect(panel.getByRole('heading', { name: '44 masaya uç cihazları yerleştir' })).toBeVisible();
   await expect(panel.getByText(/Tamamlanan adım: 2/)).toBeVisible();
-  await expect(panel.getByText('Bu adım tamamlandı.')).toBeVisible();
+  await panel.getByRole('button', { name: 'Uygula' }).click();
 
   // Sahne kapatılıp açılsa da faz ve tamamlanma korunur.
   await page.getByRole('button', { name: '3B ofisi kapat' }).click();
@@ -319,7 +321,7 @@ test('dilim: cihaz ve bağlantı yedekle ayrı profile taşınır (APP-06.3)', a
   await panel.getByRole('button', { name: 'Cihazı yerleştir' }).click();
   await panel.getByRole('button', { name: 'Anahtara bağla' }).click();
   await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
-  await expect(panel.getByText('Bu adım tamamlandı.')).toBeVisible();
+  await expect(panel.getByRole('heading', { name: '44 masaya uç cihazları yerleştir' })).toBeVisible();
   await expect(page.getByText('Kayıt güncel')).toBeVisible();
 
   const [download] = await Promise.all([
@@ -336,8 +338,68 @@ test('dilim: cihaz ve bağlantı yedekle ayrı profile taşınır (APP-06.3)', a
   await expect(second.getByText(/Yedek yüklendi/)).toBeVisible();
   await second.getByRole('button', { name: 'Kaldığım yerden devam et' }).click();
   const secondPanel = second.getByRole('region', { name: 'Rehber paneli' });
-  await expect(secondPanel.getByText(/Yerleştirilen cihaz: Levent Özer/)).toBeVisible();
-  await expect(secondPanel.getByText(/Bağlantı: Levent Özer.*Access-SW-01/)).toBeVisible();
+  await expect(secondPanel.getByRole('heading', { name: '44 masaya uç cihazları yerleştir' })).toBeVisible();
   await expect(secondPanel.getByText(/Tamamlanan adım: 2/)).toBeVisible();
+  await expect(secondPanel.getByText(/Yerleştirilen masa:/)).toBeVisible();
   await secondContext.close();
+});
+
+test('ağ rehberi bütün şirketi kurar ve yenilemede sürer (APP-07.2)', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Başla', exact: true }).click();
+  await expect(page.getByText('Sahne hazır')).toBeVisible();
+  const panel = page.getByRole('region', { name: 'Rehber paneli' });
+
+  // Oryantasyon + dilim (Levent seçili kalır).
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await page.getByLabel('Kişi, birim veya oda ara').fill('Levent');
+  await page.getByRole('button', { name: /Levent Özer/ }).click();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByRole('heading', { name: 'İlk cihazı yerleştir ve bağla' })).toBeVisible();
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await panel.getByRole('button', { name: 'Cihazı yerleştir' }).click();
+  await panel.getByRole('button', { name: 'Anahtara bağla' }).click();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByRole('heading', { name: '44 masaya uç cihazları yerleştir' })).toBeVisible();
+
+  // 44 masa + kablolama.
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await panel.getByRole('button', { name: 'Tüm masalara yerleştir' }).click();
+  await expect(panel.getByText('44/44')).toBeVisible();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByRole('heading', { name: 'Kablolama: oda anahtarlarına bağla' })).toBeVisible();
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await panel.getByRole('button', { name: 'Oda anahtarlarını ekle ve bağla' }).click();
+  await expect(panel.getByText(/Bağlı uç:/)).toBeVisible();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByRole('heading', { name: 'PoE, telefon ve kablosuz erişim' })).toBeVisible();
+
+  // PoE/Wi-Fi: Levent hâlâ seçili masa.
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await panel.getByRole('button', { name: "AP'leri yerleştir ve bağla" }).click();
+  await panel.getByRole('button', { name: 'Seçili masaya telefon yerleştir ve bağla' }).click();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByRole('heading', { name: 'Uplink ve VLAN atama' })).toBeVisible();
+
+  // Uplink + VLAN, IP/DHCP, paket.
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await panel.getByRole('button', { name: 'Çekirdek ve uplinkleri kur' }).click();
+  await panel.getByRole('button', { name: "VLAN'ları ata" }).click();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByRole('heading', { name: 'IP, maske ve ağ geçidi doğrulama' })).toBeVisible();
+  await expect(panel.getByText(/Beklenen \(VLAN/)).toBeVisible();
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByRole('heading', { name: 'Paket akışı: uçtan çekirdeğe' })).toBeVisible();
+  await panel.getByRole('button', { name: 'Uygula' }).click();
+  await panel.getByRole('button', { name: 'Sonucu dene', exact: true }).click();
+  await expect(panel.getByText(/Tamamlanan adım: 8/)).toBeVisible();
+  await expect(panel.getByText('Bu adım tamamlandı.')).toBeVisible();
+  await expect(page.getByText('Kayıt güncel')).toBeVisible();
+
+  await page.reload();
+  await page.getByRole('button', { name: 'Kaldığım yerden devam et' }).click();
+  await expect(page.getByText('Sahne hazır')).toBeVisible();
+  await expect(panel.getByText(/Tamamlanan adım: 8/)).toBeVisible();
 });

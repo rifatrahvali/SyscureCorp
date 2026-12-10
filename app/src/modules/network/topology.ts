@@ -8,6 +8,7 @@ export interface TopologyNodeInput {
   readonly x?: number;
   readonly y?: number;
   readonly label?: string;
+  readonly vlanId?: number;
 }
 
 export interface TopologyLinkInput {
@@ -15,6 +16,9 @@ export interface TopologyLinkInput {
   readonly fromUid: string;
   readonly toUid: string;
   readonly cableType: string;
+  readonly mode?: string;
+  readonly vlanId?: number;
+  readonly allowedVlans?: readonly number[];
 }
 
 /** Ortak şirket cihaz/bağlantı girdisinden motor stüdyo durumunu kurar (çizimden bağımsız). */
@@ -27,12 +31,16 @@ export function buildStudioState(nodes: readonly TopologyNodeInput[], links: rea
     x: node.x ?? 0,
     y: node.y ?? 0,
     label: node.label ?? node.uid,
+    ...(node.vlanId !== undefined ? { vlanId: node.vlanId } : {}),
   }));
   studio.links = links.map((link, index) => ({
     id: link.id ?? `link-${index + 1}`,
     fromUid: link.fromUid,
     toUid: link.toUid,
     cableType: link.cableType,
+    mode: link.mode ?? 'access',
+    vlanId: link.vlanId ?? 40,
+    ...(link.allowedVlans ? { allowedVlans: [...link.allowedVlans] } : {}),
   }));
   return studio;
 }

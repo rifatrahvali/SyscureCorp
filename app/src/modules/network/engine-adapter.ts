@@ -46,6 +46,7 @@ export interface EngineAclRule {
 export interface EngineCidrInfo {
   readonly cidr: string;
   readonly prefix: number;
+  readonly maskStr: string;
   readonly networkInt: number;
   readonly broadcastInt: number;
   readonly networkStr: string;

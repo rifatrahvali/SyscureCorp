@@ -11,13 +11,13 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 
 ## Şimdiki hedef
 
-**APP-07.1 - Mevcut ağ motorunu uzman modülüne ayır** tamamlandı; paket sonucu bulgusu giderildi ve bağımsız verifier yeniden doğruladı. APP-07.1 yeniden kapatıldı. Sıradaki görev **APP-07.2 - Ağ rehberini bütün şirkete uygula** henüz başlatılmadı.
+**APP-07.2 - Ağ rehberini bütün şirkete uygula** tamamlandı; bağımsız verifier kontrolü ve bulgu düzeltmeleri sonrası yeniden doğrulama geçti. APP-07 paketi kapandı. Sıradaki görev **APP-08.1 - Sunucu ve servis modelini kur** henüz başlatılmadı.
 
 ## Durum
 
-- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 56'sı tamamlandı, 68'i açıktır. APP-06.1 (APP-06.1.3 düzeltmeleri dahil), APP-06.2, APP-06.3 ve APP-07.1 kapatıldı.
-- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi, onaylı 3B ofis ile arama/kart/hata durumları, rehber merkezli giriş/panel akışı, işlem-sonuç kanıtı, IndexedDB ile kalıcı devam, JSON yedek/eski kayıt göçü, ilk cihaz/bağlantı dilimi ve ayrılmış ağ modülü sözleşmesi hazır; M1 ve M2 tamamlandı, APP-05 ve APP-06 paketleri kapandı. Uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
-- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2, APP-05.1, APP-05.2, APP-06.1, APP-06.2, APP-06.3 ve APP-07.1'i güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. 09.12.2026 kullanıcı isteğiyle OpenCode ana/küçük model ve 32 alt ajan geçici olarak ücretsiz Muse Ember 1.1 sürümüne geçirildi. Model eşlemesi [eşitleme betiğinde](<../.agents/sync_agents.py>), varsayılanlar [OpenCode yapılandırmasında](<../opencode.json>) tutulur; Codex/Antigravity içerikleri değişmedi.
+- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 60'ı tamamlandı, 64'ü açıktır. APP-06.1 (APP-06.1.3 düzeltmeleri dahil), APP-06.2, APP-06.3, APP-07.1 ve APP-07.2 kapatıldı.
+- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi, onaylı 3B ofis ile arama/kart/hata durumları, rehber merkezli giriş/panel akışı, işlem-sonuç kanıtı, IndexedDB ile kalıcı devam, JSON yedek/eski kayıt göçü, ilk cihaz/bağlantı dilimi, ayrılmış ağ modülü sözleşmesi ve bütün şirketi kapsayan ağ rehberi hazır; M1 ve M2 tamamlandı, APP-05, APP-06 ve APP-07 paketleri kapandı. Uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
+- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2, APP-05.1, APP-05.2, APP-06.1, APP-06.2, APP-06.3, APP-07.1 ve APP-07.2'yi güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. 09.12.2026 kullanıcı isteğiyle OpenCode ana/küçük model ve 32 alt ajan geçici olarak ücretsiz Muse Ember 1.1 sürümüne geçirildi. Model eşlemesi [eşitleme betiğinde](<../.agents/sync_agents.py>), varsayılanlar [OpenCode yapılandırmasında](<../opencode.json>) tutulur; Codex/Antigravity içerikleri değişmedi.
 - **Kaynak:** Şirket/ofis belgeleri, sahne verisi ve çalışan prototip yeni uygulamanın aktarım kaynaklarıdır.
 - **Yayın:** Cloudflare hesabı ve ücretsiz plan erişimi kontrol edilmedi. Yayın URL'si, başarılı yapı sürümü ve geri dönüş sürümü henüz yok.
 
@@ -356,14 +356,14 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
   - [x] APP-07.1.1 - Cihaz/port/kablo/PoE/kapsama ve topoloji kurallarını sahne çizimi ile ders metninden ayır; mevcut doğru davranışlar için karşılaştırma testleri ekle.
   - [x] APP-07.1.2 - Fiziksel bağlantı ve adresleme gereksinimlerini kullanıcıya seçeneklerle sun; seçilen VLAN/IP/erişim değerlerini yetkili BT belgesinde kaydet.
   - [x] APP-07.1.3 - Bağlantı, IP atama, ağ geçidi erişimi ve paket sonucunu diğer modüllere ortak sözleşmeyle sun.
-- [ ] **APP-07.2 - Ağ rehberini bütün şirkete uygula.**
-  - [ ] APP-07.2.1 - Uç cihaz, kablolama, switch/PoE/Wi-Fi, uplink, VLAN, IP/DHCP ve paket akışını küçük Öğren/Uygula adımlarına ayır.
-  - [ ] APP-07.2.2 - Beklenen istemci IP/maske/ağ geçidini göster; boş topoloji, kopuk kablo, eksik trunk ve dolu havuz örneklerini sınayarak hata yardımını doğrula.
-  - [ ] APP-07.2.3 - 44 çalışanın uygun uç bağlantısını ve ortak yazıcı/AP/telefon gibi ek cihazları değerlendir; çalışan ağ yolunu göster. Güvenlik politikasıyla izin/ret kabulü bu aşamanın önkoşulu değildir; APP-09.2 ve APP-13'te yapılır.
+- [x] **APP-07.2 - Ağ rehberini bütün şirkete uygula.**
+  - [x] APP-07.2.1 - Uç cihaz, kablolama, switch/PoE/Wi-Fi, uplink, VLAN, IP/DHCP ve paket akışını küçük Öğren/Uygula adımlarına ayır.
+  - [x] APP-07.2.2 - Beklenen istemci IP/maske/ağ geçidini göster; boş topoloji, kopuk kablo, eksik trunk ve dolu havuz örneklerini sınayarak hata yardımını doğrula.
+  - [x] APP-07.2.3 - 44 çalışanın uygun uç bağlantısını ve ortak yazıcı/AP/telefon gibi ek cihazları değerlendir; çalışan ağ yolunu göster. Güvenlik politikasıyla izin/ret kabulü bu aşamanın önkoşulu değildir; APP-09.2 ve APP-13'te yapılır.
 
 **Bitiş ölçütü:** Ağ rehberi aynı şirketi büyütüyor; bütün çalışanlar kapsanıyor ve simüle edilen Wi-Fi/paket sonuçları gerçek ölçüm gibi sunulmuyor.
 
-**Tamamlanma kanıtı / bağımsız doğrulayıcı:** APP-07.1 kanıtları aşağıda; Codex yeniden kontrolünün paket sonucu bulgusu giderildi ve bağımsız verifier yeniden doğruladı. APP-07.1 yeniden kapatıldı; APP-07 paket kapısı APP-07.2 açık olduğundan açıktır.
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** APP-07.1 ve APP-07.2 kanıtları aşağıda; bağımsız verifier her iki ana görevi geçti, APP-07.2'deki VLAN/panel bulgusu giderildi ve yeniden doğrulandı. APP-07 paket kapısı kapandı.
 
 #### APP-07.1 önceki teslim kanıtı (yeniden kontrol bulgusu aşağıda)
 
@@ -389,6 +389,17 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
 - **Bulgu (Codex):** `findPacketPath` yalnız kablo grafiğine bakıyor; PoE almayan IP telefonda motor paket başarısızlığı dönerken sözleşme erişilebilir diyordu.
 - **Düzeltme:** Erişilebilirlik artık motor değerlendirmesine bağlı: yoldaki tüm düğümler enerjili olmalı, gerçek uç cihazlar `linkUp` olmalı (pasif patch panel gibi ara düğmelerde linkUp aranmaz). Fiziksel yol tanıda korunur; reachable yalnız bu koşullar sağlanırsa true olur.
 - **Regresyon:** PoE'suz anahtara bağlı `ep-voip` karşı örneği motor `simulatePacket` sonucuyla karşılaştırmalı teste eklendi; pozitif referans yolu (patch panel üzerinden) korundu. Bağımsız verifier düzeltmeyi yeniden doğruladı; tam hat 114 birim + 18 Chromium geçti.
+
+#### APP-07.2 uygulama kanıtı (bağımsız doğrulandı)
+
+10.12.2026 - Ana ajan uyguladı; verifier rolü güncel diskte bağımsız kontrol etti ve düzeltmeleri yeniden doğruladı.
+
+- **Adımlar:** [Rehber kataloğu](<../app/src/guide/guide-catalog.ts>) revizyonu `network-1` oldu; dilimden sonra 44 masa, kablolama, PoE/Wi-Fi, uplink/VLAN, IP/DHCP ve paket adımları küçük Öğren/Uygula görevleriyle gelir. Her adımda görev, beklenen sonuç ve durum görünür; tamamlama motor değerlendirmesiyle olur.
+- **Toplu kurulum:** [Ağ rehberi adaptörü](<../app/src/modules/network/network-guide.ts>) 44 masaüstü cihazı, 19 oda anahtarını, AP/telefonu, çekirdek/uplinkleri ve onaylı plan VLAN atamasını ortak şirket durumuna yazar; cihaz ve bağlantılar kayıtla taşınır. Panel beklenen aralık/maske/geçidi ve aynı ucun gerçek değerini gösterir.
+- **Hata durumları:** Boş topoloji, eksik kablo, eksik trunk/uplink ve dolu havuz denemeleri neden + ilk eylemle reddedilir; IP kanıtı atanan VLAN'ın alt ağını ister. İlk bağımsız kontrolde bulunan VLAN taşıma/panel eşleşmesi bulgusu giderildi ve motor karşı kanıtıyla yeniden doğrulandı (44 uçta uyuşmazlık 0).
+- **Kapsama:** 44 çalışanın tamamı uç bağlantısına, 19 odada AP'ye sahiptir; seçili masadaki IP telefon PoE ile enerjilidir. Paket adımı uçtan çekirdeğe motor değerlendirmeli yolu gösterir; sonuçlar gerçek ölçüm gibi sunulmaz.
+- **Kontroller:** Ana ajanın koşuları: tür/lint ve **116 birim testi** her seferinde geçti; Chromium koşuları makine yükü altında zaman aşımları verdi, etkilenen testler izole tekrarlarda geçti (tam akış testi 39,5 sn'de yeşil). Verifier aynı flake desenini doğruladı ve kendi tam koşusunda 18/19 e2e + izole yeşil tekrar elde etti; kod bulgusu düzeyinde engel yoktur.
+- **Sınır:** Çok yollu topolojilerde paket yolu en kısa yolu seçer; alternatif yol değerlendirmesi APP-07.2 sonrası ihtiyaçta ele alınacaktır. Ortak yazıcı rehberi bu dilimde adım olarak yoktur; AP/telefon kapsanır. Yalnız Chromium sınanmıştır.
 
 ### APP-08 - Sistem ve sunucu modülü
 
@@ -525,12 +536,12 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
 
 ## Aktif devir notu
 
-- **Tarih / Ajan:** 09.12.2026 - OpenCode ana ajanı.
-- **Mevcut alt görev:** APP-07.1 tamamlandı ve yeniden kapatıldı (APP-07.1.3 paket bulgusu giderildi). Tek görev sonunda duruldu.
-- **Son doğrulanan sonuç:** Paket yolu sözleşmesi motor değerlendirmesine bağlı: PoE almayan IP telefon erişilemez sayılıyor (motor paket başarısızlığıyla birebir), enerjili referans yol patch panel üzerinden erişilebilir kalıyor. Normal kullanıcı akışı, VLAN/ACL belge değerleri ve motor ayrımı değişmedi.
-- **Son kontrol:** Ana ajanın son `npm run verify` hattı tür/lint, 114 birim testi, 18 Chromium testi ve üretim derlemesini geçirdi. Bağımsız verifier karşı örneği ve pozitif yolu yeniden doğruladı. 56 kutu tamamlandı, 68 açık; M1 ve M2 tamamlandı.
-- **Bekleyen kontrol:** APP-07.1 için kapanışı engelleyen bulgu yok. APP-07.2 ağ rehberi bütün şirkete uygulanacak; çok yollu topolojilerde en kısa yol seçimi orada değerlendirilecek.
-- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-07.2 - Ağ rehberini bütün şirkete uygula görevini ele almak.
+- **Tarih / Ajan:** 10.12.2026 - OpenCode ana ajanı.
+- **Mevcut alt görev:** APP-07.2 tamamlandı ve kapatıldı; APP-07 paketi kapandı. Tek görev sonunda duruldu.
+- **Son doğrulanan sonuç:** Ağ rehberi 44 masaya uç cihaz, oda kablolaması, PoE/Wi-Fi, uplink/VLAN, IP/DHCP ve paket adımlarıyla bütün şirketi aynı duruma kuruyor; her adım motor değerlendirmesiyle tamamlanıyor, beklenen IP/maske/geçit panelde gösteriliyor. Cihaz, bağlantı ve tamamlanma yenilemede ve JSON yedekle sürüyor. VLAN alanları motora taşındığı için uçlar atandıkları VLAN'dan adresleniyor.
+- **Son kontrol:** Tür/lint ve 116 birim testi her koşuda geçti; Chromium koşuları makine yükünde zaman aşımlarıyla düştü, etkilenen testler izole tekrarlarda geçti. Bağımsız verifier ölçütleri ve düzeltmeleri yeniden doğruladı. 60 kutu tamamlandı, 64 açık; M1 ve M2 tamamlandı.
+- **Bekleyen kontrol:** APP-07.2 için kapanışı engelleyen bulgu yok. APP-08 sistem/sunucu modülü, APP-13.2 performans bütçesi ve APP-14 gerçek yayın bekliyor.
+- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-08.1 - Sunucu ve servis modelini kur görevini ele almak.
 
 ### OpenCode model değişikliği devir eki — 09.12.2026
 

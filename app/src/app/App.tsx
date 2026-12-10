@@ -8,6 +8,23 @@ import sceneData from '../scene/generated/office-scene.json';
 import { createGuideProgress, type GuidePhase, type GuideProgress } from '../guide/guide-contract';
 import { guideCatalog } from '../guide/guide-catalog';
 import { connectSliceDevice, evaluateNetworkSliceAttempt, placeSliceDevice, readSliceState, SLICE_SWITCH_LABEL, type SliceAttemptAction } from '../modules/network/network-slice';
+import {
+  addCoreUplink,
+  addRoomSwitches,
+  assignVlans,
+  connectEndpointsToRoomSwitches,
+  evaluateNetworkGuideAttempt,
+  expectedAddressingForVlan,
+  expectedVlanForDesk,
+  placeAccessPoints,
+  placeAllEndpoints,
+  placeEndpointOnDesk,
+  placePhoneOnDesk,
+  readGuideStudio,
+  type NetworkGuideAction,
+} from '../modules/network/network-guide';
+import { evaluateTopology, buildStudioState } from '../modules/network/topology';
+import { findPacketPath } from '../modules/network/network-contract';
 import { evaluateOrientationAttempt, type OrientationAttemptAction } from '../guide/orientation-evidence';
 import { loadPreviousSave, loadSave, storeSave } from '../storage/indexeddb-save';
 import { convertLegacyStudio, readLegacyLocalSave, LEGACY_STORAGE_KEY, type LegacySummary } from '../storage/legacy-migration';
@@ -109,7 +126,7 @@ export function App() {
   const [sceneKey, setSceneKey] = useState(0);
   const [query, setQuery] = useState('');
   const [focusRequest, setFocusRequest] = useState<{ entryId: string; nonce: number } | null>(null);
-  const [attempt, setAttempt] = useState<(GuideAttemptOutcome & { action: OrientationAttemptAction | SliceAttemptAction }) | null>(null);
+  const [attempt, setAttempt] = useState<(GuideAttemptOutcome & { action: OrientationAttemptAction | SliceAttemptAction | NetworkGuideAction }) | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const sceneWrapRef = useRef<HTMLElement>(null);
   const guidePanelRef = useRef<HTMLElement>(null);
@@ -123,6 +140,11 @@ export function App() {
     ? `Adım ${guideCatalog.steps.findIndex(step => step.id === activeStep.id) + 1} / ${guideCatalog.steps.length}`
     : '';
   const sliceState = useMemo(() => readSliceState(simulationState), [simulationState]);
+  const guideStudio = useMemo(() => readGuideStudio(simulationState), [simulationState]);
+  const guideTopology = useMemo(
+    () => evaluateTopology(buildStudioState(guideStudio.nodes, guideStudio.links), sceneData),
+    [guideStudio],
+  );
   const stepCompleted = Boolean(activeStep && guideProgress?.completedStepIds.includes(activeStep.id));
   const highlightSearchTool = guideProgress?.phase === 'apply' && !stepCompleted;
 
@@ -431,18 +453,53 @@ export function App() {
     setAttempt(null);
   };
 
+  const applyGuideAction = (result: { ok: boolean; state: typeof simulationState; message: string }, action: NetworkGuideAction, label: string) => {
+    if (!result.ok) {
+      setAttempt({ status: 'failure', reason: result.message, action, firstActionLabel: label });
+      return;
+    }
+    setSimulationState(result.state);
+    setAttempt(null);
+  };
+
+  const placeAllEndpointsAction = () => applyGuideAction(placeAllEndpoints(simulationState, sceneData), 'place-endpoints', 'Tüm masalara yerleştir');
+  const placeSelectedEndpoint = () => {
+    if (selection?.kind === 'desk') applyGuideAction(placeEndpointOnDesk(simulationState, sceneData, selection.id), 'place-endpoints', 'Seçili masaya yerleştir');
+  };
+  const runCabling = () => {
+    const added = addRoomSwitches(simulationState, sceneData);
+    const base = added.ok ? added.state : simulationState;
+    applyGuideAction(connectEndpointsToRoomSwitches(base, sceneData), 'connect-cabling', 'Oda anahtarlarını ekle ve bağla');
+  };
+  const runPoeWifiAttempt = () => {
+    const aps = placeAccessPoints(simulationState, sceneData);
+    const base = aps.ok ? aps.state : simulationState;
+    if (selection?.kind === 'desk') {
+      applyGuideAction(placePhoneOnDesk(base, sceneData, selection.id), 'place-poe-wifi', 'AP ekle ve telefon yerleştir');
+    } else {
+      applyGuideAction(aps, 'place-poe-wifi', 'AP\'leri yerleştir ve bağla');
+    }
+  };
+  const placePhoneAction = () => {
+    if (selection?.kind === 'desk') applyGuideAction(placePhoneOnDesk(simulationState, sceneData, selection.id), 'place-poe-wifi', 'Telefonu yerleştir ve bağla');
+  };
+  const runUplink = () => applyGuideAction(addCoreUplink(simulationState, sceneData), 'build-uplink', 'Çekirdek ve uplinkleri kur');
+  const assignVlanAction = () => applyGuideAction(assignVlans(simulationState, sceneData), 'assign-vlans', 'VLAN\'ları ata');
+
   const testResult = () => {
     if (!guideProgress || !activeStep) return;
     const result = activeStep.id === 'network-slice-1'
       ? evaluateNetworkSliceAttempt(guideCatalog, guideProgress, activeStep, simulationState, sceneData)
-      : evaluateOrientationAttempt(
-        guideCatalog,
-        guideProgress,
-        activeStep,
-        simulationState,
-        selection?.kind ?? null,
-        cardOpen,
-      );
+      : activeStep.id.startsWith('network-')
+        ? evaluateNetworkGuideAttempt(guideCatalog, guideProgress, activeStep, simulationState, sceneData)
+        : evaluateOrientationAttempt(
+          guideCatalog,
+          guideProgress,
+          activeStep,
+          simulationState,
+          selection?.kind ?? null,
+          cardOpen,
+        );
     let nextProgress = result.progress;
     let advanced = false;
     if (result.ok) {
@@ -459,7 +516,7 @@ export function App() {
       status: result.ok ? 'success' : 'failure',
       reason: result.reason,
       action: result.action,
-      firstActionLabel: result.action === 'apply-phase' ? 'Uygula fazına geç' : result.action === 'focus-search' ? 'Arama kutusuna odaklan' : result.action === 'open-card' ? 'Seçim kartını aç' : result.action === 'place-device' ? 'Cihazı yerleştir' : result.action === 'connect-switch' ? 'Anahtara bağla' : undefined,
+      firstActionLabel: result.action === 'apply-phase' ? 'Uygula fazına geç' : result.action === 'focus-search' ? 'Arama kutusuna odaklan' : result.action === 'open-card' ? 'Seçim kartını aç' : result.action === 'place-device' ? 'Cihazı yerleştir' : result.action === 'connect-switch' ? 'Anahtara bağla' : result.action === 'place-endpoints' ? 'Tüm masalara yerleştir' : result.action === 'connect-cabling' ? 'Oda anahtarlarını ekle ve bağla' : result.action === 'place-poe-wifi' ? 'AP ekle ve telefon yerleştir' : result.action === 'build-uplink' ? 'Çekirdek ve uplinkleri kur' : result.action === 'assign-vlans' ? 'VLAN\'ları ata' : undefined,
     });
   };
 
@@ -468,6 +525,11 @@ export function App() {
     else if (attempt?.action === 'open-card') setCardOpen(true);
     else if (attempt?.action === 'place-device') placeDevice();
     else if (attempt?.action === 'connect-switch') connectDevice();
+    else if (attempt?.action === 'place-endpoints') placeAllEndpointsAction();
+    else if (attempt?.action === 'connect-cabling') runCabling();
+    else if (attempt?.action === 'place-poe-wifi') runPoeWifiAttempt();
+    else if (attempt?.action === 'build-uplink') runUplink();
+    else if (attempt?.action === 'assign-vlans') assignVlanAction();
     else focusSearchTool();
   };
 
@@ -495,6 +557,21 @@ export function App() {
     setCardOpen(false);
     guidePanelRef.current?.focus();
   };
+
+  const isGuideNetworkStep = Boolean(activeStep?.id.startsWith('network-') && activeStep.id !== 'network-slice-1');
+  const placedDeskCount = new Set(guideStudio.nodes.filter(node => node.modelId === 'ep-desktop').map(node => node.deskId)).size;
+  const linkedEndpointCount = guideStudio.nodes.filter(node => node.modelId === 'ep-desktop' && guideStudio.links.some(link => link.fromUid === node.uid && link.toUid === `sw-${node.roomId}`)).length;
+  const accessPointCount = guideStudio.nodes.filter(node => node.modelId === 'ap-c9120').length;
+  const phoneNode = guideStudio.nodes.find(node => node.modelId === 'ep-voip');
+  const uplinkCount = guideStudio.links.filter(link => link.toUid === 'core-1').length;
+  const firstEndpoint = [...guideStudio.nodes].filter(node => node.modelId === 'ep-desktop').sort((a, b) => a.uid.localeCompare(b.uid))[0];
+  const ipTargetNode = selection?.kind === 'desk'
+    ? guideStudio.nodes.find(node => node.modelId === 'ep-desktop' && node.deskId === selection.id) ?? firstEndpoint
+    : firstEndpoint;
+  const ipTargetDesk = sceneData.desks.find(desk => desk.id === ipTargetNode?.deskId);
+  const ipExpected = ipTargetDesk ? expectedAddressingForVlan(expectedVlanForDesk(ipTargetDesk)) : null;
+  const ipActual = ipTargetNode ? guideTopology.nodes[ipTargetNode.uid] : undefined;
+  const packetPath = firstEndpoint ? findPacketPath(guideTopology, guideStudio.links, firstEndpoint.uid, 'core-1') : null;
 
   const showCard = cardOpen && selection !== null;
   const roomName = selection?.roomId ? roomNameById.get(selection.roomId) : undefined;
@@ -606,7 +683,7 @@ export function App() {
               <GuidePanel
                 step={activeStep}
                 progress={guideProgress}
-                sectionTitle={activeStep.id === 'network-slice-1' ? 'İlk uygulama' : 'Başlangıç oryantasyonu'}
+                sectionTitle={activeStep.id === 'network-slice-1' ? 'İlk uygulama' : isGuideNetworkStep ? 'Ağ rehberi' : 'Başlangıç oryantasyonu'}
                 stepPosition={activeStepPosition}
                 completed={stepCompleted}
                 attempt={attempt}
@@ -648,6 +725,63 @@ export function App() {
                         ? `Bağlantı: ${sliceState.devices[0].personName} ↔ ${SLICE_SWITCH_LABEL} (${sliceState.links[0].cableType})`
                         : 'Bağlantı yok.'}
                     </p>
+                  </section>
+                ) : isGuideNetworkStep ? (
+                  <section className="slice-panel" aria-label="Ağ adımı eylemleri">
+                    <h3>Ağ adımı eylemleri</h3>
+                    {activeStep.id === 'network-endpoints-44' && (
+                      <>
+                        <p>Yerleştirilen masa: <strong>{placedDeskCount}/44</strong></p>
+                        <div className="backup-actions">
+                          <button type="button" onClick={placeAllEndpointsAction}>Tüm masalara yerleştir</button>
+                          <button type="button" disabled={selection?.kind !== 'desk'} onClick={placeSelectedEndpoint}>Seçili masaya yerleştir</button>
+                        </div>
+                      </>
+                    )}
+                    {activeStep.id === 'network-cabling' && (
+                      <>
+                        <p>Bağlı uç: <strong>{linkedEndpointCount}/44</strong> · Oda anahtarı: <strong>{guideStudio.nodes.filter(node => node.modelId === 'sw-c9200l-48p').length} oda</strong></p>
+                        <div className="backup-actions">
+                          <button type="button" onClick={runCabling}>Oda anahtarlarını ekle ve bağla</button>
+                        </div>
+                      </>
+                    )}
+                    {activeStep.id === 'network-poe-wifi' && (
+                      <>
+                        <p>Erişim noktası: <strong>{accessPointCount} oda</strong> · Telefon: <strong>{phoneNode ? `${phoneNode.label} (enerji: ${guideTopology.nodes[phoneNode.uid]?.powered ? 'var' : 'yok'})` : 'yerleştirilmedi'}</strong></p>
+                        <div className="backup-actions">
+                          <button type="button" onClick={() => applyGuideAction(placeAccessPoints(simulationState, sceneData), 'place-poe-wifi', 'AP\'leri yerleştir ve bağla')}>AP'leri yerleştir ve bağla</button>
+                          <button type="button" disabled={selection?.kind !== 'desk'} onClick={placePhoneAction}>Seçili masaya telefon yerleştir ve bağla</button>
+                        </div>
+                      </>
+                    )}
+                    {activeStep.id === 'network-uplink-vlan' && (
+                      <>
+                        <p>Çekirdek uplinki: <strong>{uplinkCount} oda anahtarı</strong></p>
+                        <div className="backup-actions">
+                          <button type="button" onClick={runUplink}>Çekirdek ve uplinkleri kur</button>
+                          <button type="button" onClick={assignVlanAction}>VLAN'ları ata</button>
+                        </div>
+                      </>
+                    )}
+                    {activeStep.id === 'network-ip-dhcp' && (
+                      <>
+                        <p>
+                          Beklenen (VLAN {ipExpected?.vlanId ?? '-'}): aralık <strong>{ipExpected?.network ?? '-'}</strong> · maske <strong>{ipExpected?.mask ?? '-'}</strong> · ağ geçidi <strong>{ipExpected?.gateway ?? '-'}</strong>
+                        </p>
+                        <p>
+                          Aynı uç ({ipTargetNode?.label ?? 'yok'}): IP: <strong>{ipActual?.ip ?? 'yok'}</strong> · Ağ geçidi: <strong>{ipActual?.gateway ?? 'yok'}</strong>
+                        </p>
+                      </>
+                    )}
+                    {activeStep.id === 'network-packet' && (
+                      <>
+                        <p>
+                          Yol: <strong>{packetPath?.reachable ? `${packetPath.path.join(' → ')} (${packetPath.hops} atlama)` : 'çalışır yol bulunamadı'}</strong>
+                        </p>
+                        <p>Kaynak uç: <strong>{firstEndpoint?.label ?? 'yok'}</strong> → hedef: <strong>Çekirdek anahtar</strong></p>
+                      </>
+                    )}
                   </section>
                 ) : undefined}
                 panelRef={guidePanelRef}
