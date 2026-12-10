@@ -1,6 +1,6 @@
 # SyscureCorp - Çalışma Planı
 
-**Son güncelleme:** 09.12.2026
+**Son güncelleme:** 10.12.2026
 **Plan sürümü:** 1 - Sıfırdan uygulama geliştirme ve yayın.
 
 ## Projenin amacı
@@ -11,13 +11,13 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 
 ## Şimdiki hedef
 
-**APP-07.2 - Ağ rehberini bütün şirkete uygula** tamamlandı; bağımsız verifier kontrolü ve bulgu düzeltmeleri sonrası yeniden doğrulama geçti. APP-07 paketi kapandı. Sıradaki görev **APP-08.1 - Sunucu ve servis modelini kur** henüz başlatılmadı.
+**APP-07.2 - Ağ rehberini bütün şirkete uygula** kullanıcı isteğiyle yeniden açıldı. Şimdiki alt görev **APP-07.2.4 - Uçtan uca ders sırasını ve kapsamını belirle**; önceki uygulama ve test kanıtları korunur, ayrıntılı kurulum öğretiminin kabulü henüz yapılmadı. APP-07.2 alt görevleri ve güncel bitiş ölçütü tamamlanmadan **APP-08.1 - Sunucu ve servis modelini kur** başlatılmayacak.
 
 ## Durum
 
-- **Plan:** 15 iş paketi, 31 ana görev ve 93 alt görev vardır. 124 kutunun 60'ı tamamlandı, 64'ü açıktır. APP-06.1 (APP-06.1.3 düzeltmeleri dahil), APP-06.2, APP-06.3, APP-07.1 ve APP-07.2 kapatıldı.
-- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi, onaylı 3B ofis ile arama/kart/hata durumları, rehber merkezli giriş/panel akışı, işlem-sonuç kanıtı, IndexedDB ile kalıcı devam, JSON yedek/eski kayıt göçü, ilk cihaz/bağlantı dilimi, ayrılmış ağ modülü sözleşmesi ve bütün şirketi kapsayan ağ rehberi hazır; M1 ve M2 tamamlandı, APP-05, APP-06 ve APP-07 paketleri kapandı. Uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
-- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2, APP-05.1, APP-05.2, APP-06.1, APP-06.2, APP-06.3, APP-07.1 ve APP-07.2'yi güncel talimatları okuyarak bağımsız kontrol etti; bütün rollerde otomatik keşif doğrulanmadı. 09.12.2026 kullanıcı isteğiyle OpenCode ana/küçük model ve 32 alt ajan geçici olarak ücretsiz Muse Ember 1.1 sürümüne geçirildi. Model eşlemesi [eşitleme betiğinde](<../.agents/sync_agents.py>), varsayılanlar [OpenCode yapılandırmasında](<../opencode.json>) tutulur; Codex/Antigravity içerikleri değişmedi.
+- **Plan:** 15 iş paketi, 31 ana görev ve 101 alt görev vardır. 132 kutunun 56'sı tamamlandı, 76'sı açıktır. APP-06.1 (APP-06.1.3 düzeltmeleri dahil), APP-06.2, APP-06.3 ve APP-07.1 kapatıldı; APP-07.2 ve APP-07 paket kapısı yeniden açıldı.
+- **Yeni uygulama:** İskelet, doğrulama hattı, ortak çekirdek, rehber/kayıt sözleşmesi, onaylı 3B ofis ile arama/kart/hata durumları, rehber merkezli giriş/panel akışı, işlem-sonuç kanıtı, IndexedDB ile kalıcı devam, JSON yedek/eski kayıt göçü, ilk cihaz/bağlantı dilimi, ayrılmış ağ modülü sözleşmesi ve bütün şirketi kapsayan ilk ağ rehberi uygulaması hazır. Ayrıntılı uçtan uca ağ kurulum öğretimi APP-07.2 altında açık; M1 ve M2 tamamlandı, APP-05 ve APP-06 paketleri kapandı, APP-07 yeniden açıldı. Uzak CI ve gerçek yayın kapısı APP-14'te doğrulanacak.
+- **Temel alt ajanlar:** Model ve oturum izin ayarları korundu. Verifier rolü APP-01.2, APP-02.1, APP-02.2, APP-03.1, APP-03.2, APP-04.1, APP-04.2, APP-05.1, APP-05.2, APP-06.1, APP-06.2, APP-06.3, APP-07.1 ve APP-07.2'yi güncel talimatları okuyarak bağımsız kontrol etti; APP-07.2 kontrolü önceki teslim kapsamına aittir, genişletilen öğretim kapsamının yeniden doğrulaması bekliyor. Bütün rollerde otomatik keşif doğrulanmadı. 09.12.2026 kullanıcı isteğiyle OpenCode ana/küçük model ve 32 alt ajan geçici olarak ücretsiz Muse Ember 1.1 sürümüne geçirildi. Model eşlemesi [eşitleme betiğinde](<../.agents/sync_agents.py>), varsayılanlar [OpenCode yapılandırmasında](<../opencode.json>) tutulur; Codex/Antigravity içerikleri değişmedi.
 - **Kaynak:** Şirket/ofis belgeleri, sahne verisi ve çalışan prototip yeni uygulamanın aktarım kaynaklarıdır.
 - **Yayın:** Cloudflare hesabı ve ücretsiz plan erişimi kontrol edilmedi. Yayın URL'si, başarılı yapı sürümü ve geri dönüş sürümü henüz yok.
 
@@ -41,6 +41,8 @@ Amaç, sınırlar ve seçilen teknolojilerin tek kaynağı [Proje Kapsamı](<00 
 7. Her bölümün **Bitiş ölçütü** o bölümün kalite kapısıdır; başarısız kapı bağımlı teslimi tamamlanmış saydırmaz. Sorumlu ve bağımlılıklar aşağıdaki tabloda, ilerleme kutularda, doğrulayıcı ve kanıt bölüm sonunda tutulur.
 
 ## Aşamalar
+
+10.12.2026 kapsam düzeltmesi: Kullanıcı isteğiyle APP-07.2 ve APP-07 paket kapısı yeniden açıldı; uçtan uca ağ kurulum öğretimi için APP-07.2.4–APP-07.2.11 eklendi. APP-07.2.1–APP-07.2.3 güncel öğretim kapsamıyla yeniden doğrulanacak. M1 ve M2 korunur; APP-08, APP-07 kapanana kadar başlatılmaz.
 
 09.12.2026 araç yapılandırması yan görevi: Kullanıcının geçici Muse seçimi uygulandı; APP kutuları ve kilometre taşları değişmedi.
 
@@ -356,14 +358,24 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
   - [x] APP-07.1.1 - Cihaz/port/kablo/PoE/kapsama ve topoloji kurallarını sahne çizimi ile ders metninden ayır; mevcut doğru davranışlar için karşılaştırma testleri ekle.
   - [x] APP-07.1.2 - Fiziksel bağlantı ve adresleme gereksinimlerini kullanıcıya seçeneklerle sun; seçilen VLAN/IP/erişim değerlerini yetkili BT belgesinde kaydet.
   - [x] APP-07.1.3 - Bağlantı, IP atama, ağ geçidi erişimi ve paket sonucunu diğer modüllere ortak sözleşmeyle sun.
-- [x] **APP-07.2 - Ağ rehberini bütün şirkete uygula.**
-  - [x] APP-07.2.1 - Uç cihaz, kablolama, switch/PoE/Wi-Fi, uplink, VLAN, IP/DHCP ve paket akışını küçük Öğren/Uygula adımlarına ayır.
-  - [x] APP-07.2.2 - Beklenen istemci IP/maske/ağ geçidini göster; boş topoloji, kopuk kablo, eksik trunk ve dolu havuz örneklerini sınayarak hata yardımını doğrula.
-  - [x] APP-07.2.3 - 44 çalışanın uygun uç bağlantısını ve ortak yazıcı/AP/telefon gibi ek cihazları değerlendir; çalışan ağ yolunu göster. Güvenlik politikasıyla izin/ret kabulü bu aşamanın önkoşulu değildir; APP-09.2 ve APP-13'te yapılır.
+- [ ] **APP-07.2 - Ağ rehberini bütün şirkete uygula.**
+  - [ ] APP-07.2.1 - Uç cihaz, kablolama, switch/PoE/Wi-Fi, uplink, VLAN, IP/DHCP ve paket akışını küçük Öğren/Uygula adımlarına ayır. Önceki kısa adımlar ve toplu kurulum araçları korunur; her kavramın gerekçesi, kullanıcı işlemi ve gözlenen sonucu ayrıntılı ders akışında yeniden doğrulanır.
+  - [ ] APP-07.2.2 - Beklenen istemci IP/maske/ağ geçidini göster; boş topoloji, kopuk kablo, eksik trunk ve dolu havuz örneklerini kullanıcıya denetip neden, ilk düzeltme eylemi ve düzeltme sonrası sonucu rehberde doğrula.
+  - [ ] APP-07.2.3 - 44 çalışanın uygun uç bağlantısını ve ortak yazıcı/AP/telefon gibi ek cihazları değerlendir; çalışan ağ yolunu göster. Ortak yazıcının kurulum ve ağ erişimi adımı eklenir. Güvenlik politikasıyla izin/ret kabulü APP-09.2 ve APP-13'te yapılır.
+  - [ ] APP-07.2.4 - Uçtan uca ders sırasını ve kapsamını belirle: şirket ihtiyaçları ve mevcut onaylı topolojiden başlayıp cihaz/port/kablo, erişim, VLAN/trunk, IP/DHCP, yönlendirme/WAN, hata giderme ve son ağ kabulüne ilerleyen ders haritasını hazırla. Her dersin önkoşulu, Öğren açıklaması, Uygula işlemi, beklenen sonucu ve başarı/başarısızlık kanıtı belli olsun; bölüm uygulamada bulunabilir ve adımlar arasında gezilebilir olsun. Kavram açıklamaları için [Öğrenme Rehberleri](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/Öğrenme Rehberleri/01 - Ağ Departmanı ve Temel Kavramlar.md>) kullanılır; görev takibi burada kalır.
+  - [ ] APP-07.2.5 - Fiziksel kurulumu öğret ve uygulat: sistem odası, çekirdek/erişim anahtarı ve uç cihaz rollerini topoloji üzerinde açıkla; cihazın yeri, port kapasitesi, kablo türü ve bağlantı uçlarını göstererek bir örnek yolu kullanıcıya kurdur. Yanlış port/kablo ve bağlantısız uçta nedeni göster; doğru bağlantıdan sonra hat durumunu yeniden denetle. 44 masaya yayma aracı örnek kurulumu ve sonucu anlamanın yerine geçmesin.
+  - [ ] APP-07.2.6 - PoE ve kablosuz erişimi ayrıntılandır: AP ve IP telefonun veri/enerji bağımlılıklarını, PoE desteği ve bütçesini, kablosuz istemci ilişkilendirmesi ve simüle kapsama sonucunu açıkla ve uygulat. PoE yok/yetersiz ve kablosuz bağlantı yok durumlarında düzeltme sonrası sonucu denetle; ortak yazıcıyı ağa ekleyip ağ erişimini göster. Yazdırma servisi kurulumu bu ağ dersinin kabulü değildir.
+  - [ ] APP-07.2.7 - VLAN ve trunk kurulumunu öğret ve uygulat: onaylı plandaki birim/ağ eşlemesini, uç portunun access rolünü ve anahtarlar arası trunk/uplink rolünü açıkla. Kullanıcı bir uç ve uplink üzerinde ayarı yapıp sonucunu görsün; eksik/yanlış VLAN veya trunk durumunu oluştur, düzelt ve yolun geri geldiğini doğrula. Onaylı VLAN değerlerini [yetkili BT belgesinden](<../70 - Bilgi Teknolojileri Direktörlüğü/00 - BT Kuruluş Tasarımı/00 - BT Hizmet Kapsamı ve Öncelik Sırası.md>) kullan.
+  - [ ] APP-07.2.8 - IP ve DHCP kurulumunu öğret ve uygulat: alt ağ, maske, ağ geçidi ve DHCP havuzunun ilişkisini onaylı plan üzerinden açıkla. Seçili istemcinin aldığı gerçek değerleri beklenenlerle karşılaştır; adres alamama, yanlış alt ağ/geçit ve havuz doluluğunu ayrı nedenlerle gösterip düzeltme sonrası yeniden dene. 44 uç için adresleme özetini sun; sunucu modülünün DNS hizmeti kurulumunu bu adıma taşıma.
+  - [ ] APP-07.2.9 - Yönlendirme ve WAN çıkışı dersini ekle: aynı VLAN, farklı VLAN, ağ geçidi ve WAN hedefi yollarını ayırt et; çekirdek, yönlendirici/firewall ve WAN bağlantısının sorumluluğunu açıkla. Onaylı erişim planıyla birden fazla VLAN'dan istemci–ağ geçidi–WAN hedefi yolunu motor sonucuyla göster; eksik uplink/geçit/WAN bağlantısında başarısızlığı ve düzeltme sonrası başarıyı denetle. Gerçek internet bağlantısı kurulmaz; yeni teknik değer gerekiyorsa kullanıcı seçimi yetkili BT belgesine kaydedilmeden kesinleştirilmez. ACL oluşturma ve yasak erişim kabulü APP-09.2'de kalır.
+  - [ ] APP-07.2.10 - Rehbere katmanlı hata giderme alıştırmaları ekle: kullanıcı belirtiyi incelesin, fiziksel hat/enerji, VLAN/trunk ve IP/geçit kontrolleri arasından uygun olanı seçsin, nedeni düzeltsin ve tekrar denesin. Yanlış müdahale başarı sayılmasın; kontrollü arıza denemeleri diğer cihazları ve mevcut ilerlemeyi kaybettirmesin. Bu görev ağ dersinin alıştırmalarıdır; modüller arası arıza senaryoları APP-12'de kalır.
+  - [ ] APP-07.2.11 - Genişletilen rehberi sıfır kayıttan son ağ kabulüne kadar doğrula: örnek yolu kullanıcı işlemleriyle kur, 44 çalışana yay, uygun ek cihazları ve farklı VLAN'lardan temsilî ağ geçidi/WAN yollarını sonuçlarıyla göster. Her dersin olumlu ve olumsuz sonucunu, düzeltme sonrası yeniden denemeyi, yenileme ve JSON yedek geri yükleme sonrasında ilerleme/şirket durumunun korunmasını doğrula. Katalog sürümü değişirse önceki kayıtlar için veri kaybı yaratmayan uyumluluk veya açık kurtarma yolunu sına. Tür/lint, ilgili birim ve tarayıcı kontrolleri ile bağımsız kabul incelemesinin kanıtlarını kaydet; çalıştırılmayan ortamları ayrı belirt.
 
-**Bitiş ölçütü:** Ağ rehberi aynı şirketi büyütüyor; bütün çalışanlar kapsanıyor ve simüle edilen Wi-Fi/paket sonuçları gerçek ölçüm gibi sunulmuyor.
+**Uygulama sırası / sorumluluk:** İlk alt görev APP-07.2.4'tür; ardından APP-07.2.5–APP-07.2.10 dersleri ve APP-07.2.11 kabulü gelir. APP-07.2.1–APP-07.2.3 üst kapsam ölçütleri bu teslimlerle yeniden doğrulanır. Ağ uzmanlığı içerik ve davranışı, UX/rehber ve frontend uzmanlıkları kullanıcı akışını, QA kabul kontrollerini kapsar; uzman seçimi [Ajan ve Skill Rehberi](<Ajan ve Skill Rehberi/README.md>) üzerinden yapılır. Yeni BT tasarım kararlarını kullanıcı verir. Efor: Büyük; kesin takvim verilmedi.
 
-**Tamamlanma kanıtı / bağımsız doğrulayıcı:** APP-07.1 ve APP-07.2 kanıtları aşağıda; bağımsız verifier her iki ana görevi geçti, APP-07.2'deki VLAN/panel bulgusu giderildi ve yeniden doğrulandı. APP-07 paket kapısı kapandı.
+**Bitiş ölçütü:** Kullanıcı aynı şirketin boş ağ durumundan başlayarak nedenini anlayıp bir örnek yolu kendisi kurar, kurulumu 44 çalışana ve uygun ek cihazlara yayar; fiziksel bağlantı, PoE/Wi-Fi, VLAN/trunk, IP/DHCP, ağ geçidi ve WAN sonuçlarını gözler. Hatalar nedenleriyle ayrılır ve düzeltme sonrası yeniden sınanır; yalnız toplu kurulum düğmelerine basmak veya tek uçtan çekirdeğe yol bulmak tamamlanma için yeterli değildir. Devam kaydı ve JSON yedeği korunur. Simülasyon gerçek ölçüm gibi sunulmaz. Bütün alt görevler ve bağımsız kabul incelemesi geçmeden APP-07 kapatılmaz ve APP-08 başlatılmaz; servis/DNS kurulumu APP-08, güvenlik politikasıyla izin/ret kabulü APP-09, bütün modüllerin son kabulü APP-13 kapsamındadır.
+
+**Tamamlanma kanıtı / bağımsız doğrulayıcı:** Önceki APP-07.1 ve APP-07.2 uygulama kanıtları aşağıda korunur. 10.12.2026 kullanıcı isteğiyle APP-07.2 ve APP-07 paket kapısı yeniden açıldı; önceki bağımsız kontrol genişletilen öğretim kapsamını tamamlanmış saydırmaz. Güncel kapsamın uygulaması ve yeniden bağımsız kabulü bekliyor.
 
 #### APP-07.1 önceki teslim kanıtı (yeniden kontrol bulgusu aşağıda)
 
@@ -392,7 +404,7 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
 
 #### APP-07.2 uygulama kanıtı (bağımsız doğrulandı)
 
-10.12.2026 - Ana ajan uyguladı; verifier rolü güncel diskte bağımsız kontrol etti ve düzeltmeleri yeniden doğruladı.
+10.12.2026 - Ana ajan uyguladı; verifier rolü güncel diskte bağımsız kontrol etti ve düzeltmeleri yeniden doğruladı. Aşağıdaki kanıt önceki teslim kapsamına aittir; yeniden açılan uçtan uca öğretim kapsamının kabulü bekliyor.
 
 - **Adımlar:** [Rehber kataloğu](<../app/src/guide/guide-catalog.ts>) revizyonu `network-1` oldu; dilimden sonra 44 masa, kablolama, PoE/Wi-Fi, uplink/VLAN, IP/DHCP ve paket adımları küçük Öğren/Uygula görevleriyle gelir. Her adımda görev, beklenen sonuç ve durum görünür; tamamlama motor değerlendirmesiyle olur.
 - **Toplu kurulum:** [Ağ rehberi adaptörü](<../app/src/modules/network/network-guide.ts>) 44 masaüstü cihazı, 19 oda anahtarını, AP/telefonu, çekirdek/uplinkleri ve onaylı plan VLAN atamasını ortak şirket durumuna yazar; cihaz ve bağlantılar kayıtla taşınır. Panel beklenen aralık/maske/geçidi ve aynı ucun gerçek değerini gösterir.
@@ -525,7 +537,9 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
 
 | Konu | Kararın veya kontrolün yeri | Ele alınacağı görev |
 | --- | --- | --- |
-| APP-07.1 paket sonucu sözleşmesi | Yukarıdaki Codex yeniden kontrolü; ham fiziksel yol ile paket erişilebilirliği ayrılmalı | APP-07.1.3 |
+| Uçtan uca ağ kurulum öğretimi | Önceki kısa/toplu kurulum akışı yeterli kabul edilmiyor; ders haritası, kullanıcı işlemleri, WAN ve hata giderme ile güncel kabul yukarıdaki alt görevlerde | APP-07.2.1–APP-07.2.11 |
+| Ağ rehberi ve sonraki modüllerin sınırı | Ağ geçidi/WAN burada; DNS/servis kurulumu APP-08, ACL ve izin/ret APP-09, bütünleşik kabul APP-13. Yeni teknik değerler için kullanıcı seçimi gerekir | APP-07.2.4, APP-07.2.9 |
+| Genişletilen rehberin kayıt uyumluluğu | Katalog değişikliğinde mevcut ilerlemenin korunması veya açık kurtarma yolu doğrulanacak | APP-07.2.11 |
 | OpenCode ücretsiz Muse erişimi | Model kimliği resmî katalogdan doğrulandı; canlı model çağrısı yapılmadı. Ücretsiz dönem sona ererse model seçimi yeniden değerlendirilecek. | Araç yapılandırması |
 | BT senaryosu IP/VLAN, servis ve izin değerleri | İlgili yetkili BT belgesi; kullanıcı karar verir | APP-07.1.2, APP-08.1.3, APP-09.1.3 |
 | Eski kayıt biçimi ve yayın origin'i farklılığı | Korunan örnek kayıt ve geçiş testi | APP-01.1.3, APP-06.2, APP-14.2.3 |
@@ -536,16 +550,16 @@ Kullanıcının son commit sonrası kontrol isteği kapsamında mevcut değişik
 
 ## Aktif devir notu
 
-- **Tarih / Ajan:** 10.12.2026 - OpenCode ana ajanı.
-- **Mevcut alt görev:** APP-07.2 tamamlandı ve kapatıldı; APP-07 paketi kapandı. Tek görev sonunda duruldu.
-- **Son doğrulanan sonuç:** Ağ rehberi 44 masaya uç cihaz, oda kablolaması, PoE/Wi-Fi, uplink/VLAN, IP/DHCP ve paket adımlarıyla bütün şirketi aynı duruma kuruyor; her adım motor değerlendirmesiyle tamamlanıyor, beklenen IP/maske/geçit panelde gösteriliyor. Cihaz, bağlantı ve tamamlanma yenilemede ve JSON yedekle sürüyor. VLAN alanları motora taşındığı için uçlar atandıkları VLAN'dan adresleniyor.
-- **Son kontrol:** Tür/lint ve 116 birim testi her koşuda geçti; Chromium koşuları makine yükünde zaman aşımlarıyla düştü, etkilenen testler izole tekrarlarda geçti. Bağımsız verifier ölçütleri ve düzeltmeleri yeniden doğruladı. 60 kutu tamamlandı, 64 açık; M1 ve M2 tamamlandı.
-- **Bekleyen kontrol:** APP-07.2 için kapanışı engelleyen bulgu yok. APP-08 sistem/sunucu modülü, APP-13.2 performans bütçesi ve APP-14 gerçek yayın bekliyor.
-- **İlk devam adımı:** Kullanıcı devam ettiğinde yalnız APP-08.1 - Sunucu ve servis modelini kur görevini ele almak.
+- **Tarih / Ajan:** 10.12.2026 - Codex ana ajanı.
+- **Mevcut alt görev:** Kullanıcının istediği plan düzeltmesi tamamlandı; APP-07.2 ve APP-07 yeniden açık. İlk uygulama alt görevi APP-07.2.4 - Uçtan uca ders sırasını ve kapsamını belirle; henüz uygulanmadı. APP-08 başlatılmayacak.
+- **Son doğrulanan sonuç:** [Rehber kataloğu](<../app/src/guide/guide-catalog.ts>) kısa açıklamalarla toplu kurulum adımları ve ilk uçtan çekirdeğe paket denemesi içeriyor. Önceki uygulama kanıtları korunuyor; ayrıntılı uçtan uca öğretimin eksikleri APP-07.2.4–APP-07.2.11 alt görevlerine yazıldı, APP-07.2.1–APP-07.2.3 yeniden açıldı.
+- **Son kontrol:** Bu değişiklik yalnız çalışma planını kapsar; 132 kutu (56 tamamlandı, 76 açık), 101 benzersiz alt görev kimliği, 87 göreli dosya bağlantısı ve diff biçim kontrolü geçti. Önceki teslimdeki 116 birim testi ve Chromium tekrarları bu oturumda yeniden çalıştırılmadı; yeni rehberin kabul kanıtı değildir. M1 ve M2 tamamlanmış kalır.
+- **Bekleyen kontrol:** Ders haritasının hazırlanması, ayrıntılı derslerin uygulanması, ağ geçidi/WAN ve hata giderme akışları, 44 çalışan/ek cihaz kabulü, kayıt uyumluluğu ve genişletilen kapsamın bağımsız kabul incelemesi.
+- **İlk devam adımı:** Yalnız APP-07.2.4 için ilgili rehber ve yetkili BT kaynaklarını okuyup önkoşul, kavram, kullanıcı işlemi ve kanıtları içeren ders haritasını hazırlamak. Onaylı teknik değerleri korumak; yeni karar gerekiyorsa seçenekleri kullanıcıya sunmak.
 
 ### OpenCode model değişikliği devir eki — 09.12.2026
 
 - **Ajan / alt görev:** Codex; kullanıcının isteğiyle DeepSeek yerine geçici ücretsiz Muse kullanımını yapılandırma.
 - **Sonuç:** Ana/küçük model ve 32 OpenCode alt ajanı ücretsiz Muse sürümüne eşitlendi; yeniden üretimde aynı seçim korunur. Codex ve Antigravity içerikleri değişmedi.
 - **Kontrol:** Eşitleme kontrolü, JSON/model eşleşmesi ve diff biçim kontrolü uygulanır. Canlı OpenCode çağrısı ve oturum içinde model keşfi sınanmadı.
-- **İlk devam adımı:** Yeni OpenCode oturumunda model erişimini kontrol et; uygulama çalışmasında yukarıdaki APP-06.1.3 bulgularından devam et.
+- **İlk devam adımı:** Yeni OpenCode oturumunda model erişimini kontrol et; uygulama çalışmasında güncel Aktif devir notundaki APP-07.2.4 alt görevinden devam et.
